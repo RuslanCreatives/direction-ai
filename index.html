@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction AI — убираем ручную работу из бизнес-процессов</title>
+<meta name="description" content="Direction AI — студия внедрения ИИ для бизнеса. Разметка данных для поиска по каталогу, автоматизация документов и обращений. Аудит и пилот с замером времени до и после.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06070c; --bg2:#090b13; --surface:#0d1019; --surface2:#121624;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --text:#eef0f7; --muted:#8e95ab; --dim:#5d647b;
+  --accent:#3d5afe; --accent2:#7b8cff; --cyan:#5ce1ff; --green:#4ade80;
+  --maxw:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:Onest,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+::selection{background:var(--accent);color:#fff}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:12px;font-weight:500;font-size:16px;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .3s,background .3s,border-color .3s;white-space:nowrap}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 0 0 1px rgba(123,140,255,.4) inset,0 10px 40px -10px rgba(61,90,254,.8)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(160,175,255,.6) inset,0 14px 50px -8px rgba(61,90,254,1)}
+.btn-ghost{border-color:var(--line2);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.05)}
+.btn svg{transition:transform .25s}
+.btn:hover svg{transform:translateX(3px)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(6,7,12,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:600;font-size:19px;letter-spacing:-.02em}
+.logo b{font-weight:600;color:var(--accent2)}
+.nav-links{display:flex;gap:34px;font-size:15px;color:var(--muted)}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav .btn{height:42px;padding:0 18px;font-size:14px}
+.burger{display:none;width:42px;height:42px;border-radius:10px;border:1px solid var(--line2);background:none;cursor:pointer;align-items:center;justify-content:center}
+@media(max-width:900px){.nav-links{display:none}.nav .btn{display:none}.burger{display:flex}
+  .nav.open{background:rgba(6,7,12,.96)}
+  .nav.open .nav-links{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:rgba(6,7,12,.96);border-bottom:1px solid var(--line);padding:8px 16px 20px}
+  .nav.open .nav-links a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px;color:var(--text)}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:130px 0 0;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 600px at 78% 40%,rgba(61,90,254,.16),transparent 70%),
+  linear-gradient(90deg,rgba(6,7,12,.9) 0%,rgba(6,7,12,.6) 30%,rgba(6,7,12,0) 58%);pointer-events:none;z-index:1}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse 80% 70% at 60% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 60% 40%,#000 20%,transparent 75%);opacity:.5;pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line2);padding:7px 14px 7px 12px;border-radius:999px;background:rgba(255,255,255,.02)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.4}}
+h1{font-size:clamp(40px,6.6vw,92px);line-height:1;letter-spacing:-.04em;font-weight:600;margin:28px 0 26px;max-width:11.5em}
+.grad{background:linear-gradient(100deg,#fff 0%,var(--accent2) 45%,var(--cyan) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:34em;line-height:1.6}
+.lead strong{color:var(--text);font-weight:500}
+.hero-cta{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap}
+@media(max-width:1100px){.hero::before{background:radial-gradient(700px 500px at 70% 30%,rgba(61,90,254,.16),transparent 70%),linear-gradient(180deg,rgba(6,7,12,.3),rgba(6,7,12,.85))}}
+.hero-stats{position:relative;z-index:2;margin-top:clamp(60px,9vh,110px);border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(6,7,12,.4),var(--bg))}
+.hero-stats .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.hstat{padding:28px 28px 32px 0;display:flex;gap:16px;align-items:flex-start}
+.hstat+.hstat{padding-left:28px;border-left:1px solid var(--line)}
+.hstat .n{font-size:12px;color:var(--accent2);padding-top:4px}
+.hstat h4{font-size:17px;font-weight:500;margin-bottom:4px}
+.hstat p{font-size:14px;color:var(--muted);line-height:1.5}
+@media(max-width:800px){.hero-stats .wrap{grid-template-columns:1fr}.hstat,.hstat+.hstat{padding:20px 0;border-left:0}.hstat+.hstat{border-top:1px solid var(--line)}}
+
+/* ---------- marquee ---------- */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;background:var(--bg2)}
+.mq-track{display:flex;width:max-content;animation:mq 40s linear infinite}
+.mq-track span{display:flex;align-items:center;gap:28px;padding-right:28px;font-size:15px;color:var(--muted);white-space:nowrap}
+.mq-track span::after{content:"";width:5px;height:5px;background:var(--accent);transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{position:relative}
+.sec{padding:clamp(90px,12vw,150px) 0}
+.sec-head{display:grid;grid-template-columns:260px 1fr;gap:32px;margin-bottom:64px;align-items:start}
+.idx{font-size:12.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;padding-top:14px;display:flex;align-items:center;gap:10px}
+.idx::before{content:"";width:18px;height:1px;background:var(--accent2)}
+h2{font-size:clamp(32px,4.4vw,60px);line-height:1.04;letter-spacing:-.035em;font-weight:600;max-width:14em}
+h2 em{font-style:normal;color:var(--muted)}
+.sec-head p{color:var(--muted);font-size:18px;max-width:36em;margin-top:22px}
+@media(max-width:900px){.sec-head{grid-template-columns:1fr;gap:14px;margin-bottom:44px}.idx{padding-top:0}}
+
+/* ---------- catalog / flagship ---------- */
+.flag{display:grid;grid-template-columns:1fr 1.08fr;gap:28px}
+@media(max-width:980px){.flag{grid-template-columns:1fr}}
+.card{position:relative;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,var(--surface),var(--bg2));overflow:hidden}
+.card.spot::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,-500px) var(--my,-500px),rgba(92,225,255,.08),transparent 60%);pointer-events:none;transition:opacity .3s}
+.flag-text{padding:40px}
+.badge{display:inline-flex;gap:8px;align-items:center;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);background:rgba(92,225,255,.08);border:1px solid rgba(92,225,255,.2);border-radius:999px;padding:5px 11px}
+.flag-text h3{font-size:clamp(26px,2.6vw,34px);line-height:1.12;letter-spacing:-.025em;font-weight:600;margin:22px 0 18px}
+.flag-text>p{color:var(--muted);font-size:16.5px}
+.quote{margin:24px 0;padding:16px 18px;border-left:2px solid var(--accent);background:rgba(61,90,254,.06);border-radius:0 10px 10px 0;font-size:15px;color:var(--muted)}
+.quote b{color:var(--text);font-weight:500}
+.checks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin-top:28px}
+.checks li{font-size:14.5px;color:var(--muted);padding-left:28px;position:relative;line-height:1.45}
+.checks li b{display:block;color:var(--text);font-weight:500;font-size:15.5px;margin-bottom:2px}
+.checks li::before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;border-radius:5px;border:1px solid var(--accent2);background:rgba(123,140,255,.12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23a9b5ff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+@media(max-width:560px){.checks{grid-template-columns:1fr}.flag-text{padding:28px 22px}}
+
+/* demo console */
+.console{display:flex;flex-direction:column;min-height:520px}
+.c-top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);font-size:12px;color:var(--dim)}
+.c-top .lights{display:flex;gap:6px}.c-top .lights i{width:9px;height:9px;border-radius:50%;background:var(--line2)}
+.c-body{padding:26px 24px;flex:1;display:flex;flex-direction:column;gap:22px}
+.c-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:10px;display:flex;justify-content:space-between}
+.raw{font-family:"JetBrains Mono",monospace;font-size:15px;color:#cfd3e2;min-height:48px;padding:14px 16px;border-radius:10px;background:rgba(0,0,0,.35);border:1px dashed var(--line2);line-height:1.5}
+.caret{display:inline-block;width:8px;height:17px;background:var(--cyan);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.flow-arrow{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--muted)}
+.flow-arrow .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--accent),transparent);position:relative;overflow:hidden}
+.flow-arrow .ln::after{content:"";position:absolute;top:-1px;left:-30%;width:30%;height:3px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:scan 1.6s linear infinite}
+@keyframes scan{to{left:100%}}
+.status{display:flex;align-items:center;gap:8px}
+.status i{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:150px;align-content:start}
+.chip{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:10px;border:1px solid var(--line2);background:rgba(61,90,254,.07);opacity:0;transform:translateY(8px) scale(.98);transition:opacity .35s,transform .35s,border-color .6s}
+.chip.in{opacity:1;transform:none}
+.chip.in.fresh{border-color:rgba(92,225,255,.55)}
+.chip .k{font-family:"JetBrains Mono",monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+.chip .v{font-size:14.5px}
+.conf{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--muted)}
+.conf .track{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.conf .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--cyan));transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.conf .val{color:var(--green);min-width:42px;text-align:right}
+@media(max-width:560px){.chips{min-height:230px}.chip{padding:8px 10px}.chip .v{font-size:13.5px}.raw{font-size:13.5px}.c-body{padding:20px 16px}}
+
+/* cluster + search row */
+.flag-row{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;margin-top:28px}
+@media(max-width:980px){.flag-row{grid-template-columns:1fr}}
+.cluster{display:flex;flex-direction:column}
+.cluster canvas{width:100%;height:360px;display:block;flex:none}
+@media(max-width:520px){.cluster canvas{height:420px}}
+.cl-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px 0;gap:16px;flex-wrap:wrap}
+.cl-head h4{font-size:18px;font-weight:500;letter-spacing:-.01em}
+.phase{font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.phase b{font-weight:400;padding:4px 9px;border-radius:6px;border:1px solid var(--line);transition:all .4s}
+.phase b.on{color:#fff;border-color:var(--accent2);background:rgba(123,140,255,.15)}
+.search{padding:24px;display:flex;flex-direction:column;gap:18px}
+.s-input{display:flex;align-items:center;gap:12px;height:50px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:rgba(0,0,0,.3);font-size:15px}
+.s-input svg{flex:none;color:var(--muted)}
+.s-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.s-col{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.s-col.good{border-color:rgba(74,222,128,.25);background:rgba(74,222,128,.03)}
+.s-col h5{font-size:11px;font-weight:400;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between}
+.s-col.good h5 span{color:var(--green)}
+.s-col.bad h5 span{color:#ff7a7a}
+.res{font-size:13px;padding:9px 10px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid var(--line);opacity:0;transform:translateY(6px);transition:all .4s}
+.res.in{opacity:1;transform:none}
+.res small{display:block;color:var(--dim);font-size:11px;margin-top:3px;font-family:"JetBrains Mono",monospace}
+.res mark{background:rgba(92,225,255,.14);color:var(--cyan);border-radius:3px;padding:0 3px}
+.res.empty{text-align:center;color:var(--dim);border-style:dashed;padding:18px 10px}
+.note{font-size:11.5px;color:var(--dim)}
+@media(max-width:480px){.s-cols{grid-template-columns:1fr}}
+
+/* ---------- solutions grid ---------- */
+.sol{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.sol .item{background:var(--bg);padding:34px 30px 36px;position:relative;min-height:280px;display:flex;flex-direction:column;transition:background .3s}
+.sol .item:hover{background:var(--surface)}
+.sol .item::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx,-500px) var(--my,-500px),rgba(123,140,255,.1),transparent 60%);pointer-events:none}
+.sol .ic{width:48px;height:48px;border-radius:12px;border:1px solid var(--line2);display:grid;place-items:center;margin-bottom:auto;color:var(--accent2);background:rgba(123,140,255,.06)}
+.sol .num{position:absolute;top:34px;right:30px;font-size:12px;color:var(--dim)}
+.sol h3{font-size:21px;font-weight:500;letter-spacing:-.015em;margin:34px 0 10px}
+.sol p{color:var(--muted);font-size:15px}
+.sol .tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.sol .tg span{font-size:11px;font-family:"JetBrains Mono",monospace;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 7px}
+@media(max-width:980px){.sol{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.sol{grid-template-columns:1fr}.sol .item{min-height:0}}
+
+/* ---------- process ---------- */
+.proc{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative}
+.proc-line{position:absolute;top:27px;left:28px;right:28px;height:1px;background:var(--line2);overflow:hidden}
+.proc-line::after{content:"";position:absolute;inset:0 auto 0 -20%;width:20%;background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:travel 3.5s linear infinite}
+@keyframes travel{to{left:100%}}
+.step{position:relative}
+.node{width:56px;height:56px;border-radius:50%;border:1px solid var(--line2);background:var(--bg);display:grid;place-items:center;font-size:13px;color:var(--accent2);position:relative;z-index:1;margin-bottom:30px}
+.node::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(123,140,255,.25);animation:ring 3s infinite}
+.step:nth-child(3) .node::after{animation-delay:1s}.step:nth-child(4) .node::after{animation-delay:2s}
+@keyframes ring{0%{transform:scale(.85);opacity:0}40%{opacity:1}100%{transform:scale(1.35);opacity:0}}
+.step h3{font-size:clamp(28px,3vw,40px);font-weight:600;letter-spacing:-.03em;margin-bottom:14px}
+.step p{color:var(--muted);font-size:16px;max-width:22em}
+.out{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.out b{display:block;font-family:"JetBrains Mono",monospace;font-weight:400;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+@media(max-width:900px){.proc{grid-template-columns:1fr;gap:48px}.proc-line{top:28px;bottom:28px;left:27px;right:auto;width:1px;height:auto}.proc-line::after{inset:-20% 0 auto 0;width:auto;height:20%;background:linear-gradient(180deg,transparent,var(--cyan),transparent);animation:travelv 3.5s linear infinite}.step{padding-left:84px}.node{position:absolute;left:0;top:0}}
+@keyframes travelv{to{top:100%}}
+
+/* ---------- principles ---------- */
+.princ{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pr{padding:26px 22px;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+.pr .mono{font-size:28px;color:var(--text);letter-spacing:-.02em;display:block;margin-bottom:12px}
+.pr .mono span{color:var(--accent2)}
+.pr p{color:var(--muted);font-size:14.5px}
+@media(max-width:980px){.princ{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.princ{grid-template-columns:1fr}}
+
+/* ---------- team ---------- */
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.member{display:flex;gap:24px;align-items:center;padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,var(--surface),var(--bg2))}
+.avatar{width:96px;height:96px;flex:none;border-radius:20px;display:grid;place-items:center;font-size:44px;font-weight:700;color:#fff;background:radial-gradient(circle at 30% 25%,var(--accent2),var(--accent) 55%,#1a237e);box-shadow:0 20px 50px -20px rgba(61,90,254,.9);position:relative;overflow:hidden}
+.avatar::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:12px 12px}
+.member h3{font-size:26px;font-weight:600;letter-spacing:-.02em}
+.member .role{font-size:12px;color:var(--accent2);text-transform:uppercase;letter-spacing:.07em;margin:4px 0 10px}
+.member p{color:var(--muted);font-size:15px}
+@media(max-width:860px){.team{grid-template-columns:1fr}}
+.exp{margin-top:72px}
+.exp-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+.exp-head h3{font-size:clamp(22px,2.4vw,30px);font-weight:500;letter-spacing:-.02em;line-height:1.2;max-width:22em}
+.exp-head h3 span{color:var(--muted)}
+.exp-head .mono{font-size:12px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.logos{display:flex;flex-wrap:wrap;gap:12px}
+.lg{flex:1 1 150px;height:104px;display:grid;place-items:center;padding:0 22px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);position:relative;overflow:hidden;transition:border-color .3s,background .3s}
+.lg::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,var(--accent2),transparent);opacity:0;transition:opacity .3s}
+.lg:hover{border-color:var(--line2);background:var(--surface)}
+.lg:hover::after{opacity:1}
+.lg img{max-width:100%;filter:brightness(0) invert(1);opacity:.62;transition:opacity .3s}
+.lg:hover img{opacity:1}
+@media(max-width:520px){.lg{flex-basis:40%;height:88px}}
+@media(max-width:480px){.member{flex-direction:column;align-items:flex-start;padding:24px}}
+
+/* ---------- CTA ---------- */
+.cta{position:relative;overflow:hidden;border-top:1px solid var(--line)}
+.cta canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.7}
+.cta::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 500px at 20% 60%,rgba(61,90,254,.22),transparent 70%),linear-gradient(90deg,rgba(6,7,12,.2),rgba(6,7,12,.7));pointer-events:none;z-index:1}
+.cta .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.cta h2{font-size:clamp(36px,5vw,68px);max-width:9em}
+.cta .sub{color:var(--muted);font-size:18px;margin-top:22px;max-width:26em}
+form{display:flex;flex-direction:column;gap:12px;padding:28px;border:1px solid var(--line2);border-radius:20px;background:rgba(13,16,25,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+form label{font-size:12px;color:var(--muted);letter-spacing:.04em;display:flex;flex-direction:column;gap:8px}
+textarea,input{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:12px;padding:14px 16px;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s;resize:vertical}
+textarea{min-height:120px}
+textarea:focus,input:focus{border-color:var(--accent2);box-shadow:0 0 0 4px rgba(123,140,255,.15)}
+::placeholder{color:var(--dim)}
+form .btn{justify-content:center;width:100%;margin-top:6px}
+form .fine{font-size:12px;color:var(--dim);text-align:center}
+.sent{display:none;text-align:center;padding:40px 10px}
+.sent .ok{width:56px;height:56px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.4);color:var(--green)}
+.sent h4{font-size:22px;font-weight:500;margin-bottom:8px}
+.sent p{color:var(--muted)}
+form.done .fields{display:none}form.done .sent{display:block}
+.fields{display:flex;flex-direction:column;gap:12px}
+@media(max-width:900px){.cta .wrap{grid-template-columns:1fr;gap:40px}form{padding:20px}}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer nav{display:flex;gap:26px}
+footer a:hover{color:var(--text)}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(max-width:640px){.wrap{padding:0 16px}h1{margin:22px 0 20px}.hero{padding-top:110px}.hero-cta .btn{flex:1;justify-content:center}}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Direction AI">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <path d="M5 6L14 15M5 24L14 15M14 15H25" stroke="#7b8cff" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="5" cy="6" r="2.6" fill="#0d1019" stroke="#7b8cff" stroke-width="1.4"/>
+        <circle cx="5" cy="24" r="2.6" fill="#0d1019" stroke="#7b8cff" stroke-width="1.4"/>
+        <circle cx="14" cy="15" r="2.6" fill="#0d1019" stroke="#7b8cff" stroke-width="1.4"/>
+        <circle cx="25" cy="15" r="3.6" fill="#3d5afe"/>
+        <circle cx="25" cy="15" r="6" stroke="#3d5afe" stroke-opacity=".35"/>
+      </svg>
+      <span>Direction <b>AI</b></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#catalog">Разметка каталога</a>
+      <a href="#solutions">Решения</a>
+      <a href="#process">Как мы работаем</a>
+      <a href="#team">Команда</a>
+    </nav>
+    <a href="#contact" class="btn btn-primary">Обсудить задачу</a>
+    <button class="burger" id="burger" aria-label="Меню"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <canvas id="heroNet"></canvas>
+
+  <div class="wrap">
+    <span class="eyebrow mono reveal"><i class="dot"></i>ИИ-студия для бизнеса</span>
+    <h1 class="reveal d1">Убираем <span class="grad">ручную работу</span> из&nbsp;бизнес-процессов</h1>
+    <p class="lead reveal d2">Берём повторяющиеся задачи вашей команды и&nbsp;на&nbsp;пилоте измеряем, <strong>сколько времени экономит ИИ</strong>. Размечаем данные, разбираем документы, сортируем обращения.</p>
+    <div class="hero-cta reveal d3">
+      <a href="#contact" class="btn btn-primary">Разобрать мою задачу
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#catalog" class="btn btn-ghost">Разметка каталога</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="wrap">
+      <div class="hstat reveal"><span class="n mono">01</span><div><h4>Пилот на одной задаче</h4><p>Проверяем гипотезу до того, как вы вложитесь во&nbsp;внедрение</p></div></div>
+      <div class="hstat reveal d1"><span class="n mono">02</span><div><h4>Замер до и после</h4><p>Экономия в часах и деньгах — а не в обещаниях</p></div></div>
+      <div class="hstat reveal d2"><span class="n mono">03</span><div><h4>Человек в контуре</h4><p>ИИ делает рутину, эксперт проверяет спорные случаи</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track">
+    <span>E-commerce</span><span>Маркетплейсы</span><span>Ритейл</span><span>Дистрибуция</span><span>Логистика</span><span>Финансы</span><span>Производство</span><span>B2B-сервисы</span><span>Клиентский сервис</span>
+    <span>E-commerce</span><span>Маркетплейсы</span><span>Ритейл</span><span>Дистрибуция</span><span>Логистика</span><span>Финансы</span><span>Производство</span><span>B2B-сервисы</span><span>Клиентский сервис</span>
+  </div>
+</div>
+
+<!-- ================= CATALOG ================= -->
+<section class="sec" id="catalog">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx mono reveal">01 / Ключевое направление</div>
+      <div>
+        <h2 class="reveal">Разметка данных, после которой <em>поиск по каталогу находит товары</em></h2>
+        <p class="reveal d1">Покупатель уходит, если поиск не нашёл то, что лежит на складе. Мы превращаем «грязные» карточки в структурированные данные, на которых работают поиск, фильтры и рекомендации.</p>
+      </div>
+    </div>
+
+    <div class="flag">
+      <div class="card spot flag-text reveal">
+        <span class="badge mono">● Разметка каталога</span>
+        <h3>Каждой карточке — полные атрибуты, категория и синонимы</h3>
+        <p>ИИ читает название, описание и характеристики товара, извлекает атрибуты и приводит значения к единому справочнику. Спорные случаи проверяет человек.</p>
+        <div class="quote">Покупатель ищет <b>«чёрные кроссовки найк 42»</b>, а в карточке — <b>«Кросс. муж NIKE черн.»</b>. Без разметки поиск их не связывает.</div>
+        <ul class="checks">
+          <li><b>Атрибуты</b>Бренд, цвет, размер, материал — из любого текста</li>
+          <li><b>Категоризация</b>Единое дерево категорий для всего ассортимента</li>
+          <li><b>Синонимы и опечатки</b>«найк», «nike», «найки» ведут к одному товару</li>
+          <li><b>Контроль качества</b>Выборочная проверка и метрика точности</li>
+        </ul>
+      </div>
+
+      <div class="card console reveal d1" aria-label="Демонстрация разметки товара">
+        <div class="c-top mono"><span class="lights"><i></i><i></i><i></i></span><span>direction.ai / разметка</span><span id="demoCount">1 / 3</span></div>
+        <div class="c-body">
+          <div>
+            <div class="c-label mono"><span>Исходная карточка</span><span>raw</span></div>
+            <div class="raw" id="raw"></div>
+          </div>
+          <div class="flow-arrow mono"><span class="status"><i></i><span id="demoStatus">Анализ</span></span><span class="ln"></span></div>
+          <div>
+            <div class="c-label mono"><span>Структурированные атрибуты</span><span>json</span></div>
+            <div class="chips" id="chips"></div>
+          </div>
+          <div class="conf mono"><span>Уверенность</span><span class="track"><i id="confBar"></i></span><span class="val" id="confVal">—</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flag-row">
+      <div class="card cluster reveal">
+        <div class="cl-head">
+          <h4>Хаос → структура</h4>
+          <div class="phase mono"><b id="ph1" class="on">До разметки</b><b id="ph2">После</b></div>
+        </div>
+        <canvas id="cluster"></canvas>
+      </div>
+
+      <div class="card search reveal d1">
+        <div class="s-input"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M12.5 12.5L16 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span id="q"></span><span class="caret"></span></div>
+        <div class="s-cols">
+          <div class="s-col bad">
+            <h5 class="mono">Без разметки <span id="cntBad">—</span></h5>
+            <div class="res" data-g="1">Платье-рубашка женское<small>совпало: «платье»</small></div>
+            <div class="res empty" data-g="1">Остальное не найдено</div>
+          </div>
+          <div class="s-col good">
+            <h5 class="mono">С разметкой <span id="cntGood">—</span></h5>
+            <div class="res" data-g="2">Платье миди хлопковое<small><mark>цвет: зелёный</mark> <mark>хлопок</mark></small></div>
+            <div class="res" data-g="2">Сарафан летний оливковый<small><mark>зелёный≈оливковый</mark> <mark>хлопок 100%</mark></small></div>
+            <div class="res" data-g="2">Платье-рубашка изумрудное<small><mark>зелёный≈изумрудный</mark> <mark>cotton</mark></small></div>
+          </div>
+        </div>
+        <span class="note mono">* условный пример выдачи</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOLUTIONS ================= -->
+<section class="sec" id="solutions" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx mono reveal">02 / Решения</div>
+      <div>
+        <h2 class="reveal">Типовые задачи, <em>которые мы забираем у команды</em></h2>
+        <p class="reveal d1">Ищем процессы, где люди часами переносят, сверяют и сортируют данные. Там ИИ даёт быстрый и измеримый эффект.</p>
+      </div>
+    </div>
+
+    <div class="sol reveal">
+      <div class="item">
+        <span class="num mono">/01</span>
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg></div>
+        <h3>Разметка каталога</h3>
+        <p>Атрибуты, категории и синонимы для каждого SKU. Поиск и фильтры начинают находить товары.</p>
+        <div class="tg"><span>e-com</span><span>поиск</span><span>PIM</span></div>
+      </div>
+      <div class="item">
+        <span class="num mono">/02</span>
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9l-6-6z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div>
+        <h3>Обработка документов</h3>
+        <p>Счета, договоры, накладные: ИИ извлекает данные и заносит их в учётную систему.</p>
+        <div class="tg"><span>OCR</span><span>1С</span><span>ERP</span></div>
+      </div>
+      <div class="item">
+        <span class="num mono">/03</span>
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/><path d="M9 11h6M9 14h4"/></svg></div>
+        <h3>Обращения клиентов</h3>
+        <p>Классификация и маршрутизация писем и тикетов, черновики ответов для операторов.</p>
+        <div class="tg"><span>helpdesk</span><span>CRM</span></div>
+      </div>
+      <div class="item">
+        <span class="num mono">/04</span>
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>Отчёты и сводки</h3>
+        <p>Собираем данные из разрозненных таблиц и систем в регулярные отчёты без ручного копирования.</p>
+        <div class="tg"><span>BI</span><span>таблицы</span></div>
+      </div>
+      <div class="item">
+        <span class="num mono">/05</span>
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M5 19l2.8-2.8M16.2 7.8L19 5"/></svg></div>
+        <h3>Ассистент по базе знаний</h3>
+        <p>Отвечает сотрудникам по регламентам и инструкциям компании — со ссылкой на источник.</p>
+        <div class="tg"><span>RAG</span><span>wiki</span></div>
+      </div>
+      <div class="item">
+        <span class="num mono">/06</span>
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg></div>
+        <h3>Контент для карточек</h3>
+        <p>Описания товаров и SEO-тексты в голосе бренда — по шаблону и с проверкой фактов.</p>
+        <div class="tg"><span>SEO</span><span>маркетплейсы</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="sec" id="process" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx mono reveal">03 / Как мы работаем</div>
+      <div>
+        <h2 class="reveal">Сначала цифры, <em>потом внедрение</em></h2>
+        <p class="reveal d1">Не продаём «ИИ ради ИИ». Каждое решение проходит проверку на одной реальной задаче — и вы видите результат до того, как масштабировать.</p>
+      </div>
+    </div>
+
+    <div class="proc">
+      <div class="proc-line"></div>
+      <div class="step reveal">
+        <div class="node mono">01</div>
+        <h3>Аудит</h3>
+        <p>Выясняем, что мешает вашей команде и почему. Когда причина понятна, предлагаем решение.</p>
+        <div class="out"><b>Результат</b>Карта процессов и список задач, где ИИ даст эффект</div>
+      </div>
+      <div class="step reveal d1">
+        <div class="node mono">02</div>
+        <h3>Пилот</h3>
+        <p>Проверяем решение на одной задаче и сравниваем время до и после. Вы решаете, стоит ли его внедрять.</p>
+        <div class="out"><b>Результат</b>Замер «до / после» и расчёт экономии</div>
+      </div>
+      <div class="step reveal d2">
+        <div class="node mono">03</div>
+        <h3>Внедрение</h3>
+        <p>Встраиваем решение в ваши системы, обучаем команду и следим за качеством после запуска.</p>
+        <div class="out"><b>Результат</b>Работающий процесс и метрики качества</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRINCIPLES ================= -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx mono reveal">04 / Принципы</div>
+      <div><h2 class="reveal">Как мы <em>считаем пользу</em></h2></div>
+    </div>
+    <div class="princ">
+      <div class="pr reveal"><span class="mono">t<span>₀</span> → t<span>₁</span></span><p>Замеряем время на задачу до запуска и после. Это главная метрика пилота.</p></div>
+      <div class="pr reveal d1"><span class="mono">1<span>×</span>задача</span><p>Начинаем с одного процесса, а не с «цифровой трансформации» всего бизнеса.</p></div>
+      <div class="pr reveal d2"><span class="mono">human<span>+</span>AI</span><p>Человек проверяет спорные ответы модели — качество не падает ради скорости.</p></div>
+      <div class="pr reveal d3"><span class="mono">your<span>/</span>data</span><p>Работаем внутри ваших систем и с вашими требованиями к безопасности данных.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEAM ================= -->
+<section class="sec" id="team" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="idx mono reveal">05 / Команда</div>
+      <div><h2 class="reveal">Люди, <em>которые разберут вашу задачу</em></h2></div>
+    </div>
+    <div class="team">
+      <div class="member reveal">
+        <div class="avatar">А</div>
+        <div>
+          <h3>Алексей</h3>
+          <div class="role mono">Сооснователь</div>
+          <p>Короткое описание: опыт, экспертиза, за что отвечает в проектах.</p>
+        </div>
+      </div>
+      <div class="member reveal d1">
+        <div class="avatar">Р</div>
+        <div>
+          <h3>Руслан</h3>
+          <div class="role mono">Сооснователь</div>
+          <p>Короткое описание: опыт, экспертиза, за что отвечает в проектах.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp">
+      <div class="exp-head reveal">
+        <h3>Наши эксперты работали в ведущих компаниях <span>по разработке продуктов</span></h3>
+        <span class="mono">Опыт команды</span>
+      </div>
+      <div class="logos reveal d1">
+        <div class="lg"><img src="logos/sber.svg" alt="Сбер" style="height:26px"></div>
+        <div class="lg"><img src="logos/vtb.svg" alt="ВТБ" style="height:30px"></div>
+        <div class="lg"><img src="logos/ozon.svg" alt="Ozon" style="height:24px"></div>
+        <div class="lg"><img src="logos/lamoda.svg" alt="Lamoda" style="height:22px"></div>
+        <div class="lg"><img src="logos/arenadata.svg" alt="Arenadata" style="height:24px"></div>
+        <div class="lg"><img src="logos/jetruby.svg" alt="JetRuby" style="height:32px"></div>
+        <div class="lg"><img src="logos/atom.svg" alt="Атом" style="height:18px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta sec" id="contact">
+  <canvas id="ctaNet"></canvas>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="idx mono" style="padding:0 0 18px">06 / Обсудить задачу</span>
+      <h2>Что отнимает время у&nbsp;вашей команды?</h2>
+      <p class="sub">Опишите процесс в паре предложений. Ответим, можно ли его автоматизировать и как проверить это на пилоте.</p>
+    </div>
+    <form id="form" class="reveal d1" novalidate>
+      <div class="fields">
+        <label>Задача
+          <textarea name="task" placeholder="Например: менеджеры вручную заполняют характеристики 3 000 товаров в месяц" required></textarea>
+        </label>
+        <label>Как с вами связаться
+          <input name="contact" placeholder="Telegram, телефон или почта" required>
+        </label>
+        <button class="btn btn-primary" type="submit">Обсудить задачу
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="fine">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</span>
+      </div>
+      <div class="sent">
+        <div class="ok"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 12.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h4>Заявка отправлена</h4>
+        <p>Свяжемся с вами в ближайшее время.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="#top" class="logo" style="font-size:16px">
+      <svg width="24" height="24" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M5 6L14 15M5 24L14 15M14 15H25" stroke="#7b8cff" stroke-width="1.6" stroke-linecap="round"/><circle cx="5" cy="6" r="2.6" fill="#06070c" stroke="#7b8cff" stroke-width="1.4"/><circle cx="5" cy="24" r="2.6" fill="#06070c" stroke="#7b8cff" stroke-width="1.4"/><circle cx="14" cy="15" r="2.6" fill="#06070c" stroke="#7b8cff" stroke-width="1.4"/><circle cx="25" cy="15" r="3.6" fill="#3d5afe"/></svg>
+      <span>Direction <b>AI</b></span>
+    </a>
+    <nav><a href="#catalog">Разметка</a><a href="#solutions">Решения</a><a href="#process">Процесс</a><a href="#contact">Контакты</a></nav>
+    <span class="mono" style="font-size:12px">© 2026 Direction AI</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- nav ---------- */
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('scrolled', scrollY > 20);
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+document.getElementById('burger').onclick = () => nav.classList.toggle('open');
+document.querySelectorAll('#navLinks a').forEach(a => a.onclick = () => nav.classList.remove('open'));
+
+/* ---------- reveal ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- spotlight ---------- */
+document.querySelectorAll('.card.spot, .sol .item').forEach(el => {
+  el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+});
+
+/* ---------- visibility helper ---------- */
+function whenVisible(el, cb) {
+  const o = new IntersectionObserver(es => es.forEach(e => cb(e.isIntersecting)), {threshold:0});
+  o.observe(el);
+}
+
+/* ---------- dot field: живое полотно частиц ---------- */
+function dotField(canvas, opts = {}) {
+  const ctx = canvas.getContext('2d');
+  const host = opts.host || canvas.parentElement;
+  const focus = opts.focus || [.72, .45];          // центр «дыхания» полотна
+  let w, h, dots = [], running = false, ripples = [];
+  const m = {x:-1e4, y:-1e4, tx:-1e4, ty:-1e4, on:0, want:0};
+
+  function resize() {
+    const dpr = Math.min(devicePixelRatio || 1, 2), r = canvas.getBoundingClientRect();
+    w = r.width; h = r.height;
+    canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    const gap = w < 700 ? 17 : (opts.gap || 21);
+    const cols = Math.ceil(w / gap) + 2, rows = Math.ceil(h / gap) + 2;
+    const ox = (w - (cols - 1) * gap) / 2, oy = (h - (rows - 1) * gap) / 2;
+    dots = [];
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const bx = ox + i * gap, by = oy + j * gap;
+      // небольшой шум в позициях, чтобы сетка не выглядела «механической»
+      dots.push({bx: bx + (Math.random() - .5) * 3, by: by + (Math.random() - .5) * 3, ox:0, oy:0, vx:0, vy:0, seed: Math.random() * 6.28});
+    }
+  }
+
+  // многослойное «дыхание»: сумма волн разных масштабов → значение -1..1
+  function field(x, y, t) {
+    const fx = w * focus[0], fy = h * focus[1];
+    const r = Math.hypot(x - fx, y - fy);
+    return (
+      Math.sin(x * .011 + t * .55) * .9 +
+      Math.sin(y * .014 - t * .42 + Math.sin(x * .004 + t * .2) * 2) * .8 +
+      Math.sin((x + y) * .007 + t * .31) * .7 +
+      Math.sin(r * .018 - t * 1.1) * 1.1
+    ) / 3.5;
+  }
+
+  const setMouse = e => { const r = canvas.getBoundingClientRect(); m.tx = e.clientX - r.left; m.ty = e.clientY - r.top; if (m.x < -5000) { m.x = m.tx; m.y = m.ty; } m.want = 1; };
+  host.addEventListener('pointermove', setMouse, {passive:true});
+  host.addEventListener('pointerdown', e => { setMouse(e); ripples.push({x:m.tx, y:m.ty, r:0}); }, {passive:true});
+  host.addEventListener('pointerleave', () => { m.want = 0; });
+
+  function frame(now) {
+    if (!running) return;
+    const t = now / 1000;
+    m.x += (m.tx - m.x) * .14; m.y += (m.ty - m.y) * .14;
+    m.on += (m.want - m.on) * .05;
+    ctx.clearRect(0, 0, w, h);
+
+    const R = Math.min(170, w * .22), R2 = R * R, sig = 2 * R2 * .35;
+    ripples = ripples.filter(rp => rp.r < Math.max(w, h));
+    ripples.forEach(rp => rp.r += 9);
+
+    for (const d of dots) {
+      const n = field(d.bx, d.by, t);
+      // базовое смещение: полотно колышется по вертикали, как ткань
+      let tx = Math.cos(n * 3 + d.seed) * 2.2, ty = n * 9, lift = 0;
+
+      // курсор раздвигает частицы и «поднимает» их к зрителю
+      if (m.on > .01) {
+        const dx = d.bx - m.x, dy = d.by - m.y, d2 = dx * dx + dy * dy;
+        if (d2 < R2 * 3) {
+          const dd = Math.sqrt(d2) || 1, f = Math.exp(-d2 / sig) * m.on;
+          tx += dx / dd * f * 42; ty += dy / dd * f * 42;
+          // лёгкий вихрь вокруг курсора
+          tx += -dy / dd * f * 10; ty += dx / dd * f * 10;
+          lift = f;
+        }
+      }
+      // волны от клика
+      for (const rp of ripples) {
+        const dx = d.bx - rp.x, dy = d.by - rp.y, dd = Math.sqrt(dx * dx + dy * dy) || 1;
+        const k = Math.exp(-((dd - rp.r) ** 2) / 900) * Math.max(0, 1 - rp.r / 900);
+        if (k > .01) { tx += dx / dd * k * 22; ty += dy / dd * k * 22; lift = Math.max(lift, k * .8); }
+      }
+
+      // пружина: частицы догоняют цель с инерцией — отсюда «желейность»
+      d.vx += (tx - d.ox) * .07; d.vy += (ty - d.oy) * .07;
+      d.vx *= .84; d.vy *= .84;
+      d.ox += d.vx; d.oy += d.vy;
+
+      // глубина резкости: «ближние» частицы крупнее и ярче, дальние — мелкие и тусклые
+      const z = (n + 1) / 2;
+      const depth = Math.min(1, z * .9 + lift * .9);
+      const rad = .6 + depth * 1.6;
+      let a = .16 + depth * .78;
+      // мягкое затухание к краям
+      const ex = Math.min(d.bx, w - d.bx) / 120, ey = Math.min(d.by, h - d.by) / 120;
+      a *= Math.max(0, Math.min(1, ex, ey));
+      if (a < .02) continue;
+
+      const x = d.bx + d.ox, y = d.by + d.oy;
+      if (lift > .04) {
+        // у курсора — холодный циановый оттенок
+        const c = Math.min(1, lift * 1.4);
+        ctx.fillStyle = `rgba(${Math.round(210 - 118 * c)},${Math.round(218 + 7 * c)},255,${Math.min(1, a + c * .2)})`;
+      } else {
+        ctx.fillStyle = z > .62 ? `rgba(170,182,255,${a})` : `rgba(205,212,238,${a})`;
+      }
+      if (rad < 1.1) ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+      else { ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.283); ctx.fill(); }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  resize();
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 120); });
+  if (reduce) { running = true; frame(0); running = false; return; }
+  whenVisible(canvas, v => { if (v && !running) { running = true; requestAnimationFrame(frame); } else if (!v) running = false; });
+}
+dotField(document.getElementById('heroNet'));
+dotField(document.getElementById('ctaNet'), {focus:[.25, .55], gap:24});
+
+/* ---------- cluster: chaos -> structure ---------- */
+(function cluster() {
+  const c = document.getElementById('cluster'), ctx = c.getContext('2d');
+  const cats = [
+    {name:'Обувь', col:[92,225,255]}, {name:'Одежда', col:[123,140,255]},
+    {name:'Электроника', col:[74,222,128]}, {name:'Дом и сад', col:[255,184,108]}
+  ];
+  const ph1 = document.getElementById('ph1'), ph2 = document.getElementById('ph2');
+  let w, h, dots = [], centers = [], running = false, t0 = performance.now();
+  function layout() {
+    const dpr = Math.min(devicePixelRatio || 1, 2), r = c.getBoundingClientRect();
+    w = r.width; h = r.height; c.width = w*dpr; c.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    const cols = w > 520 ? 4 : 2, rows = cols === 4 ? 1 : 2;
+    centers = cats.map((_, i) => ({x: w * ((i % cols) + .5) / cols, y: h * (Math.floor(i / cols) + .5) / rows + (cols===4?10:0)}));
+    const rad = Math.min(w / cols, h / rows) * .32;
+    const n = Math.min(220, Math.floor(w * h / 1300));
+    dots = Array.from({length:n}, (_, i) => {
+      const k = i % 4, ang = Math.random() * Math.PI * 2, rr = Math.sqrt(Math.random()) * rad;
+      return {k, hx:Math.random()*w, hy:Math.random()*h, ph:Math.random()*6.28, sp:.4+Math.random()*.6,
+        tx:centers[k].x + Math.cos(ang)*rr, ty:centers[k].y + Math.sin(ang)*rr, r:1.3+Math.random()*1.4};
+    });
+  }
+  const ease = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;
+  const clamp = x => Math.max(0, Math.min(1, x));
+  function frame(now) {
+    if (!running) return;
+    const T = 8, t = ((now - t0) / 1000) % T, time = now / 1000;
+    let p = t < 2.2 ? 0 : t < 4.4 ? ease(clamp((t - 2.2) / 2.2)) : t < 6.8 ? 1 : 1 - ease(clamp((t - 6.8) / 1.2));
+    ph1.classList.toggle('on', p < .5); ph2.classList.toggle('on', p >= .5);
+    ctx.clearRect(0,0,w,h);
+    const pos = dots.map(d => {
+      const cx = d.hx + Math.sin(time*d.sp + d.ph) * 18, cy = d.hy + Math.cos(time*d.sp*.8 + d.ph) * 14;
+      const jx = Math.sin(time*1.3 + d.ph) * 1.5 * p;
+      return {x: cx + (d.tx - cx) * p + jx, y: cy + (d.ty - cy) * p};
+    });
+    // links within clusters
+    if (p > .05) {
+      ctx.lineWidth = .6;
+      for (let i = 0; i < dots.length; i++) for (let j = i+1; j < dots.length; j++) {
+        if (dots[i].k !== dots[j].k) continue;
+        const dx = pos[i].x - pos[j].x, dy = pos[i].y - pos[j].y, d2 = dx*dx + dy*dy;
+        if (d2 < 900) { const col = cats[dots[i].k].col; ctx.strokeStyle = `rgba(${col},${(1 - d2/900) * .45 * p})`; ctx.beginPath(); ctx.moveTo(pos[i].x,pos[i].y); ctx.lineTo(pos[j].x,pos[j].y); ctx.stroke(); }
+      }
+    }
+    dots.forEach((d, i) => {
+      const col = cats[d.k].col, g = [140,146,170];
+      const rgb = g.map((v, j) => Math.round(v + (col[j] - v) * p));
+      ctx.fillStyle = `rgba(${rgb},${.55 + .4*p})`;
+      ctx.beginPath(); ctx.arc(pos[i].x, pos[i].y, d.r, 0, 7); ctx.fill();
+    });
+    if (p > .01) {
+      ctx.font = '500 12px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+      centers.forEach((cn, i) => {
+        const rad = Math.min(w / (w > 520 ? 4 : 2), h) * .32;
+        ctx.fillStyle = `rgba(238,240,247,${p})`;
+        ctx.fillText(cats[i].name, cn.x, cn.y + rad + 22);
+        ctx.strokeStyle = `rgba(${cats[i].col},${.25*p})`; ctx.setLineDash([3,4]);
+        ctx.beginPath(); ctx.arc(cn.x, cn.y, rad + 8, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+      });
+    }
+    requestAnimationFrame(frame);
+  }
+  layout(); addEventListener('resize', layout);
+  whenVisible(c, v => { if (v && !running) { running = true; requestAnimationFrame(frame); } else if (!v) running = false; });
+})();
+
+/* ---------- labeling demo ---------- */
+(function demo() {
+  const items = [
+    {raw:'Кроссовки муж NIKE Air Zoom черн. р.42 сетка', conf:.97, attrs:[['Категория','Обувь / Кроссовки'],['Бренд','Nike'],['Пол','Мужской'],['Цвет','Чёрный'],['Размер','42'],['Материал','Текстиль']]},
+    {raw:'Платье миди жен. зел. хлопок 100% р-р 46', conf:.95, attrs:[['Категория','Одежда / Платья'],['Пол','Женский'],['Длина','Миди'],['Цвет','Зелёный'],['Материал','Хлопок'],['Размер','46 (RU)']]},
+    {raw:'Смартфон 6,1" 128гб синий 2SIM 5G', conf:.98, attrs:[['Категория','Электроника / Смартфоны'],['Диагональ','6.1″'],['Память','128 ГБ'],['Цвет','Синий'],['SIM','2'],['Сеть','5G']]},
+  ];
+  const raw = document.getElementById('raw'), chips = document.getElementById('chips'),
+        bar = document.getElementById('confBar'), val = document.getElementById('confVal'),
+        st = document.getElementById('demoStatus'), cnt = document.getElementById('demoCount');
+  let started = false;
+  async function run() {
+    let i = 0;
+    for (;;) {
+      const it = items[i % items.length];
+      cnt.textContent = `${i % items.length + 1} / ${items.length}`;
+      chips.innerHTML = ''; bar.style.width = '0'; val.textContent = '—'; st.textContent = 'Чтение';
+      raw.innerHTML = '<span></span><span class="caret"></span>';
+      const s = raw.firstChild;
+      for (const ch of it.raw) { s.textContent += ch; await sleep(reduce ? 0 : 26); }
+      await sleep(350); st.textContent = 'Извлечение атрибутов';
+      for (const [k, v] of it.attrs) {
+        const el = document.createElement('div');
+        el.className = 'chip'; el.innerHTML = `<span class="k">${k}</span><span class="v">${v}</span>`;
+        chips.appendChild(el);
+        requestAnimationFrame(() => el.classList.add('in', 'fresh'));
+        setTimeout(() => el.classList.remove('fresh'), 700);
+        await sleep(240);
+      }
+      st.textContent = 'Готово';
+      bar.style.width = (it.conf * 100) + '%'; val.textContent = it.conf.toFixed(2);
+      await sleep(3200);
+      i++;
+    }
+  }
+  whenVisible(document.querySelector('.console'), v => { if (v && !started) { started = true; run(); } });
+})();
+
+/* ---------- search compare ---------- */
+(function search() {
+  const q = document.getElementById('q'), box = document.querySelector('.search');
+  const bad = box.querySelectorAll('[data-g="1"]'), good = box.querySelectorAll('[data-g="2"]');
+  const cb = document.getElementById('cntBad'), cg = document.getElementById('cntGood');
+  const text = 'зелёное платье из хлопка';
+  let started = false;
+  async function run() {
+    for (;;) {
+      q.textContent = ''; cb.textContent = '—'; cg.textContent = '—';
+      [...bad, ...good].forEach(e => e.classList.remove('in'));
+      await sleep(500);
+      for (const ch of text) { q.textContent += ch; await sleep(reduce ? 0 : 55); }
+      await sleep(450);
+      cb.textContent = '1 товар'; bad.forEach((e, i) => setTimeout(() => e.classList.add('in'), i * 150));
+      await sleep(500);
+      cg.textContent = '37 товаров'; good.forEach((e, i) => setTimeout(() => e.classList.add('in'), i * 170));
+      await sleep(6000);
+    }
+  }
+  whenVisible(box, v => { if (v && !started) { started = true; run(); } });
+})();
+
+/* ---------- form ---------- */
+const form = document.getElementById('form');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const task = form.task.value.trim(), contact = form.contact.value.trim();
+  form.task.style.borderColor = task ? '' : '#ff7a7a';
+  form.contact.style.borderColor = contact ? '' : '#ff7a7a';
+  if (!task || !contact) return;
+  // TODO: отправка заявки (Telegram-бот / CRM / почта)
+  form.classList.add('done');
+});
+})();
+</script>
+</body>
+</html>
