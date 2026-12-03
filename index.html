@@ -104,7 +104,7 @@ button,input,textarea{font:inherit;color:inherit}
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:var(--r-btn);font-weight:500;font-size:16px;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .3s,background .3s,border-color .3s,opacity .2s;white-space:nowrap}
 .btn-primary{background:var(--btn-bg);color:var(--btn-fg);box-shadow:var(--btn-shadow)}
-.btn-primary:hover{transform:translateY(-1px);box-shadow:var(--btn-shadow-h)}
+.btn-primary:hover{box-shadow:var(--btn-shadow-h)}
 .btn-ghost{border-color:var(--line2);background:var(--ghost-bg)}
 .btn-ghost:hover{border-color:var(--ghost-line-h);background:var(--ghost-bg-h)}
 .btn svg{transition:transform .25s}
@@ -399,8 +399,7 @@ footer .logo{color:var(--text)}
     <h1 class="reveal d1">Убираем <span class="grad">ручную работу</span> из&nbsp;бизнес-процессов</h1>
     <p class="lead reveal d2">Берём повторяющиеся задачи вашей команды и&nbsp;на&nbsp;пилоте измеряем, <strong>сколько времени экономит ИИ</strong>. Размечаем данные, разбираем документы, сортируем обращения.</p>
     <div class="hero-cta reveal d3">
-      <a href="#contact" class="btn btn-primary">Разобрать мою задачу
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#contact" class="btn btn-primary">Разобрать мою задачу</a>
       <a href="#catalog" class="btn btn-ghost">Разметка каталога</a>
     </div>
   </div>
