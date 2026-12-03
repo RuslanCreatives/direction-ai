@@ -155,11 +155,7 @@ button,input,textarea{font:inherit;color:inherit}
   radial-gradient(600px 400px at 95% 85%,var(--glow2),transparent 70%),
   linear-gradient(90deg,rgba(var(--bg-rgb),.9) 0%,rgba(var(--bg-rgb),.6) 30%,rgba(var(--bg-rgb),0) 58%);pointer-events:none;z-index:1}
 .hero .wrap{position:relative;z-index:2;width:100%}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line2);padding:7px 14px 7px 12px;border-radius:var(--r-pill);background:var(--ghost-bg)}
-[data-theme="dark"] .eyebrow{border-color:transparent;background:#1a1a1a}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 2s infinite}
-@keyframes pulse{50%{opacity:.4}}
-h1{font-size:clamp(40px,6.6vw,92px);line-height:1;letter-spacing:var(--h1-ls);font-weight:var(--hw);margin:28px 0 26px;max-width:11.5em}
+h1{font-size:clamp(40px,6.6vw,92px);line-height:1;letter-spacing:var(--h1-ls);font-weight:var(--hw);margin:0 0 26px;max-width:11.5em}
 .grad{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
 [data-theme="dark"] .grad{background:#262626;-webkit-background-clip:border-box;background-clip:border-box;color:#fff;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .lead{font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:34em;line-height:1.6}
@@ -364,7 +360,7 @@ footer .logo{color:var(--text)}
 .reveal.in{opacity:1;transform:none}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-@media(max-width:640px){.wrap{padding:0 16px}h1{margin:22px 0 20px}.hero{padding-top:110px}.hero-cta .btn{flex:1;justify-content:center}}
+@media(max-width:640px){.wrap{padding:0 16px}h1{margin:0 0 20px}.hero{padding-top:110px}.hero-cta .btn{flex:1;justify-content:center}}
 </style>
 </head>
 <body>
@@ -400,7 +396,6 @@ footer .logo{color:var(--text)}
   <canvas id="heroNet"></canvas>
 
   <div class="wrap">
-    <span class="eyebrow mono reveal"><i class="dot"></i>ИИ-студия для бизнеса</span>
     <h1 class="reveal d1">Убираем <span class="grad">ручную работу</span> из&nbsp;бизнес-процессов</h1>
     <p class="lead reveal d2">Берём повторяющиеся задачи вашей команды и&nbsp;на&nbsp;пилоте измеряем, <strong>сколько времени экономит ИИ</strong>. Размечаем данные, разбираем документы, сортируем обращения.</p>
     <div class="hero-cta reveal d3">
