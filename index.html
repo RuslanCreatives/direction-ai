@@ -37,7 +37,8 @@
   --logo-line:#0a0a0a; --logo-dot:#7c3aed;
   --raw-color:#262626; --panel-bg:rgba(255,255,255,.88); --mark-bg:rgba(124,58,237,.1);
   --sw-on-bg:#0a0a0a; --sw-on-fg:#fff;
-  --case-bg:#ffffff; --tile-bg:#7c3aed; --tile-fg:#fff; --tile-sub:rgba(255,255,255,.82);
+  --case-bg:#ffffff; --res-bg:#faf8ff; --res-dot:rgba(124,58,237,.22); --res-num:linear-gradient(100deg,#7c3aed 0%,#db2777 60%,#f97316 100%);
+  --bar-was:#d4d4d4; --bar-now:linear-gradient(90deg,#7c3aed,#db2777);
   --tag-bg:transparent; --tag-line:rgba(124,58,237,.35); --tag-fg:#6d28d9;
   --dot-rgb:120,120,128; --dot2-rgb:70,70,80; --hot-rgb:124,58,237; --dot-a:.7;
   --cl-rgb:170,170,170; --cats:249,115,22|124,58,237|34,197,94|59,130,246;
@@ -62,7 +63,8 @@
   --logo-line:#fff; --logo-dot:#4f8cff;
   --raw-color:#e5e5e5; --panel-bg:#0a0a0a; --mark-bg:rgba(79,140,255,.18);
   --sw-on-bg:#fff; --sw-on-fg:#000;
-  --case-bg:#111; --tile-bg:#1c1c1c; --tile-fg:#fff; --tile-sub:#a1a1a1;
+  --case-bg:#0a0a0a; --res-bg:#111; --res-dot:rgba(255,255,255,.13); --res-num:linear-gradient(#fff,#fff);
+  --bar-was:#3a3a3a; --bar-now:#4f8cff;
   --tag-bg:#262626; --tag-line:transparent; --tag-fg:#e5e5e5;
   --dot-rgb:150,150,150; --dot2-rgb:79,140,255; --hot-rgb:255,59,48; --dot-a:.9;
   --cl-rgb:100,100,100; --cats:79,140,255|255,255,255|255,59,48|140,140,140;
@@ -243,28 +245,73 @@ h2 em{font-style:normal;color:var(--muted)}
 .note{font-size:11.5px;color:var(--dim)}
 @media(max-width:480px){.s-cols{grid-template-columns:1fr}}
 
-/* ---------- cases ---------- */
-.cases{display:flex;flex-direction:column;gap:20px}
-.case{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;padding:20px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--case-bg);box-shadow:var(--card-shadow)}
-[data-theme="dark"] .case{border-color:transparent}
-.case-main{padding:20px;display:flex;flex-direction:column;align-items:flex-start}
-.case-top{display:flex;justify-content:space-between;align-items:center;gap:14px 20px;width:100%;flex-wrap:wrap;margin-bottom:40px}
-.case-logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:-.01em;color:var(--text)}
+/* ---------- cases: слайдер ---------- */
+.cases-bleed{position:relative}
+.cases-track{display:flex;gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;
+  padding:4px max(32px, calc((100% - var(--maxw)) / 2 + 32px)) 24px;scroll-padding-inline:max(32px, calc((100% - var(--maxw)) / 2 + 32px));cursor:grab}
+.cases-track::-webkit-scrollbar{display:none}
+.cases-track.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.cases-track.drag *{pointer-events:none}
+.case{flex:0 0 min(940px, 84%);scroll-snap-align:start;display:grid;grid-template-columns:1fr 1.05fr;border:1px solid var(--line);border-radius:var(--r-card);background:var(--case-bg);box-shadow:var(--card-shadow);overflow:hidden;opacity:.5;transition:opacity .5s,border-color .5s}
+.case.on{opacity:1}
+[data-theme="dark"] .case{border-color:var(--line)}
+.case-main{padding:36px 36px 32px;display:flex;flex-direction:column;align-items:flex-start;min-height:480px}
+.case-logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:-.01em;color:var(--text);margin-bottom:auto;padding-bottom:40px}
 .case-logo i{width:22px;height:22px;background:currentColor;display:block;flex:none}
-.case-logo i.sq{border-radius:6px}.case-logo i.ci{border-radius:50%}.case-logo i.di{border-radius:3px;transform:rotate(45deg) scale(.82)}
+.case-logo i.sq{border-radius:6px}.case-logo i.ci{border-radius:50%}.case-logo i.di{border-radius:3px;transform:rotate(45deg) scale(.82)}.case-logo i.tr{clip-path:polygon(50% 0,100% 100%,0 100%)}
 [data-theme="dark"] .case-logo i{border-radius:0}
 [data-theme="dark"] .case-logo i.ci{border-radius:50%}
-.case-tags{display:flex;gap:6px;flex-wrap:wrap}
+.case-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
 .case-tags span{font-size:13px;line-height:1;padding:7px 12px;border-radius:var(--r-pill);border:1px solid var(--tag-line);background:var(--tag-bg);color:var(--tag-fg);white-space:nowrap}
-.case h3{font-size:clamp(24px,2.6vw,36px);font-weight:var(--hw);letter-spacing:-.025em;line-height:1.12;margin-bottom:16px;max-width:17em}
-.case-main p{color:var(--muted);font-size:16.5px;max-width:34em;margin-bottom:36px}
-.case-btn{margin-top:auto}
-.case-stats{display:grid;gap:12px;grid-auto-rows:1fr}
-.stat{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;min-height:132px;padding:24px 20px;border-radius:calc(var(--r-card) - 6px);background:var(--tile-bg);color:var(--tile-fg)}
-[data-theme="dark"] .stat{box-shadow:inset 0 2px 0 var(--accent2)}
-.stat b{font-size:clamp(36px,3.8vw,54px);font-weight:600;letter-spacing:-.035em;line-height:1}
-.stat span{font-size:15px;line-height:1.35;color:var(--tile-sub);max-width:22em}
-@media(max-width:900px){.case{grid-template-columns:1fr;padding:12px}.case-main{padding:14px 10px 6px}.case-top{margin-bottom:28px}.stat{min-height:112px}}
+.case h3{font-size:clamp(24px,2.3vw,32px);font-weight:var(--hw);letter-spacing:-.025em;line-height:1.14;margin-bottom:14px}
+.case-main p{color:var(--muted);font-size:16px;margin-bottom:30px}
+/* панель результата */
+.case-res{position:relative;display:flex;flex-direction:column;padding:36px;background:var(--res-bg);border-left:1px solid var(--line);overflow:hidden}
+.case-res::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--res-dot) 1px,transparent 1.4px);background-size:18px 18px;-webkit-mask-image:linear-gradient(200deg,#000,transparent 65%);mask-image:linear-gradient(200deg,#000,transparent 65%);pointer-events:none}
+.case-res>*{position:relative}
+.res-k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.res-big{font-size:clamp(72px,8.4vw,124px);font-weight:600;letter-spacing:-.055em;line-height:.9;margin:18px 0 12px;background:var(--res-num);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.res-cap{font-size:17px;color:var(--text);max-width:18em;line-height:1.35}
+.ba{margin:auto 0 0;padding-top:30px;display:grid;gap:10px}
+.ba-row{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:12px;font-size:13px}
+.ba-row .l{color:var(--dim)}
+.ba-row .v{font-weight:600;font-variant-numeric:tabular-nums;min-width:4.5em;text-align:right}
+.ba-row .bar{height:8px;border-radius:var(--r-pill);background:var(--line)}
+.ba-row .bar i{display:block;height:100%;width:0;border-radius:inherit;transition:width 1.1s cubic-bezier(.2,.7,.2,1) .15s}
+.ba-row.was .bar i{background:var(--bar-was)}
+.ba-row.now .bar i{background:var(--bar-now)}
+.case.on .ba-row .bar i{width:var(--w)}
+.ba-what{font-size:13px;color:var(--muted);margin-bottom:2px}
+.res-more{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin:26px -36px -36px}
+.res-more div{padding:18px 36px 22px}
+.res-more div+div{border-left:1px solid var(--line)}
+.res-more b{display:block;font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-bottom:4px}
+.res-more span{font-size:13.5px;color:var(--muted);line-height:1.35;display:block}
+/* управление */
+.cases-ctl{display:flex;align-items:center;gap:24px;margin-top:12px}
+.cases-num{font-size:13px;color:var(--dim);min-width:64px}
+.cases-num b{color:var(--text);font-weight:500}
+.cases-dots{flex:1;display:flex;gap:6px}
+.cases-dots button{flex:1;height:22px;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.cases-dots button::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:var(--line2);border-radius:2px;transition:background .3s}
+.cases-dots button[aria-current="true"]::before{background:var(--accent2)}
+.cases-dots button:hover::before{background:var(--dim)}
+.cases-dots button[aria-current="true"]:hover::before{background:var(--accent2)}
+.cases-arrows{display:flex;gap:8px}
+.cases-arrows button{width:48px;height:48px;display:grid;place-items:center;border-radius:var(--r-pill);border:1px solid var(--line2);background:var(--ghost-bg);color:var(--text);cursor:pointer;transition:border-color .3s,background .3s,opacity .3s}
+.cases-arrows button:hover{border-color:var(--ghost-line-h);background:var(--ghost-bg-h)}
+.cases-arrows button:disabled{opacity:.35;cursor:default}
+@media(max-width:900px){
+  .case{flex-basis:88%;grid-template-columns:1fr}
+  .case-main{min-height:0;padding:26px 22px 24px}
+  .case-logo{padding-bottom:28px}
+  .case-res{border-left:0;border-top:1px solid var(--line);padding:26px 22px}
+  .res-more{margin:22px -22px -26px}.res-more div{padding:16px 22px 18px}
+  .cases-track{padding-inline:16px;scroll-padding-inline:16px;gap:12px}
+  .cases-arrows button{width:42px;height:42px}
+}
+@media(max-width:640px){.cases-num{display:none}.res-more b{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.ba-row .bar i{transition:none}}
 
 /* ---------- solutions grid ---------- */
 .sol{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;box-shadow:var(--card-shadow)}
@@ -480,7 +527,7 @@ footer .logo{color:var(--text)}
 </section>
 
 <!-- ================= CASES ================= -->
-<!-- Логотипы и цифры — временные, заменить на реальные кейсы -->
+<!-- Логотипы, тексты и цифры — временные, заменить на реальные кейсы -->
 <section class="sec" id="cases" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
@@ -490,57 +537,118 @@ footer .logo{color:var(--text)}
         <p class="reveal d1">Каждый проект начинается с&nbsp;замера «до», поэтому о&nbsp;результате мы говорим цифрами.</p>
       </div>
     </div>
+  </div>
 
-    <div class="cases">
-      <article class="case reveal">
+  <div class="cases-bleed reveal">
+    <div class="cases-track" id="casesTrack" tabindex="0" role="region" aria-roledescription="карусель" aria-label="Кейсы студии">
+
+      <article class="case" aria-roledescription="слайд" aria-label="1 из 4">
         <div class="case-main">
-          <div class="case-top">
-            <div class="case-logo"><i class="sq"></i>Логотип</div>
-            <div class="case-tags"><span>E-commerce</span><span>Разметка данных</span><span>Поиск</span></div>
-          </div>
+          <div class="case-logo"><i class="sq"></i>Логотип</div>
+          <div class="case-tags"><span>E-commerce</span><span>Разметка данных</span><span>Поиск</span></div>
           <h3>Разметка каталога, после которой поиск находит товары</h3>
-          <p>Разметили 120&nbsp;000 карточек: извлекли атрибуты, привели значения к&nbsp;единому справочнику и&nbsp;добавили синонимы. Поиск и&nbsp;фильтры начали находить товары по&nbsp;реальным запросам покупателей.</p>
-          <a href="#" class="btn btn-ghost case-btn" data-soon>Посмотреть кейс</a>
+          <p>Разметили 120&nbsp;000 карточек: извлекли атрибуты, привели значения к&nbsp;единому справочнику и&nbsp;добавили синонимы. Поиск и&nbsp;фильтры начали находить товары по&nbsp;реальным запросам.</p>
+          <a href="#" class="btn btn-ghost" data-soon>Посмотреть кейс</a>
         </div>
-        <div class="case-stats">
-          <div class="stat"><b>+38%</b><span>к конверсии из поиска в&nbsp;заказ</span></div>
-          <div class="stat"><b>−72%</b><span>запросов с&nbsp;пустой выдачей</span></div>
-          <div class="stat"><b>3&nbsp;недели</b><span>на разметку 120&nbsp;000 SKU</span></div>
+        <div class="case-res">
+          <div class="res-k mono">Результат</div>
+          <div class="res-big">+38%</div>
+          <div class="res-cap">конверсии из&nbsp;поиска в&nbsp;заказ</div>
+          <div class="ba">
+            <div class="ba-what">Запросы с&nbsp;пустой выдачей</div>
+            <div class="ba-row was"><span class="l">было</span><span class="bar"><i style="--w:100%"></i></span><span class="v">31%</span></div>
+            <div class="ba-row now"><span class="l">стало</span><span class="bar"><i style="--w:29%"></i></span><span class="v">9%</span></div>
+          </div>
+          <div class="res-more">
+            <div><b>120&nbsp;000</b><span>SKU размечено</span></div>
+            <div><b>3&nbsp;недели</b><span>от&nbsp;старта до&nbsp;запуска</span></div>
+          </div>
         </div>
       </article>
 
-      <article class="case reveal">
+      <article class="case" aria-roledescription="слайд" aria-label="2 из 4">
         <div class="case-main">
-          <div class="case-top">
-            <div class="case-logo"><i class="ci"></i>Логотип</div>
-            <div class="case-tags"><span>Логистика</span><span>Документы</span><span>ERP</span></div>
-          </div>
+          <div class="case-logo"><i class="ci"></i>Логотип</div>
+          <div class="case-tags"><span>Логистика</span><span>Документы</span><span>ERP</span></div>
           <h3>ИИ-обработка входящих документов в&nbsp;ERP</h3>
           <p>Агент читает счета и&nbsp;накладные, извлекает реквизиты и&nbsp;суммы и&nbsp;заносит их&nbsp;в&nbsp;ERP. Сотрудник проверяет только документы, в&nbsp;которых модель не&nbsp;уверена.</p>
-          <a href="#" class="btn btn-ghost case-btn" data-soon>Посмотреть кейс</a>
+          <a href="#" class="btn btn-ghost" data-soon>Посмотреть кейс</a>
         </div>
-        <div class="case-stats">
-          <div class="stat"><b>−80%</b><span>ручного ввода данных</span></div>
-          <div class="stat"><b>20&nbsp;сек</b><span>на документ вместо 4&nbsp;минут</span></div>
-          <div class="stat"><b>99%</b><span>точность извлечения полей</span></div>
+        <div class="case-res">
+          <div class="res-k mono">Результат</div>
+          <div class="res-big">×12</div>
+          <div class="res-cap">быстрее обработка одного документа</div>
+          <div class="ba">
+            <div class="ba-what">Время на&nbsp;документ</div>
+            <div class="ba-row was"><span class="l">было</span><span class="bar"><i style="--w:100%"></i></span><span class="v">4&nbsp;мин</span></div>
+            <div class="ba-row now"><span class="l">стало</span><span class="bar"><i style="--w:8%"></i></span><span class="v">20&nbsp;сек</span></div>
+          </div>
+          <div class="res-more">
+            <div><b>−80%</b><span>ручного ввода данных</span></div>
+            <div><b>99%</b><span>точность извлечения полей</span></div>
+          </div>
         </div>
       </article>
 
-      <article class="case reveal">
+      <article class="case" aria-roledescription="слайд" aria-label="3 из 4">
         <div class="case-main">
-          <div class="case-top">
-            <div class="case-logo"><i class="di"></i>Логотип</div>
-            <div class="case-tags"><span>Финансы</span><span>Helpdesk</span><span>RAG</span></div>
-          </div>
+          <div class="case-logo"><i class="di"></i>Логотип</div>
+          <div class="case-tags"><span>Финансы</span><span>Helpdesk</span><span>RAG</span></div>
           <h3>Ассистент поддержки на&nbsp;базе знаний компании</h3>
           <p>Ассистент отвечает клиентам на&nbsp;типовые вопросы по&nbsp;регламентам со&nbsp;ссылкой на&nbsp;источник, а&nbsp;сложные обращения передаёт оператору с&nbsp;готовым черновиком ответа.</p>
-          <a href="#" class="btn btn-ghost case-btn" data-soon>Посмотреть кейс</a>
+          <a href="#" class="btn btn-ghost" data-soon>Посмотреть кейс</a>
         </div>
-        <div class="case-stats">
-          <div class="stat"><b>65%</b><span>обращений закрыто без участия оператора</span></div>
-          <div class="stat"><b>×3</b><span>быстрее первый ответ клиенту</span></div>
+        <div class="case-res">
+          <div class="res-k mono">Результат</div>
+          <div class="res-big">65%</div>
+          <div class="res-cap">обращений закрыто без&nbsp;участия оператора</div>
+          <div class="ba">
+            <div class="ba-what">Время до&nbsp;первого ответа</div>
+            <div class="ba-row was"><span class="l">было</span><span class="bar"><i style="--w:100%"></i></span><span class="v">6&nbsp;мин</span></div>
+            <div class="ba-row now"><span class="l">стало</span><span class="bar"><i style="--w:6%"></i></span><span class="v">20&nbsp;сек</span></div>
+          </div>
+          <div class="res-more">
+            <div><b>24/7</b><span>ответы без&nbsp;ночной смены</span></div>
+            <div><b>−40%</b><span>нагрузки на&nbsp;первую линию</span></div>
+          </div>
         </div>
       </article>
+
+      <article class="case" aria-roledescription="слайд" aria-label="4 из 4">
+        <div class="case-main">
+          <div class="case-logo"><i class="tr"></i>Логотип</div>
+          <div class="case-tags"><span>Ритейл</span><span>Аналитика</span><span>ИИ-агент</span></div>
+          <h3>Еженедельные отчёты, которые собирает агент</h3>
+          <p>Агент сам выгружает данные из&nbsp;учётной системы и&nbsp;CRM, сверяет их&nbsp;и&nbsp;пишет сводку для руководителей с&nbsp;выводами и&nbsp;отклонениями от&nbsp;плана.</p>
+          <a href="#" class="btn btn-ghost" data-soon>Посмотреть кейс</a>
+        </div>
+        <div class="case-res">
+          <div class="res-k mono">Результат</div>
+          <div class="res-big">160&nbsp;ч</div>
+          <div class="res-cap">в&nbsp;месяц освободилось у&nbsp;аналитиков</div>
+          <div class="ba">
+            <div class="ba-what">Подготовка недельного отчёта</div>
+            <div class="ba-row was"><span class="l">было</span><span class="bar"><i style="--w:100%"></i></span><span class="v">2&nbsp;дня</span></div>
+            <div class="ba-row now"><span class="l">стало</span><span class="bar"><i style="--w:4%"></i></span><span class="v">15&nbsp;мин</span></div>
+          </div>
+          <div class="res-more">
+            <div><b>12</b><span>отчётов собираются сами</span></div>
+            <div><b>0</b><span>ручных выгрузок в&nbsp;Excel</span></div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="cases-ctl reveal">
+      <div class="cases-num mono"><b id="casesCur">01</b> / 04</div>
+      <div class="cases-dots" id="casesDots"></div>
+      <div class="cases-arrows">
+        <button type="button" id="casesPrev" aria-label="Предыдущий кейс"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" id="casesNext" aria-label="Следующий кейс"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
     </div>
   </div>
 </section>
@@ -750,6 +858,69 @@ function setTheme(t, save) {
 document.querySelectorAll('.theme-sw button').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.t, true)));
 setTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark', false);
 document.querySelectorAll('[data-soon]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+/* ---------- кейсы: слайдер ---------- */
+(function () {
+  const track = document.getElementById('casesTrack');
+  if (!track) return;
+  const cards = [...track.querySelectorAll('.case')];
+  const dotsBox = document.getElementById('casesDots'), cur = document.getElementById('casesCur');
+  const prev = document.getElementById('casesPrev'), next = document.getElementById('casesNext');
+  const pad = n => String(n).padStart(2, '0');
+  let active = 0;
+  const dots = cards.map((c, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', 'Кейс ' + (i + 1));
+    b.onclick = () => go(i);
+    dotsBox.appendChild(b); return b;
+  });
+  const snapLeft = i => cards[i].offsetLeft - cards[0].offsetLeft;
+  function go(i) {
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    track.scrollTo({ left: snapLeft(i), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  function update() {
+    const x = track.scrollLeft, max = track.scrollWidth - track.clientWidth;
+    let best = 0, d = Infinity;
+    cards.forEach((c, i) => { const dd = Math.abs(snapLeft(i) - x); if (dd < d) { d = dd; best = i; } });
+    if (x >= max - 4) best = cards.length - 1;
+    active = best;
+    cards.forEach((c, i) => c.classList.toggle('on', i === best));
+    dots.forEach((b, i) => b.setAttribute('aria-current', i === best));
+    cur.textContent = pad(best + 1);
+    prev.disabled = x <= 4; next.disabled = x >= max - 4;
+  }
+  prev.onclick = () => go(active - 1);
+  next.onclick = () => go(active + 1);
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); }
+  });
+  let raf = 0;
+  track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+  addEventListener('resize', update);
+
+  // перетаскивание мышью
+  let down = null, moved = false;
+  track.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('a,button')) return;
+    down = { x: e.clientX, left: track.scrollLeft, i: active }; moved = false;
+  });
+  addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - down.x;
+    if (!moved && Math.abs(dx) > 5) { moved = true; track.classList.add('drag'); }
+    if (moved) track.scrollLeft = down.left - dx;
+  });
+  addEventListener('pointerup', e => {
+    if (!down) return;
+    const dx = e.clientX - down.x, start = down.i; down = null;
+    if (!moved) return;
+    track.classList.remove('drag');
+    go(Math.abs(dx) > 60 ? start + (dx < 0 ? 1 : -1) : start);
+  });
+  update();
+})();
+
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
