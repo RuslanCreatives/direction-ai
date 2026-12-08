@@ -244,6 +244,8 @@ h2 em{font-style:normal;color:var(--muted)}
 .case-logo i.sq{border-radius:6px}.case-logo i.ci{border-radius:50%}.case-logo i.di{border-radius:3px;transform:rotate(45deg) scale(.82)}.case-logo i.tr{clip-path:polygon(50% 0,100% 100%,0 100%)}
 [data-theme="dark"] .case-logo i{border-radius:0}
 [data-theme="dark"] .case-logo i.ci{border-radius:50%}
+.case-logo.brand-atlas{gap:9px;font-size:21px;font-weight:700;letter-spacing:-.03em}
+.case-logo svg{flex:none;display:block}
 .case-tags{display:flex;gap:6px;flex-wrap:wrap}
 .case-tags span{font-size:13px;line-height:1;padding:7px 12px;border-radius:var(--r-pill);border:1px solid var(--tag-line);background:var(--tag-bg);color:var(--tag-fg);white-space:nowrap}
 .case h3{font-size:clamp(24px,2.2vw,30px);font-weight:var(--hw);letter-spacing:-.025em;line-height:1.15;margin-bottom:12px}
