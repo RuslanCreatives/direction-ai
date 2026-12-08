@@ -22,7 +22,7 @@
   --logo-line:#0a0a0a; --logo-dot:#0a0a0a;
   --raw-color:#262626; --panel-bg:rgba(255,255,255,.88); --mark-bg:rgba(0,0,0,.07);
   --sw-on-bg:#0a0a0a; --sw-on-fg:#fff;
-  --case-bg:#ffffff; --tile-bg:#0a0a0a; --tile-fg:#fff; --tile-sub:rgba(255,255,255,.7);
+  --case-bg:#ffffff; --tile-bg:#ececec; --tile-fg:#0a0a0a; --tile-sub:#525252;
   --tag-bg:#f5f5f5; --tag-line:rgba(0,0,0,.06); --tag-fg:#404040;
   --dot-rgb:120,120,128; --dot2-rgb:70,70,80; --hot-rgb:10,10,10; --dot-a:.7;
   --cl-rgb:170,170,170; --cats:10,10,10|82,82,82|128,128,128|170,170,170;
@@ -244,7 +244,7 @@ h2 em{font-style:normal;color:var(--muted)}
 .case-logo i.sq{border-radius:6px}.case-logo i.ci{border-radius:50%}.case-logo i.di{border-radius:3px;transform:rotate(45deg) scale(.82)}.case-logo i.tr{clip-path:polygon(50% 0,100% 100%,0 100%)}
 [data-theme="dark"] .case-logo i{border-radius:0}
 [data-theme="dark"] .case-logo i.ci{border-radius:50%}
-.case-logo .lockup{display:block;height:26px;width:auto;flex:none;overflow:visible}
+.case-logo .lockup{display:block;height:26px;width:auto;flex:none}
 .case-tags{display:flex;gap:6px;flex-wrap:wrap}
 .case-tags span{font-size:13px;line-height:1;padding:7px 12px;border-radius:var(--r-pill);border:1px solid var(--tag-line);background:var(--tag-bg);color:var(--tag-fg);white-space:nowrap}
 .case h3{font-size:clamp(24px,2.2vw,30px);font-weight:var(--hw);letter-spacing:-.025em;line-height:1.15;margin-bottom:12px}
