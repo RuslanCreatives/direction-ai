@@ -46,7 +46,7 @@
 <!-- ================= HERO ================= -->
 <section class="hero" id="top">
   <canvas id="heroNet"></canvas>
-  <div class="pastel pastel-hero" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="glow glow-hero" aria-hidden="true"></div>
 
   <div class="wrap">
     <h1 class="reveal d1">Внедрение <span class="grad">ИИ‑технологий</span> в&nbsp;ваш бизнес</h1>
@@ -87,42 +87,42 @@
     <div class="sol reveal">
       <div class="item">
         <span class="num mono">/01</span>
-        <canvas class="ascii" data-shape="agents" aria-hidden="true"></canvas>
+        <canvas class="shape-dots" data-shape="agents" aria-hidden="true"></canvas>
         <h3>ИИ-агенты</h3>
         <p>Сами выполняют рутину в&nbsp;CRM, почте и&nbsp;учётных системах, а&nbsp;спорные случаи передают человеку.</p>
         <div class="tg"><span>агенты</span><span>интеграции</span><span>автоматизация</span></div>
       </div>
       <div class="item">
         <span class="num mono">/02</span>
-        <canvas class="ascii" data-shape="kb" aria-hidden="true"></canvas>
+        <canvas class="shape-dots" data-shape="kb" aria-hidden="true"></canvas>
         <h3>Ассистент по базе знаний</h3>
         <p>Отвечает сотрудникам по регламентам и инструкциям компании — со ссылкой на источник.</p>
         <div class="tg"><span>RAG</span><span>wiki</span></div>
       </div>
       <div class="item">
         <span class="num mono">/03</span>
-        <canvas class="ascii" data-shape="tickets" aria-hidden="true"></canvas>
+        <canvas class="shape-dots" data-shape="tickets" aria-hidden="true"></canvas>
         <h3>Обращения клиентов</h3>
         <p>Классификация и маршрутизация писем и тикетов, черновики ответов для операторов.</p>
         <div class="tg"><span>helpdesk</span><span>CRM</span></div>
       </div>
       <div class="item">
         <span class="num mono">/04</span>
-        <canvas class="ascii" data-shape="reports" aria-hidden="true"></canvas>
+        <canvas class="shape-dots" data-shape="reports" aria-hidden="true"></canvas>
         <h3>Отчёты и сводки</h3>
         <p>Собираем данные из разрозненных таблиц и систем в регулярные отчёты без ручного копирования.</p>
         <div class="tg"><span>BI</span><span>таблицы</span></div>
       </div>
       <div class="item">
         <span class="num mono">/05</span>
-        <canvas class="ascii" data-shape="saas" aria-hidden="true"></canvas>
+        <canvas class="shape-dots" data-shape="saas" aria-hidden="true"></canvas>
         <h3>Персональный SaaS</h3>
         <p>Создаём софт под потребности именно вашего бизнеса: CRM, ERP, Helpdesk и&nbsp;внутренние сервисы со&nbsp;встроенным ИИ.</p>
         <div class="tg"><span>под ключ</span><span>CRM</span><span>ERP</span><span>Helpdesk</span></div>
       </div>
       <div class="item">
         <span class="num mono">/06</span>
-        <canvas class="ascii" data-shape="catalog" aria-hidden="true"></canvas>
+        <canvas class="shape-dots" data-shape="catalog" aria-hidden="true"></canvas>
         <h3>Разметка каталога</h3>
         <p>Атрибуты, категории и синонимы для каждого SKU. Поиск и фильтры начинают находить товары.</p>
         <div class="tg"><span>e-com</span><span>поиск</span><span>PIM</span></div>
@@ -362,7 +362,7 @@
 <!-- ================= CTA ================= -->
 <section class="cta sec" id="contact">
   <canvas id="ctaNet"></canvas>
-  <div class="pastel pastel-cta" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="glow glow-cta" aria-hidden="true"></div>
   <div class="wrap">
     <div class="reveal">
       <span class="idx mono" style="padding:0 0 18px">07 / Обсудить задачу</span>
@@ -413,6 +413,19 @@ function readTheme() {
   TH.dot = rgb(g('--dot-rgb')); TH.dot2 = rgb(g('--dot2-rgb')); TH.hot = rgb(g('--hot-rgb'));
   TH.dotA = parseFloat(g('--dot-a')) || 1; TH.cl = rgb(g('--cl-rgb')); TH.text = g('--text-rgb');
   TH.cats = g('--cats').split('|').map(rgb);
+  TH.pal = g('--pal').split('|').map(rgb); TH.tintK = parseFloat(g('--tint-k')) || 0;
+}
+/* ---------- общий градиент: медленно переливается по всей ширине, частицы окрашиваются им ---------- */
+function palAt(x, y, W, H, t) {
+  let u = x / W * .8 + y / H * .3 + t * .035 + Math.sin(y / H * 3 + t * .3) * .08;
+  u -= Math.floor(u);
+  const P = TH.pal, p = u * P.length, i = Math.floor(p), f = p - i, s = f * f * (3 - 2 * f);
+  const A = P[i], B = P[(i + 1) % P.length];
+  return [A[0] + (B[0] - A[0]) * s, A[1] + (B[1] - A[1]) * s, A[2] + (B[2] - A[2]) * s];
+}
+function dotColor(x, y, W, H, t, depth, lift) {
+  const p = palAt(x, y, W, H, t), b = TH.dot, k = Math.min(1, TH.tintK * (.15 + depth * .85) + lift * .5);
+  return Math.round(b[0] + (p[0] - b[0]) * k) + ',' + Math.round(b[1] + (p[1] - b[1]) * k) + ',' + Math.round(b[2] + (p[2] - b[2]) * k);
 }
 function setTheme(t, save) {
   document.documentElement.setAttribute('data-theme', t);
@@ -605,13 +618,9 @@ function dotField(canvas, opts = {}) {
       if (a < .02) continue;
 
       const x = d.bx + d.ox, y = d.by + d.oy;
-      if (lift > .04) {
-        // у курсора — холодный циановый оттенок
-        const c = Math.min(1, lift * 1.4), b = TH.dot, hcol = TH.hot;
-        ctx.fillStyle = `rgba(${Math.round(b[0] + (hcol[0] - b[0]) * c)},${Math.round(b[1] + (hcol[1] - b[1]) * c)},${Math.round(b[2] + (hcol[2] - b[2]) * c)},${Math.min(1, (a + c * .2) * TH.dotA + c * .25)})`;
-      } else {
-        ctx.fillStyle = `rgba(${z > .62 ? TH.dot2 : TH.dot},${a * TH.dotA})`;
-      }
+      // цвет берётся из общего градиента студии: ближние частицы «ловят» цвет, дальние остаются серыми
+      const c = Math.min(1, lift * 1.4);
+      ctx.fillStyle = `rgba(${dotColor(d.bx, d.by, w, h, t, depth, lift)},${Math.min(1, (a + c * .2) * TH.dotA + c * .25)})`;
       if (rad < 1.1) ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
       else { ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.283); ctx.fill(); }
     }
@@ -626,8 +635,8 @@ function dotField(canvas, opts = {}) {
 dotField(document.getElementById('heroNet'));
 dotField(document.getElementById('ctaNet'), {focus:[.25, .55], gap:24});
 
-/* ---------- ascii: фигуры из символов в карточках решений ---------- */
-(function ascii() {
+/* ---------- фигуры из частиц в карточках решений ---------- */
+(function dotShapes() {
   // фигуры рисуются в квадрате 100×100; толщина линий задаёт «тело» фигуры
   const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
   const line = (c, ...p) => { c.beginPath(); c.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); c.stroke(); };
@@ -672,84 +681,80 @@ dotField(document.getElementById('ctaNet'), {focus:[.25, .55], gap:24});
       c.beginPath(); c.moveTo(10, 64); c.lineTo(50, 80); c.lineTo(90, 64); c.stroke();
     }
   };
-  const CH = ' .:-=+*#%@';
-  const RND = '!?$&<>[]{}()/\\|^~;';
 
-  function art(canvas) {
+  function shapeField(canvas) {
     const ctx = canvas.getContext('2d'), card = canvas.closest('.item') || canvas.parentElement;
+    const grid = canvas.closest('.sol') || card;
     const shape = SHAPES[canvas.dataset.shape];
-    let w, h, cells = [], running = false, last = 0, hov = 0, hovT = 0, mx = -1e4, my = -1e4;
-    const fs = 10, cw = 6.2, chh = 10;
+    let w, h, dots = [], running = false, gx = 0, gy = 0, GW = 1, GH = 1, born = false;
+    const m = {x:-1e4, y:-1e4, tx:-1e4, ty:-1e4, on:0, want:0};
 
     function build() {
-      const dpr = Math.min(devicePixelRatio || 1, 2), r = canvas.getBoundingClientRect();
+      const dpr = Math.min(devicePixelRatio || 1, 2), r = canvas.getBoundingClientRect(), g = grid.getBoundingClientRect();
       w = r.width; h = r.height; if (!w || !h) return;
+      gx = r.left - g.left; gy = r.top - g.top; GW = g.width; GH = g.height;
       canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const mk = () => { const m = document.createElement('canvas'); m.width = Math.ceil(w); m.height = Math.ceil(h); return m; };
+      const mk = () => { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); return c; };
       const sharp = mk(), sc = sharp.getContext('2d');
       const s = Math.min(w, h) / 100;
       sc.translate((w - 100 * s) / 2, (h - 100 * s) / 2); sc.scale(s, s);
-      sc.strokeStyle = sc.fillStyle = '#000'; sc.lineWidth = 9; sc.lineCap = sc.lineJoin = 'round';
+      sc.strokeStyle = sc.fillStyle = '#000'; sc.lineWidth = 10; sc.lineCap = sc.lineJoin = 'round';
       shape(sc);
-      // размытая копия даёт плотность: в «теле» фигуры символы плотнее, к краю — реже
+      // размытая копия — «тело» фигуры: в середине линий частицы крупнее, к краю мельче
       const soft = mk(), so = soft.getContext('2d');
-      so.filter = 'blur(' + (5 * s) + 'px)'; so.drawImage(sharp, 0, 0);
-      const A = sharp.getContext('2d').getImageData(0, 0, sharp.width, sharp.height).data;
-      const B = so.getImageData(0, 0, soft.width, soft.height).data;
-      cells = [];
-      const cols = Math.floor(w / cw), rows = Math.floor(h / chh);
-      const ox = (w - cols * cw) / 2, oy = (h - rows * chh) / 2;
-      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-        const x = ox + i * cw, y = oy + j * chh;
-        const px = Math.min(sharp.width - 1, Math.round(x + cw / 2)), py = Math.min(sharp.height - 1, Math.round(y + chh / 2));
-        const k = (py * sharp.width + px) * 4 + 3;
+      so.filter = 'blur(' + (3.5 * s) + 'px)'; so.drawImage(sharp, 0, 0);
+      const A = sc.getImageData(0, 0, sharp.width, sharp.height).data, B = so.getImageData(0, 0, soft.width, soft.height).data;
+      const gap = 4.6;
+      dots = [];
+      for (let y = gap / 2; y < h; y += gap) for (let x = gap / 2; x < w; x += gap) {
+        const k = (Math.round(y) * sharp.width + Math.round(x)) * 4 + 3;
         const a = A[k] / 255, b = B[k] / 255;
-        if (a < .5 && b < .22) continue;
-        const v = Math.min(1, a * .55 + b * .7);
-        cells.push({x, y, v, ch: pick(v), seed: Math.random() * 6.28});
+        if (a < .5 && b < .45) continue;
+        const bx = x + (Math.random() - .5) * .6, by = y + (Math.random() - .5) * .6;
+        // до первого показа частицы разбросаны и потом собираются в фигуру
+        const sx = born ? 0 : (Math.random() - .5) * w * .9, sy = born ? 0 : (Math.random() - .5) * h * 1.2;
+        dots.push({bx, by, v: Math.min(1, a * .4 + b * .75), ox: sx, oy: sy, vx: 0, vy: 0, seed: Math.random() * 6.28});
       }
-    }
-    function pick(v) {
-      if (Math.random() < .07) return RND[(Math.random() * RND.length) | 0];
-      const i = Math.max(1, Math.min(CH.length - 1, Math.round(v * (CH.length - 1) + (Math.random() - .5) * 4)));
-      return Math.random() < .12 * (1 - v) ? ' ' : CH[i];
     }
 
-    function draw(t) {
-      ctx.clearRect(0, 0, w, h);
-      ctx.font = fs + 'px "JetBrains Mono", monospace'; ctx.textBaseline = 'top';
-      const flip = .035 + hov * .18;
-      for (const c of cells) {
-        if (Math.random() < flip) c.ch = pick(c.v);
-        if (c.ch === ' ') continue;
-        // диагональная волна света, проходящая через фигуру
-        const wave = Math.sin((c.x * .035 + c.y * .05) - t * 2.4 + Math.sin(c.seed + t * .7) * .6);
-        let a = .18 + c.v * .5 + Math.max(0, wave) * .32;
-        let x = c.x, y = c.y;
-        if (hov > .01) {
-          const dx = c.x - mx, dy = c.y - my, d2 = dx * dx + dy * dy;
-          const f = Math.exp(-d2 / 1800) * hov;
-          if (f > .02) { const d = Math.sqrt(d2) || 1; x += dx / d * f * 9; y += dy / d * f * 9; a = Math.min(1, a + f * .5); }
-        }
-        ctx.fillStyle = `rgba(${TH.text},${Math.min(1, a)})`;
-        ctx.fillText(c.ch, x, y);
-      }
-    }
     function frame(now) {
       if (!running) return;
-      hov += (hovT - hov) * .1;
-      if (now - last > 50) { last = now; draw(now / 1000); }   // ~20 кадров в секунду — «терминальная» дёрганность
+      const t = now / 1000;
+      m.x += (m.tx - m.x) * .16; m.y += (m.ty - m.y) * .16; m.on += (m.want - m.on) * .06;
+      ctx.clearRect(0, 0, w, h);
+      for (const d of dots) {
+        // то же «дыхание», что у полотна на главном экране, только мельче
+        const n = (Math.sin(d.bx * .05 + t * 1.1) + Math.sin(d.by * .06 - t * .8 + d.seed * .3) + Math.sin((d.bx + d.by) * .03 + t * .6)) / 3;
+        let tx = Math.cos(n * 3 + d.seed) * .6, ty = n * 1.5, lift = 0;
+        if (m.on > .01) {
+          const dx = d.bx - m.x, dy = d.by - m.y, d2 = dx * dx + dy * dy;
+          if (d2 < 9000) {
+            const dd = Math.sqrt(d2) || 1, f = Math.exp(-d2 / 1400) * m.on;
+            tx += dx / dd * f * 22 - dy / dd * f * 6; ty += dy / dd * f * 22 + dx / dd * f * 6; lift = f;
+          }
+        }
+        d.vx += (tx - d.ox) * .06; d.vy += (ty - d.oy) * .06; d.vx *= .85; d.vy *= .85;
+        d.ox += d.vx; d.oy += d.vy;
+        const z = (n + 1) / 2, depth = Math.min(1, d.v * .75 + z * .35 + lift * .8);
+        const rad = .5 + depth * 1.25, a = (.22 + depth * .78) * TH.dotA;
+        const c = dotColor(gx + d.bx, gy + d.by, GW, GH, t, depth, lift);
+        ctx.fillStyle = `rgba(${c},${Math.min(1, a)})`;
+        const x = d.bx + d.ox, y = d.by + d.oy;
+        if (rad < 1.05) ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+        else { ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.283); ctx.fill(); }
+      }
       requestAnimationFrame(frame);
     }
-    card.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; hovT = 1; }, {passive: true});
-    card.addEventListener('pointerleave', () => { hovT = 0; });
+    const setMouse = e => { const r = canvas.getBoundingClientRect(); m.tx = e.clientX - r.left; m.ty = e.clientY - r.top; if (m.x < -5000) { m.x = m.tx; m.y = m.ty; } m.want = 1; };
+    card.addEventListener('pointermove', setMouse, {passive: true});
+    card.addEventListener('pointerleave', () => { m.want = 0; });
+    if (reduce) born = true;
     build();
-    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { build(); if (!running) draw(0); }, 150); });
-    document.fonts && document.fonts.ready.then(() => { if (!running) draw(0); });
-    if (reduce) { draw(0); document.querySelectorAll('.theme-sw button').forEach(b => b.addEventListener('click', () => draw(0))); return; }
-    whenVisible(canvas, v => { if (v && !running) { running = true; requestAnimationFrame(frame); } else if (!v) running = false; });
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { born = true; build(); }, 150); });
+    if (reduce) { running = true; frame(0); running = false; document.querySelectorAll('.theme-sw button').forEach(b => b.addEventListener('click', () => { running = true; frame(0); running = false; })); return; }
+    whenVisible(canvas, v => { if (v && !running) { born = true; running = true; requestAnimationFrame(frame); } else if (!v) running = false; });
   }
-  document.querySelectorAll('canvas.ascii').forEach(art);
+  document.querySelectorAll('canvas.shape-dots').forEach(shapeField);
 })();
 
 /* ---------- cluster: chaos -> structure ---------- */
