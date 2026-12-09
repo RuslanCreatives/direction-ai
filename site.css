@@ -246,6 +246,8 @@ h2 em{font-style:normal;color:var(--muted)}
 [data-theme="dark"] .case-logo i.ci{border-radius:50%}
 .case-logo .lockup{display:block;height:26px;width:auto;flex:none}
 .case-logo .th-dark{display:none}
+.case-logo .lg-aik{height:21px}
+.case-logo .lg-podborka{height:31px}
 :root:not([data-theme="light"]) .case-logo .th-light,[data-theme="dark"] .case-logo .th-light{display:none}
 :root:not([data-theme="light"]) .case-logo .th-dark,[data-theme="dark"] .case-logo .th-dark{display:block}
 :root:not([data-theme="light"]) .case-logo .mono,[data-theme="dark"] .case-logo .mono{filter:invert(1)}
