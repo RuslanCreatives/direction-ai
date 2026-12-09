@@ -46,6 +46,7 @@
 <!-- ================= HERO ================= -->
 <section class="hero" id="top">
   <canvas id="heroNet"></canvas>
+  <div class="pastel pastel-hero" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
   <div class="wrap">
     <h1 class="reveal d1">Внедрение <span class="grad">ИИ‑технологий</span> в&nbsp;ваш бизнес</h1>
@@ -86,42 +87,42 @@
     <div class="sol reveal">
       <div class="item">
         <span class="num mono">/01</span>
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13v1M15 13v1M9 17h6"/><circle cx="12" cy="3.5" r="1"/></svg></div>
+        <canvas class="ascii" data-shape="agents" aria-hidden="true"></canvas>
         <h3>ИИ-агенты</h3>
         <p>Сами выполняют рутину в&nbsp;CRM, почте и&nbsp;учётных системах, а&nbsp;спорные случаи передают человеку.</p>
         <div class="tg"><span>агенты</span><span>интеграции</span><span>автоматизация</span></div>
       </div>
       <div class="item">
         <span class="num mono">/02</span>
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M5 19l2.8-2.8M16.2 7.8L19 5"/></svg></div>
+        <canvas class="ascii" data-shape="kb" aria-hidden="true"></canvas>
         <h3>Ассистент по базе знаний</h3>
         <p>Отвечает сотрудникам по регламентам и инструкциям компании — со ссылкой на источник.</p>
         <div class="tg"><span>RAG</span><span>wiki</span></div>
       </div>
       <div class="item">
         <span class="num mono">/03</span>
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/><path d="M9 11h6M9 14h4"/></svg></div>
+        <canvas class="ascii" data-shape="tickets" aria-hidden="true"></canvas>
         <h3>Обращения клиентов</h3>
         <p>Классификация и маршрутизация писем и тикетов, черновики ответов для операторов.</p>
         <div class="tg"><span>helpdesk</span><span>CRM</span></div>
       </div>
       <div class="item">
         <span class="num mono">/04</span>
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <canvas class="ascii" data-shape="reports" aria-hidden="true"></canvas>
         <h3>Отчёты и сводки</h3>
         <p>Собираем данные из разрозненных таблиц и систем в регулярные отчёты без ручного копирования.</p>
         <div class="tg"><span>BI</span><span>таблицы</span></div>
       </div>
       <div class="item">
         <span class="num mono">/05</span>
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3M7 12l2 2-2 2M12 16h4"/></svg></div>
+        <canvas class="ascii" data-shape="saas" aria-hidden="true"></canvas>
         <h3>Персональный SaaS</h3>
         <p>Создаём софт под потребности именно вашего бизнеса: CRM, ERP, Helpdesk и&nbsp;внутренние сервисы со&nbsp;встроенным ИИ.</p>
         <div class="tg"><span>под ключ</span><span>CRM</span><span>ERP</span><span>Helpdesk</span></div>
       </div>
       <div class="item">
         <span class="num mono">/06</span>
-        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg></div>
+        <canvas class="ascii" data-shape="catalog" aria-hidden="true"></canvas>
         <h3>Разметка каталога</h3>
         <p>Атрибуты, категории и синонимы для каждого SKU. Поиск и фильтры начинают находить товары.</p>
         <div class="tg"><span>e-com</span><span>поиск</span><span>PIM</span></div>
@@ -361,6 +362,7 @@
 <!-- ================= CTA ================= -->
 <section class="cta sec" id="contact">
   <canvas id="ctaNet"></canvas>
+  <div class="pastel pastel-cta" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="reveal">
       <span class="idx mono" style="padding:0 0 18px">07 / Обсудить задачу</span>
@@ -623,6 +625,132 @@ function dotField(canvas, opts = {}) {
 }
 dotField(document.getElementById('heroNet'));
 dotField(document.getElementById('ctaNet'), {focus:[.25, .55], gap:24});
+
+/* ---------- ascii: фигуры из символов в карточках решений ---------- */
+(function ascii() {
+  // фигуры рисуются в квадрате 100×100; толщина линий задаёт «тело» фигуры
+  const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
+  const line = (c, ...p) => { c.beginPath(); c.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); c.stroke(); };
+  const dot = (c, x, y, r) => { c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill(); };
+  const SHAPES = {
+    agents(c) {            // робот
+      rr(c, 20, 32, 60, 46, 12); c.stroke();
+      dot(c, 39, 52, 6); dot(c, 61, 52, 6);
+      line(c, 40, 66, 60, 66);
+      line(c, 50, 32, 50, 18); dot(c, 50, 13, 6);
+      line(c, 20, 55, 10, 55); line(c, 80, 55, 90, 55);
+    },
+    kb(c) {                // раскрытая книга
+      c.beginPath(); c.moveTo(50, 30); c.quadraticCurveTo(32, 18, 10, 24); c.lineTo(10, 78); c.quadraticCurveTo(32, 72, 50, 84);
+      c.quadraticCurveTo(68, 72, 90, 78); c.lineTo(90, 24); c.quadraticCurveTo(68, 18, 50, 30); c.closePath(); c.stroke();
+      line(c, 50, 30, 50, 84);
+      c.lineWidth = 4; line(c, 20, 38, 40, 40); line(c, 20, 50, 40, 52); line(c, 20, 62, 36, 64);
+      line(c, 60, 40, 80, 38); line(c, 60, 52, 80, 50); line(c, 60, 64, 76, 62);
+    },
+    tickets(c) {           // диалог
+      rr(c, 8, 16, 62, 44, 12); c.stroke();
+      c.beginPath(); c.moveTo(22, 60); c.lineTo(16, 76); c.lineTo(36, 60); c.stroke();
+      c.lineWidth = 5; line(c, 20, 32, 58, 32); line(c, 20, 44, 46, 44);
+      c.lineWidth = 8; rr(c, 52, 52, 40, 30, 10); c.stroke();
+      dot(c, 64, 67, 3.5); dot(c, 72, 67, 3.5); dot(c, 80, 67, 3.5);
+    },
+    reports(c) {           // столбцы и линия тренда
+      c.fillRect(12, 58, 13, 26); c.fillRect(32, 44, 13, 40); c.fillRect(52, 52, 13, 32); c.fillRect(72, 28, 13, 56);
+      line(c, 6, 88, 94, 88);
+      c.lineWidth = 5; line(c, 14, 40, 36, 26, 56, 34, 84, 12);
+    },
+    saas(c) {              // окно приложения с консолью
+      rr(c, 8, 16, 84, 66, 9); c.stroke();
+      line(c, 8, 31, 92, 31);
+      dot(c, 18, 24, 3); dot(c, 27, 24, 3); dot(c, 36, 24, 3);
+      line(c, 22, 46, 32, 55, 22, 64); line(c, 40, 64, 58, 64);
+    },
+    catalog(c) {           // слои
+      const r = y => { c.beginPath(); c.moveTo(50, y); c.lineTo(90, y + 16); c.lineTo(50, y + 32); c.lineTo(10, y + 16); c.closePath(); };
+      r(10); c.fill();
+      c.beginPath(); c.moveTo(10, 46); c.lineTo(50, 62); c.lineTo(90, 46); c.stroke();
+      c.beginPath(); c.moveTo(10, 64); c.lineTo(50, 80); c.lineTo(90, 64); c.stroke();
+    }
+  };
+  const CH = ' .:-=+*#%@';
+  const RND = '!?$&<>[]{}()/\\|^~;';
+
+  function art(canvas) {
+    const ctx = canvas.getContext('2d'), card = canvas.closest('.item') || canvas.parentElement;
+    const shape = SHAPES[canvas.dataset.shape];
+    let w, h, cells = [], running = false, last = 0, hov = 0, hovT = 0, mx = -1e4, my = -1e4;
+    const fs = 10, cw = 6.2, chh = 10;
+
+    function build() {
+      const dpr = Math.min(devicePixelRatio || 1, 2), r = canvas.getBoundingClientRect();
+      w = r.width; h = r.height; if (!w || !h) return;
+      canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const mk = () => { const m = document.createElement('canvas'); m.width = Math.ceil(w); m.height = Math.ceil(h); return m; };
+      const sharp = mk(), sc = sharp.getContext('2d');
+      const s = Math.min(w, h) / 100;
+      sc.translate((w - 100 * s) / 2, (h - 100 * s) / 2); sc.scale(s, s);
+      sc.strokeStyle = sc.fillStyle = '#000'; sc.lineWidth = 9; sc.lineCap = sc.lineJoin = 'round';
+      shape(sc);
+      // размытая копия даёт плотность: в «теле» фигуры символы плотнее, к краю — реже
+      const soft = mk(), so = soft.getContext('2d');
+      so.filter = 'blur(' + (5 * s) + 'px)'; so.drawImage(sharp, 0, 0);
+      const A = sharp.getContext('2d').getImageData(0, 0, sharp.width, sharp.height).data;
+      const B = so.getImageData(0, 0, soft.width, soft.height).data;
+      cells = [];
+      const cols = Math.floor(w / cw), rows = Math.floor(h / chh);
+      const ox = (w - cols * cw) / 2, oy = (h - rows * chh) / 2;
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+        const x = ox + i * cw, y = oy + j * chh;
+        const px = Math.min(sharp.width - 1, Math.round(x + cw / 2)), py = Math.min(sharp.height - 1, Math.round(y + chh / 2));
+        const k = (py * sharp.width + px) * 4 + 3;
+        const a = A[k] / 255, b = B[k] / 255;
+        if (a < .5 && b < .22) continue;
+        const v = Math.min(1, a * .55 + b * .7);
+        cells.push({x, y, v, ch: pick(v), seed: Math.random() * 6.28});
+      }
+    }
+    function pick(v) {
+      if (Math.random() < .07) return RND[(Math.random() * RND.length) | 0];
+      const i = Math.max(1, Math.min(CH.length - 1, Math.round(v * (CH.length - 1) + (Math.random() - .5) * 4)));
+      return Math.random() < .12 * (1 - v) ? ' ' : CH[i];
+    }
+
+    function draw(t) {
+      ctx.clearRect(0, 0, w, h);
+      ctx.font = fs + 'px "JetBrains Mono", monospace'; ctx.textBaseline = 'top';
+      const flip = .035 + hov * .18;
+      for (const c of cells) {
+        if (Math.random() < flip) c.ch = pick(c.v);
+        if (c.ch === ' ') continue;
+        // диагональная волна света, проходящая через фигуру
+        const wave = Math.sin((c.x * .035 + c.y * .05) - t * 2.4 + Math.sin(c.seed + t * .7) * .6);
+        let a = .18 + c.v * .5 + Math.max(0, wave) * .32;
+        let x = c.x, y = c.y;
+        if (hov > .01) {
+          const dx = c.x - mx, dy = c.y - my, d2 = dx * dx + dy * dy;
+          const f = Math.exp(-d2 / 1800) * hov;
+          if (f > .02) { const d = Math.sqrt(d2) || 1; x += dx / d * f * 9; y += dy / d * f * 9; a = Math.min(1, a + f * .5); }
+        }
+        ctx.fillStyle = `rgba(${TH.text},${Math.min(1, a)})`;
+        ctx.fillText(c.ch, x, y);
+      }
+    }
+    function frame(now) {
+      if (!running) return;
+      hov += (hovT - hov) * .1;
+      if (now - last > 50) { last = now; draw(now / 1000); }   // ~20 кадров в секунду — «терминальная» дёрганность
+      requestAnimationFrame(frame);
+    }
+    card.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; hovT = 1; }, {passive: true});
+    card.addEventListener('pointerleave', () => { hovT = 0; });
+    build();
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { build(); if (!running) draw(0); }, 150); });
+    document.fonts && document.fonts.ready.then(() => { if (!running) draw(0); });
+    if (reduce) { draw(0); document.querySelectorAll('.theme-sw button').forEach(b => b.addEventListener('click', () => draw(0))); return; }
+    whenVisible(canvas, v => { if (v && !running) { running = true; requestAnimationFrame(frame); } else if (!v) running = false; });
+  }
+  document.querySelectorAll('canvas.ascii').forEach(art);
+})();
 
 /* ---------- cluster: chaos -> structure ---------- */
 (function cluster() {
