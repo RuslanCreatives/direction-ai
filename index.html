@@ -46,7 +46,7 @@
 <!-- ================= HERO ================= -->
 <section class="hero" id="top">
   <canvas id="heroNet"></canvas>
-  <div class="glow glow-hero" aria-hidden="true"></div>
+  <div class="glow glow-hero" aria-hidden="true"></div><div class="glow glow-b glow-hero-b" aria-hidden="true"></div>
 
   <div class="wrap">
     <h1 class="reveal d1">Внедрение <span class="grad">ИИ‑технологий</span> в&nbsp;ваш бизнес</h1>
@@ -362,7 +362,7 @@
 <!-- ================= CTA ================= -->
 <section class="cta sec" id="contact">
   <canvas id="ctaNet"></canvas>
-  <div class="glow glow-cta" aria-hidden="true"></div>
+  <div class="glow glow-cta" aria-hidden="true"></div><div class="glow glow-b glow-cta-b" aria-hidden="true"></div>
   <div class="wrap">
     <div class="reveal">
       <span class="idx mono" style="padding:0 0 18px">07 / Обсудить задачу</span>
@@ -424,7 +424,8 @@ function palAt(x, y, W, H, t) {
   return [A[0] + (B[0] - A[0]) * s, A[1] + (B[1] - A[1]) * s, A[2] + (B[2] - A[2]) * s];
 }
 function dotColor(x, y, W, H, t, depth, lift) {
-  const p = palAt(x, y, W, H, t), b = TH.dot, k = Math.min(1, TH.tintK * (.15 + depth * .85) + lift * .5);
+  // у курсора цвет «проворачивается» по палитре — частицы под мышью меняют оттенок
+  const p = palAt(x + lift * W * .45, y, W, H, t), b = TH.dot, k = Math.min(1, TH.tintK * (.15 + depth * .85) + lift * .5);
   return Math.round(b[0] + (p[0] - b[0]) * k) + ',' + Math.round(b[1] + (p[1] - b[1]) * k) + ',' + Math.round(b[2] + (p[2] - b[2]) * k);
 }
 function setTheme(t, save) {
@@ -634,6 +635,34 @@ function dotField(canvas, opts = {}) {
 }
 dotField(document.getElementById('heroNet'));
 dotField(document.getElementById('ctaNet'), {focus:[.25, .55], gap:24});
+
+/* ---------- свечение тянется за курсором: два пятна с разной инерцией, цвета смешиваются ---------- */
+(function glowFollow() {
+  if (reduce || !matchMedia('(hover: hover)').matches) return;
+  document.querySelectorAll('.hero, .cta').forEach(sec => {
+    const gs = [...sec.querySelectorAll(':scope > .glow')];
+    const st = gs.map((g, i) => ({g, x: 0, y: 0, tx: 0, ty: 0, k: i ? .045 : .02, amp: i ? .55 : .28}));
+    let running = false, on = false;
+    sec.addEventListener('pointermove', e => {
+      const r = sec.getBoundingClientRect();
+      st.forEach(s => {
+        const gr = s.g.getBoundingClientRect(), cx = gr.left + gr.width / 2 - s.x, cy = gr.top + gr.height / 2 - s.y;
+        s.tx = (e.clientX - cx) * s.amp; s.ty = (e.clientY - cy) * s.amp;
+      });
+      on = true;
+    }, {passive: true});
+    sec.addEventListener('pointerleave', () => { on = false; st.forEach(s => { s.tx = 0; s.ty = 0; }); });
+    function frame() {
+      if (!running) return;
+      st.forEach(s => {
+        s.x += (s.tx - s.x) * s.k; s.y += (s.ty - s.y) * s.k;
+        s.g.style.transform = `translate(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px)`;
+      });
+      requestAnimationFrame(frame);
+    }
+    whenVisible(sec, v => { if (v && !running) { running = true; requestAnimationFrame(frame); } else if (!v) running = false; });
+  });
+})();
 
 /* ---------- фигуры из частиц в карточках решений ---------- */
 (function dotShapes() {
