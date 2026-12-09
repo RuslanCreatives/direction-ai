@@ -248,7 +248,8 @@ h2 em{font-style:normal;color:var(--muted)}
 .case-tags{display:flex;gap:6px;flex-wrap:wrap}
 .case-tags span{font-size:13px;line-height:1;padding:7px 12px;border-radius:var(--r-pill);border:1px solid var(--tag-line);background:var(--tag-bg);color:var(--tag-fg);white-space:nowrap}
 .case h3{font-size:clamp(24px,2.2vw,30px);font-weight:var(--hw);letter-spacing:-.025em;line-height:1.15;margin-bottom:12px}
-.case-desc{color:var(--muted);font-size:16px;line-height:1.5;margin-bottom:20px}
+.case-desc{color:var(--muted);font-size:16px;line-height:1.5}
+.case-btn{margin-top:12px;width:100%;justify-content:center}
 .case-link{font-size:15px;font-weight:500;color:var(--text);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px;transition:text-decoration-color .3s,color .3s}
 .case-link:hover{text-decoration-color:currentColor}
 .case-stats{margin-top:auto;padding-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
