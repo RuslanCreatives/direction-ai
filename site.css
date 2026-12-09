@@ -245,6 +245,7 @@ h2 em{font-style:normal;color:var(--muted)}
 [data-theme="dark"] .case-logo i{border-radius:0}
 [data-theme="dark"] .case-logo i.ci{border-radius:50%}
 .case-logo .lockup{display:block;height:26px;width:auto;flex:none}
+:root:not([data-theme="light"]) .case-logo .mono,[data-theme="dark"] .case-logo .mono{filter:invert(1)}
 .case-tags{display:flex;gap:6px;flex-wrap:wrap}
 .case-tags span{font-size:13px;line-height:1;padding:7px 12px;border-radius:var(--r-pill);border:1px solid var(--tag-line);background:var(--tag-bg);color:var(--tag-fg);white-space:nowrap}
 .case h3{font-size:clamp(24px,2.2vw,30px);font-weight:var(--hw);letter-spacing:-.025em;line-height:1.15;margin-bottom:12px}
