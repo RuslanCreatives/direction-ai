@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="7" fill="#06070c"/><g transform="translate(1.5 1)"><path d="M5 6L14 15M5 24L14 15M14 15H25" stroke="#7b8cff" stroke-width="2" stroke-linecap="round"/><circle cx="5" cy="6" r="2.6" fill="#06070c" stroke="#7b8cff" stroke-width="1.8"/><circle cx="5" cy="24" r="2.6" fill="#06070c" stroke="#7b8cff" stroke-width="1.8"/><circle cx="14" cy="15" r="2.6" fill="#06070c" stroke="#7b8cff" stroke-width="1.8"/><circle cx="25" cy="15" r="3.8" fill="#3d5afe"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="32" height="32" viewBox="-128 -128 256 256" role="img" aria-labelledby="neurales-icon-title">
+  <title id="neurales-icon-title">Neurales</title>
+  <style>
+    @media (prefers-color-scheme: dark) { g { fill: #fff; } }
+  </style>
+  <defs>
+    <path id="neurales-icon-segment" d="M7 -114 H23 C31 -114 37 -108 37 -100 L38 -53 C38 -48 35 -46 30 -47 L20 -51 C15 -53 13 -56 12 -61 L2 -106 C1 -111 3 -114 7 -114 Z"/>
+  </defs>
+  <g fill="#000">
+    <use xlink:href="#neurales-icon-segment"/>
+    <use xlink:href="#neurales-icon-segment" transform="rotate(45)"/>
+    <use xlink:href="#neurales-icon-segment" transform="rotate(90)"/>
+    <use xlink:href="#neurales-icon-segment" transform="rotate(135)"/>
+    <use xlink:href="#neurales-icon-segment" transform="rotate(180)"/>
+    <use xlink:href="#neurales-icon-segment" transform="rotate(225)"/>
+    <use xlink:href="#neurales-icon-segment" transform="rotate(270)"/>
+    <use xlink:href="#neurales-icon-segment" transform="rotate(315)"/>
+  </g>
+</svg>

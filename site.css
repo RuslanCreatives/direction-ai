@@ -82,6 +82,7 @@ button,input,textarea{font:inherit;color:inherit}
 .nav.scrolled{background:var(--nav-bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
 .logo{display:flex;align-items:center;gap:11px;font-weight:600;font-size:19px;letter-spacing:-.02em;flex:none}
+.logo img{display:block;filter:var(--logo-filter)}
 .logo b{font-weight:600;color:var(--accent2)}
 [data-theme="light"] .logo b{color:#a3a3a3}
 .logo .ln{stroke:var(--logo-line)} .logo .nd{fill:var(--bg);stroke:var(--logo-line)} .logo .end{fill:var(--logo-dot)} .logo .halo{stroke:var(--logo-dot)}

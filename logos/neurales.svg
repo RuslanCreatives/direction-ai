@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1380" height="232" viewBox="0 0 1380 232" role="img" aria-labelledby="neurales-title">
+  <title id="neurales-title">Neurales</title>
+  <defs>
+    <path id="neurales-segment" d="M7 -114 H23 C31 -114 37 -108 37 -100 L38 -53 C38 -48 35 -46 30 -47 L20 -51 C15 -53 13 -56 12 -61 L2 -106 C1 -111 3 -114 7 -114 Z"/>
+  </defs>
+  <g fill="#000">
+    <g transform="translate(116 116)">
+      <use xlink:href="#neurales-segment"/>
+      <use xlink:href="#neurales-segment" transform="rotate(45)"/>
+      <use xlink:href="#neurales-segment" transform="rotate(90)"/>
+      <use xlink:href="#neurales-segment" transform="rotate(135)"/>
+      <use xlink:href="#neurales-segment" transform="rotate(180)"/>
+      <use xlink:href="#neurales-segment" transform="rotate(225)"/>
+      <use xlink:href="#neurales-segment" transform="rotate(270)"/>
+      <use xlink:href="#neurales-segment" transform="rotate(315)"/>
+    </g>
+    <!-- JetBrains Mono SemiBold glyph outlines -->
+    <g transform="translate(25.845085 196.5) scale(.255 -.216)">
+      <path transform="translate(1033.333)" d="M81 0 L81 730 L218 730 L430 123 Q428 151 425 191 Q422 231 420.5 274 Q419 317 419 353 L419 730 L519 730 L519 0 L383 0 L171 607 Q173 580 175.5 541.5 Q178 503 180 461 Q182 419 182 383 L182 0 Z"/>
+      <path transform="translate(1584.314)" d="M300 -10 Q199 -10 138 49 Q77 108 77 210 L77 340 Q77 442 138 501 Q199 560 300 560 Q368 560 418 533.5 Q468 507 495.5 459 Q523 411 523 347 L523 248 L181 248 L181 203 Q181 145 213 113 Q245 81 300 81 Q345 81 375 97.5 Q405 114 411 143 L518 143 Q507 73 447.5 31.5 Q388 -10 300 -10 Z M181 347 L181 324 L419 324 L419 348 Q419 409 388 442 Q357 475 300 475 Q243 475 212 441.5 Q181 408 181 347 Z"/>
+      <path transform="translate(2123.529)" d="M299 -10 Q199 -10 140.5 47.5 Q82 105 82 204 L82 550 L190 550 L190 205 Q190 149 219 116.5 Q248 84 299 84 Q351 84 380.5 116.5 Q410 149 410 205 L410 550 L518 550 L518 204 Q518 105 458.5 47.5 Q399 -10 299 -10 Z"/>
+      <path transform="translate(2646.627)" d="M104 0 L104 550 L211 550 L211 442 L211 442 Q219 497 258 528.5 Q297 560 361 560 Q446 560 493 507 Q540 454 540 358 L540 309 L432 309 L432 355 Q432 466 323 466 Q269 466 240.5 434.5 Q212 403 212 343 L212 0 Z"/>
+      <path transform="translate(3197.275)" d="M245 -10 Q161 -10 111.5 37.5 Q62 85 62 162 Q62 240 115 287.5 Q168 335 256 335 L408 335 L408 375 Q408 470 301 470 Q253 470 224 452 Q195 434 193 402 L87 402 Q92 471 149 515.5 Q206 560 302 560 Q404 560 460 511.5 Q516 463 516 376 L516 0 L410 0 L410 103 L409 103 Q402 50 359 20 Q316 -10 245 -10 Z M276 79 Q337 79 372.5 108.5 Q408 138 408 188 L408 259 L264 259 Q221 259 195.5 234 Q170 209 170 170 Q170 128 198 103.5 Q226 79 276 79 Z"/>
+      <path transform="translate(3696.235)" d="M385 0 Q307 0 260.5 45.5 Q214 91 214 167 L214 632 L29 632 L29 730 L322 730 L322 169 Q322 136 340 117 Q358 98 389 98 L555 98 L555 0 Z"/>
+      <path transform="translate(4219.608)" d="M300 -10 Q199 -10 138 49 Q77 108 77 210 L77 340 Q77 442 138 501 Q199 560 300 560 Q368 560 418 533.5 Q468 507 495.5 459 Q523 411 523 347 L523 248 L181 248 L181 203 Q181 145 213 113 Q245 81 300 81 Q345 81 375 97.5 Q405 114 411 143 L518 143 Q507 73 447.5 31.5 Q388 -10 300 -10 Z M181 347 L181 324 L419 324 L419 348 Q419 409 388 442 Q357 475 300 475 Q243 475 212 441.5 Q181 408 181 347 Z"/>
+      <path transform="translate(4770.088)" d="M278 -9 Q183 -9 129 34 Q75 77 75 154 L182 154 Q182 119 207 99.5 Q232 80 278 80 L322 80 Q369 80 395 99.5 Q421 119 421 155 Q421 218 354 227 L209 247 Q148 255 115 295.5 Q82 336 82 401 Q82 476 132.5 517.5 Q183 559 276 559 L321 559 Q407 559 460.5 518 Q514 477 517 410 L409 410 Q407 437 383.5 454.5 Q360 472 321 472 L276 472 Q233 472 209.5 453 Q186 434 186 403 Q186 351 243 343 L379 325 Q526 305 526 156 Q526 77 473 34 Q420 -9 322 -9 Z"/>
+    </g>
+  </g>
+</svg>
