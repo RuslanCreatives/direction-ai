@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отчёты и сводки — Neurales</title>
+<link rel="icon" href="/favicon.png?v=neurales" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon.svg?v=neurales" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/favicon-dark.png?v=neurales" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=neurales">
+<meta name="description" content="Собирайте регулярные отчёты из таблиц, CRM и учётных систем без ручного копирования.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=solution-scenes-2">
+<script src="/site.js" defer></script>
+<script src="/solution-demo.js?v=3" defer></script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="/" class="logo">
+      <img class="logo-on-light" src="/logos/neurales.svg" width="155" height="26" alt="Neurales">
+      <img class="logo-on-dark" src="/logos/neurales-light.svg" width="155" height="26" alt="Neurales">
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
+      <a href="/#solutions" data-nav-dropdown="solutions">Решения</a>
+      <a href="/#cases" data-nav-dropdown="cases">Кейсы</a>
+      <a href="/#catalog">Разметка каталога</a>
+      <a href="/#process">Как мы работаем</a>
+      <a href="/#team">Команда</a>
+    </nav>
+    <div class="nav-right">
+      <a href="/#contact" class="btn btn-primary">Обсудить задачу</a>
+      <button class="burger" id="burger" type="button" aria-label="Меню" aria-controls="navLinks" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="solution-page">
+  <div class="wrap">
+    <a href="/#solutions" class="solution-back">← Все решения</a>
+    <header class="solution-intro">
+        <h1>Отчёты и сводки</h1>
+        <p class="solution-lead">Собирайте регулярные отчёты из таблиц, CRM и учётных систем без ручного копирования.</p>
+        <div class="solution-actions">
+          <a href="/#contact" class="btn btn-primary">Обсудить задачу</a>
+        </div>
+    </header>
+
+    <section class="solution-section">
+      <h2 class="idx mono">01 / Что это</h2>
+      <div class="solution-copy">
+        <p>По расписанию система забирает данные из согласованных источников, проверяет их и считает показатели по заданным формулам. При необходимости ИИ готовит текстовую сводку по рассчитанным цифрам. В отчёте можно видеть источники и дату обновления.</p>
+        <p>Сначала согласуем определение каждого показателя. Например, для чистых продаж фиксируем, какие возвраты вычитать и за какую неделю их учитывать. Это правило применяется при каждом новом расчёте.</p>
+      </div>
+    </section>
+
+    <section class="solution-section">
+      <h2 class="idx mono">02 / Зачем это нужно</h2>
+      <div class="solution-copy">
+        <p>Команда тратит меньше времени на выгрузки и сверку версий. Руководители получают отчёт по согласованным правилам и могут сразу посмотреть, какие показатели изменились.</p>
+        <p>На планёрке можно сразу обсудить отклонение от плана. Если цифра вызывает вопрос, аналитик сверяет её с конкретной выгрузкой и формулой, по которой она попала в отчёт.</p>
+      </div>
+    </section>
+
+    <section class="solution-section solution-story" id="example">
+      <h2 class="idx mono">03 / Пример работы</h2>
+      <h3 class="story-title">Как собирается недельная сводка продаж</h3>
+      <div class="story-grid">
+        <article class="card story-scene">
+          <div class="scene-caption">
+            <h4>Данные сходятся за одну неделю</h4>
+            <p>Сервис выбирает один отдел и отчётный период. Продажи приходят из CRM, возвраты из учётной системы, план из таблицы.</p>
+          </div>
+          <div class="scene-stage">
+            <div class="story-pair"><div class="sample"><div class="sample-label mono">Источники</div>
+            <dl class="sample-rows">
+            <div class="arrive"><dt>CRM</dt><dd>Продажи</dd></div>
+            <div class="arrive"><dt>Учёт</dt><dd>Возвраты</dd></div>
+            <div class="arrive"><dt>Таблица</dt><dd>План отдела</dd></div>
+            </dl></div><span class="story-transfer" aria-hidden="true"></span><div class="sample"><div class="sample-label mono">Данные за неделю</div>
+            <dl class="sample-rows">
+            <div class="arrive"><dt>Продажи</dt><dd>480 000 ₽</dd></div>
+            <div class="arrive"><dt>Возвраты</dt><dd>30 000 ₽</dd></div>
+            <div class="arrive"><dt>План</dt><dd>500 000 ₽</dd></div>
+            </dl></div></div>
+          </div>
+        </article>
+        <article class="card story-scene">
+          <div class="scene-caption">
+            <h4>Возвраты меняют итог</h4>
+            <p>Из продаж вычитаются возвраты за тот же период. С планом сравниваются оставшиеся 450 000 ₽.</p>
+          </div>
+          <div class="scene-stage">
+            <div class="sample"><div class="sample-label mono">Чистые продажи</div>
+            <div class="story-bar"><div>Продажи<b>480 000 ₽</b></div><i style="--amount:96%"></i></div><div class="story-bar"><div>После возвратов<b>450 000 ₽</b></div><i style="--amount:90%"></i></div><small class="story-foot">480 000 − 30 000 = 450 000 ₽</small></div>
+          </div>
+        </article>
+        <article class="card story-scene">
+          <div class="scene-caption">
+            <h4>Руководитель видит отклонение</h4>
+            <p>В сводке сразу видно, сколько отдел заработал после возвратов и сколько не хватило до плана.</p>
+          </div>
+          <div class="scene-stage">
+            <div class="sample"><div class="sample-label mono">Недельная сводка</div>
+            <strong class="story-kpi arrive">90<span>% плана</span></strong><div class="story-bar"><div>Факт / план<b>450 000 / 500 000 ₽</b></div><i style="--amount:90%"></i></div><small class="story-foot arrive">До плана осталось 50 000 ₽</small></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="solution-section">
+      <h2 class="idx mono">04 / Как проверяем на пилоте</h2>
+      <div class="solution-copy">
+        <p>Берём один регулярный отчёт и воспроизводим несколько прошлых периодов. Сверяем показатели с исходными данными и сравниваем время на сбор, число исправлений и соблюдение срока.</p>
+        <p>Вместе с владельцем отчёта разбираем расхождения по строкам. Проверяем также неполную выгрузку: команда должна увидеть, каких данных не хватает для итоговой цифры.</p>
+      </div>
+    </section>
+
+    <section class="solution-cta" id="discuss" aria-labelledby="discuss-title">
+      <h2 id="discuss-title">На сбор отчёта уходит полдня?<br><em>Разберём ваши источники и показатели</em></h2>
+      <div class="solution-cta-actions">
+        <a class="btn btn-primary" href="/#contact">Обсудить задачу</a>
+        <a class="btn btn-ghost" href="/#solutions">Другие решения</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="/" class="logo">
+      <img class="logo-on-light" src="/logos/neurales.svg" width="131" height="22" alt="Neurales">
+      <img class="logo-on-dark" src="/logos/neurales-light.svg" width="131" height="22" alt="Neurales">
+    </a>
+    <nav><a href="/#catalog">Разметка</a><a href="/#solutions">Решения</a><a href="/#process">Процесс</a><a href="/#contact">Контакты</a></nav>
+    <span class="mono" style="font-size:12px">© 2026 Neurales</span>
+  </div>
+</footer>
+</body>
+</html>

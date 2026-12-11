@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Персональный SaaS — Neurales</title>
+<link rel="icon" href="/favicon.png?v=neurales" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon.svg?v=neurales" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/favicon-dark.png?v=neurales" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=neurales">
+<meta name="description" content="Веб-сервис для ваших процессов: от внутренней системы заявок до CRM, ERP или Helpdesk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=solution-scenes-2">
+<script src="/site.js" defer></script>
+<script src="/solution-demo.js?v=3" defer></script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="/" class="logo">
+      <img class="logo-on-light" src="/logos/neurales.svg" width="155" height="26" alt="Neurales">
+      <img class="logo-on-dark" src="/logos/neurales-light.svg" width="155" height="26" alt="Neurales">
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
+      <a href="/#solutions" data-nav-dropdown="solutions">Решения</a>
+      <a href="/#cases" data-nav-dropdown="cases">Кейсы</a>
+      <a href="/#catalog">Разметка каталога</a>
+      <a href="/#process">Как мы работаем</a>
+      <a href="/#team">Команда</a>
+    </nav>
+    <div class="nav-right">
+      <a href="/#contact" class="btn btn-primary">Обсудить задачу</a>
+      <button class="burger" id="burger" type="button" aria-label="Меню" aria-controls="navLinks" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="solution-page">
+  <div class="wrap">
+    <a href="/#solutions" class="solution-back">← Все решения</a>
+    <header class="solution-intro">
+        <h1>Персональный SaaS</h1>
+        <p class="solution-lead">Веб-сервис для ваших процессов: от внутренней системы заявок до CRM, ERP или Helpdesk.</p>
+        <div class="solution-actions">
+          <a href="/#contact" class="btn btn-primary">Обсудить задачу</a>
+        </div>
+    </header>
+
+    <section class="solution-section">
+      <h2 class="idx mono">01 / Что это</h2>
+      <div class="solution-copy">
+        <p>Это веб-приложение с ролями, формами, статусами и интеграциями, которые нужны вашей команде. Сотрудники работают в браузере, а ИИ можно подключить к конкретным операциям, например к разбору документов или подготовке черновиков.</p>
+        <p>В основе сервиса лежат объекты, с которыми работает команда: заявки, договоры, заказы. Для каждого описываем обязательные поля, допустимые статусы и роли сотрудников, которые могут менять запись.</p>
+      </div>
+    </section>
+
+    <section class="solution-section">
+      <h2 class="idx mono">02 / Зачем это нужно</h2>
+      <div class="solution-copy">
+        <p>Разрозненные таблицы, переписки и файлы можно собрать в одном процессе. Команда видит ответственных и сроки, а руководитель может проследить, на каком этапе остановилась задача.</p>
+        <p>Такой сервис полезен, когда один запрос проходит несколько отделов. Например, снабжение получает уже одобренную спецификацию, а инициатор видит причину задержки в той же карточке.</p>
+      </div>
+    </section>
+
+    <section class="solution-section solution-story" id="example">
+      <h2 class="idx mono">03 / Пример работы</h2>
+      <h3 class="story-title">Как закупка проходит согласование</h3>
+      <div class="story-grid">
+        <article class="card story-scene">
+          <div class="scene-caption">
+            <h4>Заявка получает одну общую карточку</h4>
+            <p>Дизайнер отправляет заявку на два монитора. Сервис переносит данные формы в карточку, которую видят участники закупки.</p>
+          </div>
+          <div class="scene-stage">
+            <div class="story-pair"><div class="sample"><div class="sample-label mono">Форма закупки</div>
+            <dl class="sample-rows">
+            <div class="arrive"><dt>Отдел</dt><dd>Дизайн</dd></div>
+            <div class="arrive"><dt>Оборудование</dt><dd>2 монитора</dd></div>
+            <div class="arrive"><dt>Стоимость</dt><dd>64 000 ₽</dd></div>
+            </dl></div><span class="story-transfer" aria-hidden="true"></span><div class="sample"><div class="sample-label mono">Реестр закупок</div>
+            <strong class="sample-heading arrive">Два монитора для отдела дизайна</strong><span class="sample-tag">64 000 ₽</span> <span class="sample-tag">Новая заявка</span></div></div>
+          </div>
+        </article>
+        <article class="card story-scene">
+          <div class="scene-caption">
+            <h4>Сумма определяет маршрут</h4>
+            <p>В этом примере заявки до 50 000 ₽ включительно идут сразу в снабжение. Для суммы 64 000 ₽ сервис запрашивает решение руководителя.</p>
+          </div>
+          <div class="scene-stage">
+            <div class="sample"><div class="sample-label mono">Правило согласования</div>
+            <ul class="story-options"><li class="">До 50 000 ₽ → снабжение</li><li class="match">Свыше 50 000 ₽ → руководитель</li></ul></div>
+          </div>
+        </article>
+        <article class="card story-scene">
+          <div class="scene-caption">
+            <h4>Вся история остаётся в заявке</h4>
+            <p>Когда руководитель одобряет покупку, снабжение получает задачу. Дизайнер видит, у кого она сейчас.</p>
+          </div>
+          <div class="scene-stage">
+            <div class="sample"><div class="sample-label mono">История закупки</div>
+            <ol class="story-trail">
+            <li class="arrive"><strong>Дизайнер</strong><small>Отправил заявку</small></li>
+            <li class="arrive"><strong>Руководитель</strong><small>Согласовал 64 000 ₽</small></li>
+            <li class="arrive"><strong>Снабжение</strong><small>Получило задачу на закупку</small></li>
+            </ol></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="solution-section">
+      <h2 class="idx mono">04 / Как проверяем на пилоте</h2>
+      <div class="solution-copy">
+        <p>Проектируем и проверяем один процесс от заявки до результата. Измеряем время прохождения, число ручных передач и долю задач, для которых видны статус и ответственный.</p>
+        <p>Сотрудники проходят на прототипе несколько реальных маршрутов. Помимо обычного согласования проверяем возврат на доработку: кто видит комментарий, кто меняет сумму и кому уходит повторная заявка.</p>
+      </div>
+    </section>
+
+    <section class="solution-cta" id="discuss" aria-labelledby="discuss-title">
+      <h2 id="discuss-title">Согласования теряются в чатах и таблицах?<br><em>Обсудим сервис для вашего процесса</em></h2>
+      <div class="solution-cta-actions">
+        <a class="btn btn-primary" href="/#contact">Обсудить задачу</a>
+        <a class="btn btn-ghost" href="/#solutions">Другие решения</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="/" class="logo">
+      <img class="logo-on-light" src="/logos/neurales.svg" width="131" height="22" alt="Neurales">
+      <img class="logo-on-dark" src="/logos/neurales-light.svg" width="131" height="22" alt="Neurales">
+    </a>
+    <nav><a href="/#catalog">Разметка</a><a href="/#solutions">Решения</a><a href="/#process">Процесс</a><a href="/#contact">Контакты</a></nav>
+    <span class="mono" style="font-size:12px">© 2026 Neurales</span>
+  </div>
+</footer>
+</body>
+</html>

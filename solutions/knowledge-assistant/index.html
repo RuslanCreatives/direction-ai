@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ассистент по базе знаний (RAG) — Neurales</title>
+<link rel="icon" href="/favicon.png?v=neurales" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon.svg?v=neurales" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/favicon-dark.png?v=neurales" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=neurales">
+<meta name="description" content="Сотрудники задают вопросы обычным языком и получают ответы со ссылками на документы компании.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=solution-scenes-2">
+<script src="/site.js" defer></script>
+<script src="/solution-demo.js?v=3" defer></script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="/" class="logo">
+      <img class="logo-on-light" src="/logos/neurales.svg" width="155" height="26" alt="Neurales">
+      <img class="logo-on-dark" src="/logos/neurales-light.svg" width="155" height="26" alt="Neurales">
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
+      <a href="/#solutions" data-nav-dropdown="solutions">Решения</a>
+      <a href="/#cases" data-nav-dropdown="cases">Кейсы</a>
+      <a href="/#catalog">Разметка каталога</a>
+      <a href="/#process">Как мы работаем</a>
+      <a href="/#team">Команда</a>
+    </nav>
+    <div class="nav-right">
+      <a href="/#contact" class="btn btn-primary">Обсудить задачу</a>
+      <button class="burger" id="burger" type="button" aria-label="Меню" aria-controls="navLinks" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="solution-page">
+  <div class="wrap">
+    <a href="/#solutions" class="solution-back">← Все решения</a>
+    <header class="solution-intro">
+        <h1>Ассистент по базе знаний (RAG)</h1>
+        <p class="solution-lead">Сотрудники задают вопросы обычным языком и получают ответы со ссылками на документы компании.</p>
+        <div class="solution-actions">
+          <a href="/#contact" class="btn btn-primary">Обсудить задачу</a>
+        </div>
+    </header>
+
+    <section class="solution-section">
+      <h2 class="idx mono">01 / Что это</h2>
+      <div class="solution-copy">
+        <p>RAG (retrieval-augmented generation) — подход, при котором ассистент сначала ищет подходящие фрагменты в базе знаний, затем формулирует ответ на их основе. Он показывает источники, чтобы сотрудник мог проверить ответ, и сообщает, если сведений недостаточно.</p>
+        <p>В базу можно включить внутреннюю wiki, инструкции и регламенты. При подготовке документов важно сохранить заголовки разделов, версии и права доступа: сотруднику нужен ответ по действующим правилам, доступным именно его роли.</p>
+      </div>
+    </section>
+
+    <section class="solution-section">
+      <h2 class="idx mono">02 / Зачем это нужно</h2>
+      <div class="solution-copy">
+        <p>Команда быстрее находит нужный регламент, меньше отвлекает экспертов повторяющимися вопросами и может проверить, откуда взялся ответ. Это помогает в поддержке, онбординге и работе с внутренними инструкциями.</p>
+        <p>Особенно полезны вопросы с похожими формулировками и разными ответами. Например, возврат из магазина и возврат онлайн-заказа требуют разных действий. Ссылка на нужный пункт помогает оператору быстро проверить, какое правило применимо.</p>
+      </div>
+    </section>
+
+    <section class="solution-section solution-story" id="example">
+      <h2 class="idx mono">03 / Пример работы</h2>
+      <h3 class="story-title">Как вопрос превращается в ответ с источником</h3>
+      <div class="story-grid">
+        <article class="card story-scene">
+          <div class="scene-caption">
+            <h4>Ассистент находит нужную инструкцию</h4>
+            <p>Сотрудник описывает задачу своими словами. По действию и способу покупки ассистент выбирает раздел для онлайн-заказов.</p>
+          </div>
+          <div class="scene-stage">
+            <div class="story-pair"><div class="sample"><div class="sample-label mono">Вопрос сотрудника</div>
+            <p class="sample-message">Где оформить <mark>возврат</mark> <mark>онлайн-заказа</mark>?</p></div><span class="story-transfer" aria-hidden="true"></span><div class="sample"><div class="sample-label mono">База знаний</div>
+            <ul class="story-options"><li class="">Получение заказа</li><li class="match">Возврат онлайн-заказа</li><li class="">Возврат в магазине</li></ul></div></div>
+          </div>
+        </article>
+        <article class="card story-scene">
+          <div class="scene-caption">
+            <h4>Из документа берётся конкретный пункт</h4>
+            <p>Для ответа нужен порядок действий. Ассистент находит его в третьем разделе инструкции.</p>
+          </div>
+          <div class="scene-stage">
+            <div class="sample"><div class="sample-label mono">Инструкция по возвратам · § 3</div>
+            <blockquote id="return-source" class="story-excerpt">«Для возврата онлайн-заказа <mark>откройте заказ в личном кабинете</mark> и нажмите <mark>“Оформить возврат”</mark>».</blockquote></div>
+          </div>
+        </article>
+        <article class="card story-scene">
+          <div class="scene-caption">
+            <h4>Сотрудник получает ответ</h4>
+            <p>Ассистент использует найденный пункт инструкции и подсказывает сотруднику, где оформить возврат.</p>
+          </div>
+          <div class="scene-stage">
+            <div class="sample"><div class="sample-label mono">Ответ ассистента</div>
+            <p class="story-bubble arrive">В личном кабинете откройте нужный заказ и выберите «Оформить возврат».</p></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="solution-section">
+      <h2 class="idx mono">04 / Как проверяем на пилоте</h2>
+      <div class="solution-copy">
+        <p>Выбираем одну базу документов и собираем типовые вопросы. Проверяем, находит ли ассистент подходящий источник, даёт ли корректный ответ и соблюдает ли права доступа.</p>
+        <p>Эксперт отмечает правильный раздел для каждого тестового вопроса. Отдельно проверяем вопросы без ответа в документах и случаи, где старые инструкции расходятся с новой редакцией.</p>
+      </div>
+    </section>
+
+    <section class="solution-cta" id="discuss" aria-labelledby="discuss-title">
+      <h2 id="discuss-title">Сотрудники подолгу ищут ответы в документах?<br><em>Подберём материалы для пилота</em></h2>
+      <div class="solution-cta-actions">
+        <a class="btn btn-primary" href="/#contact">Обсудить задачу</a>
+        <a class="btn btn-ghost" href="/#solutions">Другие решения</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="/" class="logo">
+      <img class="logo-on-light" src="/logos/neurales.svg" width="131" height="22" alt="Neurales">
+      <img class="logo-on-dark" src="/logos/neurales-light.svg" width="131" height="22" alt="Neurales">
+    </a>
+    <nav><a href="/#catalog">Разметка</a><a href="/#solutions">Решения</a><a href="/#process">Процесс</a><a href="/#contact">Контакты</a></nav>
+    <span class="mono" style="font-size:12px">© 2026 Neurales</span>
+  </div>
+</footer>
+</body>
+</html>
