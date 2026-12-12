@@ -1,2 +1,0 @@
-# Retire old case URLs even on hosts that retain files from earlier releases.
-RedirectMatch 410 "^/cases/(bank-hlynov|naumen)(/.*)?$"
