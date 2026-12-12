@@ -1,0 +1,94 @@
+.sample button{cursor:pointer;font:inherit;border:none;color:var(--muted);background:transparent;letter-spacing:-.02em}
+.pick,.compare{display:flex;align-items:center;background:var(--surface2);padding:4px;border-radius:13px}
+.pick button,.compare button{padding:8px 12px;flex:1;border-radius:10px;font-weight:500;font-size:14px;white-space:nowrap}
+.pick button[aria-pressed=true],.compare button[aria-pressed=true]{background:white;color:var(--text);box-shadow:0 1px 4px #0002}
+.sample button:hover{color:black;background:#ffffff88}
+.product{display:grid;grid-template-columns:47% 1fr;align-items:center;gap:4%;padding:20px 0}
+.photo{height:177px;display:grid;place-items:center}.photo img{width:100%;height:100%;min-height:0;object-fit:contain;max-height:177px}
+.product h4{font-weight:550;letter-spacing:-.035em;font-size:clamp(20px,1.85vw,25px);line-height:1.14;margin:6px 0 9px}
+.product p{line-height:1.45;font-size:14px}
+#details>div{border-top:1px solid var(--line);padding:10px 0;display:grid;align-items:center;font-size:14px;color:var(--muted)}
+#details strong{color:var(--text);font-weight:500}#details small{text-align:right;font-size:12px}
+#details>div:last-child{padding-bottom:1px}
+.channel{position:relative;padding-left:56px}
+.channel svg{position:absolute;left:0;top:23px;padding:9px;width:40px;height:40px;box-sizing:border-box;border:1px solid var(--line);background:white;border-radius:13px}
+.channel h4{margin-top:3px}
+#details>div{grid-template-columns:34% 36% 30%;min-height:44px}
+#details>div:last-child{padding-top:7px}
+main [hidden]{display:none!important}
+.intro-copy h1{font-size:clamp(38px,4.55vw,62px)}
+.pick button{padding-inline:5px}
+.letter{height:217px;display:flex;flex-direction:column;justify-content:center;padding:0 5%}
+.letter div,.journey article{display:flex;align-items:center;gap:10px}
+.letter div{font-size:14px;color:var(--muted);margin-bottom:12px}
+.letter p{font-size:clamp(17px,1.5vw,21px);color:var(--text);line-height:1.38;letter-spacing:-.025em}
+.sample .compare{margin-bottom:12px;border:1px solid var(--line);border-radius:14px;background:#f5f2f6;padding:4px}
+.sample .compare button{font-size:14px;min-height:42px;font-weight:550;color:#48434a}
+.sample .compare button[aria-pressed=true]{background:var(--text);color:white}
+.journey{margin-top:36px}
+.journey article{position:relative;align-items:flex-start;gap:22px;padding-bottom:32px}
+.journey article:last-child{padding-bottom:0}
+.journey article:not(:last-child):before{content:'';position:absolute;top:44px;bottom:0;left:22px;width:1px;background:var(--line2)}
+.journey-icon{width:45px;height:45px;display:grid;place-items:center;background:white;border-radius:14px;border:1px solid var(--line2);flex:none}
+.journey-icon svg{width:22px;height:22px}
+.journey h4{font-size:clamp(19px,2vw,25px);margin:6px 0 9px;font-weight:500;line-height:1.2;letter-spacing:-.035em}
+.journey p{font-size:17px;line-height:1.55}
+@media(max-width:1050px){.letter{height:185px}.pick button{font-size:13px}.intro-copy h1{font-size:4.5vw}}
+@media(max-width:860px){.intro-copy h1{font-size:clamp(29px,9vw,60px)}}
+@media(max-width:550px){
+.pick{display:grid;grid-template-columns:1fr 1fr}.pick button{font-size:13px}
+.letter{height:auto;min-height:160px;padding:16px 5px}.letter p{font-size:16px}.letter div{margin-bottom:7px;font-size:13px}
+.sample .compare button{font-size:13px;padding:6px 2px}
+.journey article{gap:14px}.journey p{font-size:16px}
+
+}
+@media(max-width:360px){.sample .compare button{font-size:12px}}
+.lace-example{margin:26px 0;padding:22px 26px 12px}
+.lace-example table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:left;line-height:1.35}
+.lace-example caption{text-align:left;font-size:clamp(17px,2vw,21px);font-weight:500;letter-spacing:-.03em;margin-bottom:18px}
+.lace-example :is(th,td){text-align:left;font-weight:400;padding:10px 0;vertical-align:middle}
+.lace-example th:first-child{width:46%}
+.lace-example thead th{font-size:14px;color:var(--muted);padding:0 6px 10px 0}
+.lace-example tbody tr{border-top:1px solid var(--line)}
+.lace-example tbody span{display:flex;align-items:center;gap:14px;padding-right:10px;font-weight:500}
+.lace-example img{width:88px;height:62px;object-fit:contain;flex:none;padding:4px;background:var(--surface2);border-radius:12px}
+.lace-example tr+tr td:nth-child(2){color:var(--muted)}
+.lace-example mark{background:var(--lilac);color:inherit;border-radius:5px;box-shadow:0 0 0 4px var(--lilac)}
+@media(max-width:620px){
+.lace-example{margin:20px 0;padding:16px 13px 6px}
+.lace-example table,.lace-example thead th{font-size:clamp(11px,3.25vw,14px)}
+.lace-example th:first-child{width:38%}
+.lace-example tbody span{flex-direction:column;align-items:flex-start;gap:4px}
+.lace-example img{width:min(100%,90px);height:50px}
+}
+.journey article>.journey-icon{position:relative;inset:auto;transform:none;display:grid;flex:0 0 45px;align-self:flex-start;margin:0}
+.supplier {display:grid;grid-template-columns:38% 1fr;gap:5%;align-items:center;width:88%}
+.supplier img {width:100%;height:130px;object-fit:contain}
+.supplier strong {display:block;margin-top:4px;font-size:19px;letter-spacing:-.03em}
+.supplier p {margin-top:5px;font-size:14px}
+.order-line {border-bottom:1px solid var(--line)}
+.order-line strong {margin-left:auto}
+.sample {margin-top:28px}
+.sample button {min-height:42px}
+.path p {font-size:17px;line-height:1.6}
+@media(max-width:1100px) {
+  .supplier {width:97%;margin-left:0}
+}
+@media(max-width:550px) {
+  .supplier {width:100%;padding:13px}
+  .supplier strong {font-size:16px}
+  .supplier img {height:105px}
+  .supplier p {font-size:12px}
+  .sample {padding:13px}
+  .product {grid-template-columns:42% 1fr;padding:13px 0;min-height:160px}
+  .photo,.photo img {height:116px}
+  .product h4 {font-size:18px}
+  .product p,.product small {font-size:12px}
+  .channel {padding-left:0}
+  .channel svg {position:static;margin-bottom:9px}
+  #details>div {grid-template-columns:46% 54%;min-height:48px;font-size:13px;padding:6px 0}
+  #details small {grid-column:2;text-align:left;font-size:11px;align-self:start}
+  #details span {grid-row:1/3;padding-right:6px}
+  #details strong {align-self:end}
+  .solution-copy>p,.path p {font-size:16px}
+}
