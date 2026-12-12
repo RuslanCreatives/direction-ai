@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://neurales.co/solutions/knowledge-assistant/">
+<title>Ассистент по базе знаний (RAG) — Neurales</title>
+<link rel="icon" href="/favicon.png?v=neurales" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon.svg?v=neurales" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/favicon-dark.png?v=neurales" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=neurales">
+<meta name="description" content="Ассистент ищет ответы в документах компании и показывает сотруднику нужный пункт инструкции.">
+<link rel="stylesheet" href="/site.css?v=menu-icons">
+<link rel="stylesheet" href="/solutions/ai-agents2/agents.css?v=menu-icons">
+<link rel="stylesheet" href="assistant.css">
+<script src="/site.js?v=cases-cleanup" defer></script>
+<script src="wave.js" defer></script>
+<script src="assistant.js" defer></script>
+</head>
+<body id="top" data-theme="light">
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="/" class="logo">
+      <img src="/logos/neurales.svg" width="155" height="26" alt="Neurales">
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
+      <a href="/#solutions" data-nav-dropdown="solutions">Решения</a>
+      <a href="/#cases" data-nav-dropdown="cases">Кейсы</a>
+      <a href="/#catalog">Разметка каталога</a>
+      <a href="/#process">Как мы работаем</a>
+      <a href="/#team">Команда</a>
+    </nav>
+    <div class="nav-right">
+      <a href="/#contact" class="btn btn-primary">Обсудить задачу</a>
+      <button class="burger" id="burger" type="button" aria-label="Меню" aria-controls="navLinks" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="agents-intro">
+    <div class="wrap">
+      <div class="intro-copy">
+        <a class="solution-back" href="/#solutions">← &nbsp; Все решения</a>
+        <h1>Ассистент<br><span class="intro-accent">по базе знаний (RAG)</span></h1>
+        <p class="lead">Сотрудник задаёт вопрос своими словами. Ассистент ищет в разных системах и показывает ответ вместе с нужным пунктом инструкции.</p>
+        <div class="solution-actions">
+          <a class="btn btn-primary" href="#demo">Смотреть примеры</a>
+          <a class="btn btn-ghost" href="#uses">Все вопросы</a>
+        </div>
+      </div>
+      <div class="order-flow">
+        <canvas aria-hidden="true"></canvas>
+        <div class="paper message">
+          <div class="paper-head">
+            <strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg>Сотрудник</strong>
+            <small>09:41</small>
+          </div>
+          <p>В понедельник выходит новый сотрудник. Когда заказать ему ноутбук?</p>
+        </div>
+        <div class="agent-mark"><img src="/favicon.svg" width="40" height="40" alt="Neurales"></div>
+        <div class="paper order">
+          <div class="paper-head"><strong>Ассистент</strong><small>09:41</small></div>
+          <p>За пять рабочих дней до выхода сотрудника создайте заявку «Рабочее место». Укажите дату выхода и адрес доставки.</p>
+          <small>Источник · Портал ИТ-поддержки</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="solution-section" id="fit">
+      <h2 class="idx mono">01 / Кому подходит</h2>
+      <div class="solution-copy">
+        <h3 class="story-title">Инструкции есть, а сотрудники всё равно спрашивают коллег?</h3>
+        <p>Ассистент пригодится, если сотрудники регулярно ищут одни и те же правила и тратят время на проверку.</p>
+        <div class="path">
+          <article>
+            <h4>Новички спрашивают в общем чате</h4>
+            <p>Они ещё не знают, как называется документ и где его искать. Ассистенту можно описать ситуацию своими словами.</p>
+          </article>
+          <article>
+            <h4>Перед ответом клиенту приходится открывать несколько систем</h4>
+            <p>Ассистент ищет сразу в базе знаний и на общем диске. Сотрудник может открыть источник и проверить ответ.</p>
+          </article>
+          <article>
+            <h4>А если правила знают только эксперты?</h4>
+            <p>Тогда стоит начать с записи и согласования правил. Без них ассистенту не на что опереться.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="solution-section" id="uses">
+      <h2 class="idx mono">02 / Примеры вопросов</h2>
+      <div class="solution-copy">
+        <h3 class="story-title">Какие вопросы можно задать ассистенту?</h3>
+        <p>Откройте вопрос и посмотрите, как ассистент ответит сотруднику.</p>
+        <div class="use-grid">
+          <details name="cases">
+            <summary>
+              <span class="nav-solution-icon"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v15H3zM7 3v6m10-6v6M3 11h18M9 16l2 2 4-4"/></svg></span>
+              <span><small>Кадровая служба</small>Как перенести отпуск на другой месяц?</span>
+            </summary>
+            <p>В разделе «Отпуска» выберите «Перенести отпуск», укажите новые даты и отправьте заявку. Кадровый портал направит её руководителю на согласование.</p>
+          </details>
+          <details name="cases">
+            <summary>
+              <span class="nav-solution-icon"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0v5a4 4 0 0 1-4 4h-5M3 12h4v6H3zM17 12h4v6h-4z"/></svg></span>
+              <span><small>Поддержка клиентов</small>Где проверить статус возврата интернет-заказа?</span>
+            </summary>
+            <p>В личном кабинете нужно открыть раздел «Мои заказы», выбрать заказ и перейти во вкладку «Возврат».</p>
+          </details>
+          <details name="cases">
+            <summary>
+              <span class="nav-solution-icon"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M9 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M19 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg></span>
+              <span><small>Продажи</small>Какую скидку я могу дать без согласования?</span>
+            </summary>
+            <p>На годовую подписку можно дать скидку до 5 % включительно. На месячную подписку любую скидку нужно согласовать с руководителем отдела продаж.</p>
+          </details>
+          <details name="cases">
+            <summary>
+              <span class="nav-solution-icon"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></span>
+              <span><small>ИТ-поддержка</small>Как получить доступ к CRM?</span>
+            </summary>
+            <p>На портале ИТ-поддержки выберите «Доступ к CRM». Укажите, с какими данными будете работать, и отправьте заявку руководителю.</p>
+          </details>
+          <details name="cases">
+            <summary>
+              <span class="nav-solution-icon"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18l-4-2-3 2-3-2-4 2zM9 8h6m-6 4h6"/></svg></span>
+              <span><small>Бухгалтерия</small>Чем подтвердить расходы на такси в командировке?</span>
+            </summary>
+            <p>Приложите к авансовому отчёту электронный чек. Если в чеке нет маршрута, добавьте отчёт о поездке из приложения такси.</p>
+          </details>
+          <details name="cases">
+            <summary>
+              <span class="nav-solution-icon"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h3l3 12h11l3-9H6M10 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0M19 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg></span>
+              <span><small>Закупки</small>Нужно ли согласовать закупку на 50 000 ₽?</span>
+            </summary>
+            <p>Да. Закупки на сумму от 50 000 ₽ с учётом НДС согласует руководитель подразделения. Получите согласование до оформления заказа.</p>
+          </details>
+          <details name="cases">
+            <summary>
+              <span class="nav-solution-icon"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v12H4zM2 20h20M9 11h6m-3-3v6"/></svg></span>
+              <span><small>Адаптация сотрудников</small>Как заказать ноутбук для нового сотрудника?</span>
+            </summary>
+            <p>За пять рабочих дней до выхода сотрудника создайте заявку «Рабочее место» на портале ИТ-поддержки. Укажите дату выхода и адрес доставки.</p>
+          </details>
+          <details name="cases">
+            <summary>
+              <span class="nav-solution-icon"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg></span>
+              <span><small>Юридический отдел</small>Какой договор выбрать для нового поставщика?</span>
+            </summary>
+            <p>Для разовой закупки товара используйте шаблон «Разовая поставка». Для регулярных поставок по заявкам выберите «Рамочный договор поставки».</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="solution-section solution-story" id="demo">
+      <h2 class="idx mono">03 / Примеры работ</h2>
+      <div class="solution-copy">
+        <h3 class="story-title">На чём основан ответ ассистента?</h3>
+        <p>Выберите тему, чтобы сравнить ответ с инструкцией. Все примеры условные.</p>
+        <div class="examples paper">
+          <div class="topics" role="group" aria-label="Выберите тему вопроса">
+            <button type="button" aria-pressed="true" aria-controls="example-0">Отпуск</button>
+            <button type="button" aria-pressed="false" aria-controls="example-1">Скидки</button>
+            <button type="button" aria-pressed="false" aria-controls="example-2">Командировки</button>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="comparison" id="example-0">
+              <div class="answer">
+                <h4>Хочу перенести отпуск. Сначала согласовать даты или сразу отправить заявку?</h4>
+                <strong><img src="/favicon.svg" width="24" height="24" alt="">Ответ ассистента</strong>
+                <p>Сразу отправьте заявку через кадровый портал. Он сам направит её руководителю на согласование.</p>
+              </div>
+              <div class="source">
+                <article class="paper">
+                  <small><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>Кадровый портал</small>
+                  <h4>Перенос ежегодного отпуска</h4>
+                  <p>Укажите новые даты в заявке. <mark>При отправке заявки портал направляет её руководителю. Предварительно согласовывать даты не требуется.</mark></p>
+                </article>
+              </div>
+            </div>
+            <div class="comparison" id="example-1" hidden>
+              <div class="answer">
+                <h4>Клиент берёт подписку на год. Могу дать скидку 5 % без согласования?</h4>
+                <strong><img src="/favicon.svg" width="24" height="24" alt="">Ответ ассистента</strong>
+                <p>Да, для годовой подписки это максимальная скидка, которую вы можете предложить самостоятельно.</p>
+              </div>
+              <div class="source">
+                <article class="paper">
+                  <small><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>База знаний отдела продаж</small>
+                  <h4>Скидки на подписку</h4>
+                  <p><mark>Менеджер вправе предоставить скидку до 5 % включительно на годовую подписку без согласования.</mark> Для месячной подписки требуется согласование.</p>
+                </article>
+              </div>
+            </div>
+            <div class="comparison" id="example-2" hidden>
+              <div class="answer">
+                <h4>В чеке за такси нет маршрута. Что приложить к авансовому отчёту?</h4>
+                <strong><img src="/favicon.svg" width="24" height="24" alt="">Ответ ассистента</strong>
+                <p>Приложите чек и отчёт о поездке из приложения такси. В отчёте должен быть виден маршрут.</p>
+              </div>
+              <div class="source">
+                <article class="paper">
+                  <small><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>Общий диск · Бухгалтерия</small>
+                  <h4>Поездки на такси</h4>
+                  <p>К авансовому отчёту приложите электронный чек. <mark>Если маршрут в чеке не указан, приложите также отчёт о поездке с маршрутом.</mark></p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="solution-section" id="launch">
+      <h2 class="idx mono">04 / Внедрение</h2>
+      <div class="solution-copy">
+        <h3 class="story-title">Начнём с вопросов вашей команды</h3>
+        <p>До начала разработки бизнес-аналитик и архитектор вместе оценивают задачу. Выбираем один отдел для пилота, согласуем сроки и стоимость.</p>
+        <div class="path">
+          <article>
+            <span class="mono">Бизнес-аналитик</span>
+            <h4>Вопросы для проверки</h4>
+            <p>Бизнес-аналитик разбирает с сотрудниками частые вопросы и спорные случаи. Вместе с экспертами подбирает верные ответы и отмечает, когда нужно уточнение.</p>
+          </article>
+          <article>
+            <span class="mono">Дизайнер</span>
+            <h4>Прототип ассистента</h4>
+            <p>Дизайнер показывает, как задать вопрос, открыть нужный пункт инструкции и сообщить об ошибке. Проверяет прототип вместе с сотрудниками.</p>
+          </article>
+          <article>
+            <span class="mono">Архитектор и ИИ-инженер</span>
+            <h4>Версия для пилота</h4>
+            <p>Архитектор подключает документы с учётом прав доступа. ИИ-инженер настраивает поиск и проверяет, как ассистент выбирает между похожими инструкциями.</p>
+          </article>
+          <article>
+            <span class="mono">Команда пилота</span>
+            <h4>Результаты пилота и запуск</h4>
+            <p>На реальных вопросах сверяем ответы с действующими инструкциями, проверяем права доступа и сравниваем время поиска с ассистентом и без него. Вы получаете отчёт с примерами ошибок и решаете, запускать ли ассистента для всего отдела.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <section id="brief">
+    <div class="wrap closing">
+      <div>
+        <h2>Какой вопрос у вас задают <span>снова и снова?</span></h2>
+        <p class="lead">Пришлите пример без конфиденциальных данных. Расскажите, где сотрудники ищут ответ. Мы предложим, с чего начать, и оценим сроки и стоимость.</p>
+        <a class="btn btn-primary" href="/#contact">Написать нам</a>
+      </div>
+      <div class="paper example-message">
+        <div class="idx mono">Первое сообщение может быть таким</div>
+        <p>«У нас инструкции в Confluence и на общем диске. Операторы часто спрашивают старшего смены, какие правила возврата действуют для самовывоза. Можно начать с этого?»</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="/" class="logo">
+      <img src="/logos/neurales.svg" width="131" height="22" alt="Neurales">
+    </a>
+    <nav><a href="/#catalog">Разметка</a><a href="/#solutions">Решения</a><a href="/#process">Процесс</a><a href="/#contact">Контакты</a></nav>
+    <span class="mono" style="font-size:12px">© 2026 Neurales</span>
+  </div>
+</footer>
+</body>
+</html>
