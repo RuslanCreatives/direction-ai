@@ -120,9 +120,8 @@ button,input,textarea{font:inherit;color:inherit}
 .nav-panel-solutions .nav-panel-list a[aria-current="page"]{
   background:var(--surface2);
 }
-.nav-panel-list strong,.nav-panel-list span{display:block}
-.nav-panel-list strong{font-size:14px;font-weight:600;line-height:1.35}
-.nav-panel-list span:not(.nav-solution-icon){margin-top:4px;color:var(--muted);font-size:13px;line-height:1.35}
+.nav-panel-list strong{display:block;font-size:14px;font-weight:600;line-height:1.35}
+.nav-panel-list span:not(.nav-solution-icon){display:block;margin-top:4px;color:var(--muted);font-size:13px;line-height:1.35}
 .nav-panel-solutions .nav-panel-list a{
   display:grid;grid-template-columns:38px minmax(0,1fr);align-items:start;gap:12px;
 }
