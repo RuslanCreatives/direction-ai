@@ -1,0 +1,25 @@
+.order p {color:var(--text);line-height:1.5}
+.order > small {border-top:1px solid var(--line);margin-top:14px}
+.example-pane strong {display:flex;gap:8px;align-items:center;font-size:14px;letter-spacing:-.012em}
+.example-pane svg {width:18px;height:18px}
+#demo {scroll-margin-top:0}
+:is(#uses,#demo){grid-template-columns:260px minmax(0,1fr)}
+:is(#uses,#demo) .story-title{margin-bottom:15px;max-width:24ch}
+.situations{display:grid;grid-template-columns: minmax(210px,30%) 1fr;gap:24px;margin-top:28px;align-items:start}
+.problems{display:grid;gap:6px}
+.problems button{display:flex;align-items:center;gap:14px;padding:13px 14px;text-align:left;font-weight:500;letter-spacing:-.02em;line-height:1.35;cursor:pointer;background:none;border:1px solid transparent;border-radius:var(--r-card)}
+.problems button:hover{background:var(--well)}
+.problems button[aria-pressed=true]{border-color:var(--line2);background:var(--surface);box-shadow:var(--card-shadow)}
+.problems button[aria-pressed=true] .nav-solution-icon{background:var(--text);color:var(--surface);border-color:var(--text)}
+.problems .nav-solution-icon{flex:none}
+.outcome{display:grid;grid-template-columns:minmax(0,1fr);background:linear-gradient(145deg,#f7f3fa,var(--lilac) 62%,#f9e2f0);border-radius:var(--r-card);border:1px solid var(--line)}
+.example-pane{grid-area:1/1;display:flex;flex-direction:column;gap:16px;padding:22px}
+.example-pane[aria-hidden=true]{visibility:hidden}
+.example-pane>div{padding-inline:12px}
+.example-pane p{margin-top:5px;color:var(--raw-color);font-size:15px;line-height:1.45}
+.example-pane .response{margin-top:auto;background:var(--surface);padding:15px 18px;box-shadow:var(--card-shadow);border-radius:12px}
+.example-pane .activity{padding-block:15px 0;border-top:1px solid var(--line)}
+@media(max-width:1100px){:is(#uses,#demo){grid-template-columns:1fr;gap:18px}:is(#uses,#demo) .idx{position:static}}
+@media(max-width:700px){.situations{grid-template-columns:1fr;gap:12px;margin-top:20px}.problems{grid-template-columns:1fr 1fr}.problems button{border-radius:var(--r-sm);padding:9px 6px;gap:7px;font-size:14px;border-color:var(--line)}.problems .nav-solution-icon{width:29px;height:29px}.problems .nav-solution-icon svg{width:17px;height:17px}.example-pane{padding:18px 12px 12px}.example-pane>div{padding-inline:6px}.example-pane .response{padding:13px}.example-pane p{font-size:14px}}
+@media(max-width:355px){.problems button{font-size:13px;gap:4px}.problems .nav-solution-icon{width:23px;height:23px}}
+.example-pane .response strong{color:#4c3048}
