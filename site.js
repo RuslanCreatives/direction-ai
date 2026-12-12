@@ -1,7 +1,8 @@
 (() => {
   // The host can append a legacy list of project scenarios after the carousel.
-  const scenarios = document.querySelector('#cases > .wrap > h3 + p > .case-link');
-  scenarios?.closest('.wrap')?.remove();
+  document.querySelectorAll('#cases > .wrap > h3 + p > .case-link').forEach(link => {
+    link.closest('.wrap').remove();
+  });
 
   const nav = document.getElementById('nav');
   const links = document.getElementById('navLinks');
