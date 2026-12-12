@@ -2,33 +2,36 @@
 <html lang="ru" data-theme="light">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ИИ-агенты — Neurales</title>
+<link rel="canonical" href="https://neurales.co/solutions/ai-agents/">
+<title>ИИ-агенты для вашей команды — Neurales</title>
 <link rel="icon" href="/favicon.png?v=neurales" type="image/png" sizes="32x32">
 <link rel="icon" href="/favicon.svg?v=neurales" type="image/svg+xml" sizes="any">
 <link rel="icon" href="/favicon-dark.png?v=neurales" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=neurales">
 <meta name="description" content="Передайте повторяющиеся действия между почтой, CRM и учётными системами ИИ-агенту.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=solution-scenes-2">
-<script src="/site.js" defer></script>
-<script src="/solution-demo.js?v=3" defer></script>
+<link rel="stylesheet" href="/site.css?v=solutions-20261213">
+<link rel="stylesheet" href="agents.css?v=menu-icons">
+<script src="/site.js?v=solutions-20261213" defer></script>
+<script src="agents.js?v=progress" defer></script>
 </head>
-<body>
+<body id="top" data-theme="light">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="M3 7 12 2l9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></symbol>
+</svg>
 
 <header class="nav" id="nav">
   <div class="wrap">
     <a href="/" class="logo">
-      <img class="logo-on-light" src="/logos/neurales.svg" width="155" height="26" alt="Neurales">
-      <img class="logo-on-dark" src="/logos/neurales-light.svg" width="155" height="26" alt="Neurales">
+      <img src="/logos/neurales.svg" width="155" height="26" alt="Neurales">
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
       <a href="/#solutions" data-nav-dropdown="solutions">Решения</a>
       <a href="/#cases" data-nav-dropdown="cases">Кейсы</a>
       <a href="/#catalog">Разметка каталога</a>
-      <a href="/#process">Как мы работаем</a>
+      <a href="/#process">Как&nbsp;мы работаем</a>
       <a href="/#team">Команда</a>
     </nav>
     <div class="nav-right">
@@ -38,106 +41,228 @@
   </div>
 </header>
 
-<main class="solution-page">
-  <div class="wrap">
-    <a href="/#solutions" class="solution-back">← Все решения</a>
-    <header class="solution-intro">
-        <h1>ИИ-агенты</h1>
-        <p class="solution-lead">Передайте повторяющиеся действия между почтой, CRM и учётными системами ИИ-агенту.</p>
+<main>
+  <section class="agents-intro">
+    <div class="wrap">
+      <div class="intro-copy">
+        <a class="solution-back" href="/#solutions">← &nbsp; Все решения</a>
+        <h1>ИИ-агенты<br>для&nbsp;<span class="intro-accent">вашей команды</span></h1>
+        <p class="lead">Когда&nbsp;сотрудники тратят часы на&nbsp;перенос данных из&nbsp;писем и&nbsp;таблиц, эту работу можно поручить ИИ‑агенту. Он проверит данные, подготовит заказ или&nbsp;отчёт и&nbsp;покажет, где&nbsp;нужно решение человека.</p>
         <div class="solution-actions">
-          <a href="/#contact" class="btn btn-primary">Обсудить задачу</a>
+          <a class="btn btn-primary" href="/#contact">Обсудить задачу</a>
         </div>
-    </header>
+      </div>
+      <div class="order-flow">
+        <canvas aria-hidden="true"></canvas>
+        <div class="paper message">
+          <div class="paper-head">
+            <strong><svg aria-hidden="true"><use href="#mail"/></svg>ООО «Вектор»</strong>
+            <small>09:41</small>
+          </div>
+          <p>Пришлите счёт на&nbsp;12 упаковок бумаги А4 и&nbsp;3 картриджа K-17. Доставка, как&nbsp;в прошлый раз.</p>
+        </div>
+        <div class="agent-mark"><img src="/favicon.svg" width="40" height="40" alt="Агент Neurales"></div>
+        <div class="paper order">
+          <div class="paper-head">
+            <strong><svg aria-hidden="true"><use href="#box"/></svg>Заказ № 1842</strong>
+            <small>CRM · Черновик</small>
+          </div>
+          <div class="order-line">Бумага А4 &nbsp;× 12 уп.<span class="status">В&nbsp;наличии</span></div>
+          <div class="order-line">Картридж K-17 &nbsp;× 3 шт.<span class="status pending">Уточнить остаток</span></div>
+          <small>Счёт ждёт подтверждения менеджера</small>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <section class="solution-section">
-      <h2 class="idx mono">01 / Что это</h2>
+  <div class="wrap">
+    <section class="solution-section" id="uses">
+      <h2 class="idx mono">01 / Задачи агента</h2>
       <div class="solution-copy">
-        <p>ИИ-агент получает задачу, выбирает следующий шаг и выполняет разрешённые действия в подключённых системах. Например, может найти заказ, сверить его с заявкой и обновить статус. Если данных не хватает или нужно принять решение, агент передаёт задачу сотруднику.</p>
-        <p>Для каждого шага задаём источник данных и допустимое действие. Например, агент может подготовить заказ по письму, а право подтвердить цену и отправить счёт остаётся у менеджера.</p>
+        <h3 class="story-title">Что&nbsp;можно поручить агенту?</h3>
+        <p>Выберите задачу и&nbsp;посмотрите, как&nbsp;агент её выполняет.</p>
+        <div class="use-grid">
+          <details name="tasks">
+            <summary>
+              <span class="nav-solution-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="/logos/solution-icons.svg?v=tasks#meeting"/></svg></span>
+              <span><small>Продажи</small>Договориться о&nbsp;встрече</span>
+            </summary>
+            <p>ИИ-агент обсуждает с&nbsp;клиентом возможности продукта в&nbsp;переписке. Если&nbsp;клиент просит показать продукт в&nbsp;работе, ИИ-агент находит свободное время в&nbsp;календаре менеджера, согласует его с&nbsp;клиентом и&nbsp;назначает встречу.</p>
+          </details>
+          <details name="tasks">
+            <summary>
+              <span class="nav-solution-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="/logos/solution-icons.svg?v=tasks#messages"/></svg></span>
+              <span><small>Поддержка</small>Найти заказ и&nbsp;ответить клиенту</span>
+            </summary>
+            <p>Покупатель спрашивает в&nbsp;чате, где&nbsp;посылка. Агент проверяет статус заказа и&nbsp;отвечает. Если&nbsp;нужна помощь консультанта, он подключает его к&nbsp;разговору.</p>
+          </details>
+          <details name="tasks">
+            <summary>
+              <span class="nav-solution-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="/logos/solution-icons.svg?v=tasks#invoice-check"/></svg></span>
+              <span><small>Финансы</small>Сверить счёт с&nbsp;заказом</span>
+            </summary>
+            <p>Поставщик добавил к&nbsp;номеру заказа лишние символы. ИИ-агент убирает лишние символы, находит заказ и&nbsp;проверяет, совпадают ли позиции в&nbsp;заказе и&nbsp;счёте.</p>
+          </details>
+          <details name="tasks">
+            <summary>
+              <span class="nav-solution-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="/logos/solution-icons.svg?v=tasks#truck"/></svg></span>
+              <span><small>Логистика</small>Оформить заявку на&nbsp;перевозку</span>
+            </summary>
+            <p>Система извлекает данные из&nbsp;PDF, создаёт перевозку в&nbsp;системе управления транспортом и&nbsp;передаёт обновления статуса. Это пример автоматизации нескольких связанных действий.</p>
+          </details>
+          <details name="tasks">
+            <summary>
+              <span class="nav-solution-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="/logos/solution-icons.svg?v=tasks#suitcase"/></svg></span>
+              <span><small>Кадровая служба</small>Подать заявку на&nbsp;отпуск</span>
+            </summary>
+            <p>Сотрудник пишет агенту, чтобы&nbsp;оформить отпуск или&nbsp;запросить справку о&nbsp;работе. Помощник работает с&nbsp;кадровыми системами, а&nbsp;сложные вопросы передаёт специалисту.</p>
+          </details>
+          <details name="tasks">
+            <summary>
+              <span class="nav-solution-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="/logos/solution-icons.svg?v=tasks#page-layout"/></svg></span>
+              <span><small>Маркетинг</small>Собрать страницу по&nbsp;заданию</span>
+            </summary>
+            <p>Маркетолог описывает, что&nbsp;должно быть на&nbsp;странице. ИИ-агент подбирает готовые блоки из&nbsp;дизайн-системы компании и&nbsp;собирает страницу в&nbsp;её фирменном стиле. Перед&nbsp;публикацией маркетолог проверяет результат.</p>
+          </details>
+          <details name="tasks">
+            <summary>
+              <span class="nav-solution-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="/logos/solution-icons.svg?v=tasks#chart"/></svg></span>
+              <span><small>Аналитика</small>Ответить на&nbsp;вопрос по&nbsp;данным</span>
+            </summary>
+            <p>Агент находит подходящие таблицы, составляет запрос и&nbsp;проверяет результат. Сотрудник может уточнить вопрос и&nbsp;посмотреть, на&nbsp;каких данных основан ответ.</p>
+          </details>
+          <details name="tasks">
+            <summary>
+              <span class="nav-solution-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="/logos/solution-icons.svg?v=tasks#app"/></svg></span>
+              <span><small>Разработка</small>Проверить изменения в&nbsp;коде</span>
+            </summary>
+            <p>Агент изучает изменения в&nbsp;коде и&nbsp;оставляет замечания до&nbsp;выпуска обновления. Разработчик проверяет замечания и&nbsp;решает, какие правки внести.</p>
+          </details>
+        </div>
       </div>
     </section>
 
-    <section class="solution-section">
-      <h2 class="idx mono">02 / Зачем это нужно</h2>
-      <div class="solution-copy">
-        <p>Сотрудники меньше времени тратят на перенос данных, проверку статусов и подготовку типовых документов. Это особенно полезно, когда одна операция требует заходить в несколько систем или ждать ответа другой команды.</p>
-        <p>В отделе продаж это особенно заметно на заявках из нескольких позиций. Менеджер открывает черновик с уже заполненными строками и видит конкретный вопрос, который мешает выставить счёт.</p>
-      </div>
-    </section>
-
-    <section class="solution-section solution-story" id="example">
-      <h2 class="idx mono">03 / Пример работы</h2>
-      <h3 class="story-title">Как из письма получается заказ</h3>
+    <section class="solution-section solution-story" id="demo">
+      <h2 class="idx mono">02 / Пример работы</h2>
+      <h3 class="story-title">Из&nbsp;письма в&nbsp;заказ</h3>
       <div class="story-grid">
         <article class="card story-scene">
-          <div class="scene-caption">
-            <h4>Агент разбирает письмо покупателя</h4>
-            <p>В одной фразе клиент указал два товара. Агент выделяет название, количество и единицу измерения для каждой строки заказа.</p>
+          <div class="steps scene-caption">
+            <div class="step-list">
+              <button type="button" aria-pressed="true" aria-controls="scene-1"><span>1</span>Прочитать письмо</button>
+              <button type="button" aria-pressed="false" aria-controls="scene-2"><span>2</span>Найти адрес и&nbsp;сверить остатки</button>
+              <button type="button" aria-pressed="false" aria-controls="scene-3"><span>3</span>Подготовить черновик заказа</button>
+              <button type="button" aria-pressed="false" aria-controls="scene-4"><span>4</span>Передать заказ менеджеру</button>
+            </div>
+            <div class="progress-track" aria-hidden="true"><div class="progress-fill"></div></div>
+            <div class="controls">
+              <button type="button" id="prev" disabled>← Назад</button>
+              <div class="playback">
+                <button type="button" id="autoplay" aria-label="Приостановить показ">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+                </button>
+                <small id="count">1 из&nbsp;4</small>
+              </div>
+              <button type="button" id="next">Дальше →</button>
+            </div>
           </div>
-          <div class="scene-stage">
-            <div class="story-pair"><div class="sample"><div class="sample-label mono">Входящее письмо</div>
-            <p class="sample-message">Вышлите счёт на <mark>12 упаковок бумаги А4</mark> и <mark>3 картриджа K-17</mark>.</p></div><span class="story-transfer" aria-hidden="true"></span><div class="sample"><div class="sample-label mono">Строки заказа</div>
-            <dl class="sample-rows">
-            <div class="arrive"><dt>Бумага А4</dt><dd>12 уп.</dd></div>
-            <div class="arrive"><dt>Картридж K-17</dt><dd>3 шт.</dd></div>
-            </dl></div></div>
+          <div class="scene-stage" aria-live="polite" aria-atomic="true">
+            <article class="sample scene" id="scene-1">
+              <div class="idx mono">Почта · ООО «Вектор»</div>
+              <h4>Два товара в&nbsp;одном письме</h4>
+              <p>«Пришлите счёт на&nbsp;12 упаковок бумаги А4 и&nbsp;3 картриджа K-17. Доставка, как&nbsp;в прошлый раз».</p>
+              <div class="order-line">Агент нашёл обе позиции<span class="status">2 из&nbsp;2</span></div>
+            </article>
+            <article class="sample scene" id="scene-2" hidden>
+              <div class="idx mono">CRM и&nbsp;склад</div>
+              <h4>Адрес нашёлся в&nbsp;прошлом заказе</h4>
+              <p>Ул. Центральная, 15. На&nbsp;складе есть 18 упаковок бумаги, нужно 12. Данные по&nbsp;картриджам K-17 не&nbsp;обновились.</p>
+              <div class="order-line">Картридж K-17 × 3<span class="status pending">Уточнить</span></div>
+            </article>
+            <article class="sample scene" id="scene-3" hidden>
+              <div class="idx mono">CRM · Заказ № 1842</div>
+              <h4>Обе позиции в&nbsp;черновике</h4>
+              <p>Бумага А4 — 12 упаковок. Картридж K-17 — 3 штуки. Менеджеру нужно уточнить у&nbsp;склада, есть ли все три картриджа.</p>
+              <div class="order-line">Отправка счёта<span class="status pending">На&nbsp;паузе</span></div>
+            </article>
+            <article class="sample scene" id="scene-4" hidden>
+              <div class="idx mono">Действие менеджера</div>
+              <h4>Склад подтвердил 3 картриджа</h4>
+              <p>Менеджер сверяет цену, количество и&nbsp;адрес доставки. Теперь он может отправить счёт клиенту.</p>
+              <div class="order-line">Подтверждение<span class="status">Менеджер</span></div>
+            </article>
           </div>
         </article>
         <article class="card story-scene">
           <div class="scene-caption">
-            <h4>Проверяет, что есть на складе</h4>
-            <p>Для бумаги остаток подтверждён. У картриджа он неизвестен, поэтому агент оставляет менеджеру вопрос.</p>
-          </div>
-          <div class="scene-stage">
-            <div class="sample"><div class="sample-label mono">Склад · проверка остатков</div>
-            <div class="stock-item">
-                    <strong>Бумага А4</strong><small>12 уп. в заказе из 18 уп. на складе</small>
-                    <div class="stock-meter" aria-hidden="true"><i></i></div>
-                  </div>
-                  <div class="stock-item"><strong>Картридж K-17</strong><small>3 шт. в заказе · остаток уточняется</small>
-                    <div class="stock-meter stock-unknown" aria-hidden="true"></div>
-                  </div></div>
+            <h4>Без&nbsp;агента</h4>
+            <p>Менеджер ищет клиента, сверяет склад и&nbsp;вручную переносит товары из&nbsp;письма в&nbsp;CRM.</p>
           </div>
         </article>
-        <article class="card story-scene">
+        <article class="card story-scene with-agent">
           <div class="scene-caption">
-            <h4>Готовит заказ и ставит задачу</h4>
-            <p>Менеджер получает черновик с позицией по бумаге. Перед выставлением счёта ему осталось уточнить остаток картриджей.</p>
-          </div>
-          <div class="scene-stage">
-            <div class="sample"><div class="sample-label mono">CRM · черновик заказа</div>
-            <strong class="sample-heading arrive">Бумага А4 × 12 уп.</strong><dl class="sample-rows">
-            <div class="arrive"><dt>Задача менеджеру</dt><dd>Проверить K-17</dd></div>
-            <div class="arrive"><dt>Счёт клиенту</dt><dd>Ожидает проверки</dd></div>
-            </dl></div>
+            <h4>С&nbsp;агентом</h4>
+            <p>Менеджер открывает черновик, уточняет остаток картриджей и&nbsp;проверяет заказ перед&nbsp;отправкой счёта.</p>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section class="solution-section" id="launch">
+      <h2 class="idx mono">03 / Команда и&nbsp;этапы</h2>
+      <div class="solution-copy">
+        <h3 class="story-title">От&nbsp;первого разбора до&nbsp;запуска</h3>
+        <p><strong>До&nbsp;начала разработки бизнес-аналитик и&nbsp;архитектор вместе оценивают задачу.</strong> Выясняют, где&nbsp;агент сэкономит время и&nbsp;можно ли подключить его к&nbsp;вашим системам. Вы получаете план пилота, оценку сроков и&nbsp;стоимости.</p>
+        <div class="path">
+          <article>
+            <span class="mono">Бизнес-аналитик</span>
+            <h4>Разбирает работу команды</h4>
+            <p>Вместе с&nbsp;менеджером проходит путь от&nbsp;письма до&nbsp;заказа. Выясняет, что&nbsp;занимает больше всего времени и&nbsp;в&nbsp;каких случаях менеджер должен вмешаться.</p>
+            <strong>Что&nbsp;поручим агенту и&nbsp;как&nbsp;измерим пользу</strong>
+          </article>
+          <article>
+            <span class="mono">Дизайнер</span>
+            <h4>Показывает, что&nbsp;увидит менеджер</h4>
+            <p>Собирает прототип карточки заказа. Просит менеджера найти товар с&nbsp;неподтверждённым остатком и&nbsp;исправить количество. Так&nbsp;можно заметить неудобства до&nbsp;разработки.</p>
+            <strong>Прототип карточки заказа</strong>
+          </article>
+          <article>
+            <span class="mono">Архитектор и&nbsp;ИИ-инженер</span>
+            <h4>Подключают и&nbsp;настраивают агента</h4>
+            <p>Архитектор определяет, как&nbsp;связать почту, склад и&nbsp;CRM. ИИ-инженер пишет инструкции для&nbsp;агента и&nbsp;проверяет их на&nbsp;примерах. Если&nbsp;склад не&nbsp;ответил, агент сохраняет товар в&nbsp;заказе и&nbsp;просит менеджера уточнить остаток.</p>
+            <strong>Рабочая версия агента для&nbsp;проверки</strong>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="solution-section">
-      <h2 class="idx mono">04 / Как проверяем на пилоте</h2>
+      <h2 class="idx mono">04 / Пилот и&nbsp;запуск</h2>
       <div class="solution-copy">
-        <p>Начинаем с одного повторяемого процесса. Определяем, какие действия агент может выполнить сам, а какие должен подтвердить сотрудник. Сравниваем время на задачу, долю корректно выполненных операций и количество ручных исправлений.</p>
-        <p>В тестовую выборку включаем обычные заявки и исключения: неизвестный артикул, две похожие позиции, письмо с изменённым количеством. Проверяем и сам заказ, и то, какие решения агент передал человеку.</p>
-      </div>
-    </section>
-
-    <section class="solution-cta" id="discuss" aria-labelledby="discuss-title">
-      <h2 id="discuss-title">Команда вручную переносит данные между системами?<br><em>Найдём задачу для ИИ-агента</em></h2>
-      <div class="solution-cta-actions">
-        <a class="btn btn-primary" href="/#contact">Обсудить задачу</a>
-        <a class="btn btn-ghost" href="/#solutions">Другие решения</a>
+        <p>На&nbsp;одних и&nbsp;тех же заказах сравниваем, сколько времени уходит на&nbsp;работу с&nbsp;агентом и&nbsp;без&nbsp;него. Учитываем ошибки и&nbsp;время на&nbsp;их исправление. Если&nbsp;результат вас устраивает, запускаем агента и&nbsp;обучаем команду.</p>
       </div>
     </section>
   </div>
+
+  <section id="brief">
+    <div class="wrap closing">
+      <div>
+        <h2>Нужен ИИ-агент для&nbsp;вашей команды?</h2>
+        <p class="lead">Расскажите в&nbsp;двух словах, на&nbsp;что&nbsp;уходит время. Мы предложим решение и&nbsp;оценим сроки и&nbsp;стоимость проекта.</p>
+        <a class="btn btn-primary" href="/#contact">Написать нам</a>
+      </div>
+      <div class="paper example-message">
+        <div class="idx mono">Первое сообщение может быть таким</div>
+        <p>«Каждый день нам приходит около&nbsp;сотни заказов на&nbsp;почту. Менеджеры вручную переносят их в&nbsp;1С. Можно сделать так, чтобы&nbsp;им оставалось только проверить заказ?»</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
     <a href="/" class="logo">
-      <img class="logo-on-light" src="/logos/neurales.svg" width="131" height="22" alt="Neurales">
-      <img class="logo-on-dark" src="/logos/neurales-light.svg" width="131" height="22" alt="Neurales">
+      <img src="/logos/neurales.svg" width="131" height="22" alt="Neurales">
     </a>
     <nav><a href="/#catalog">Разметка</a><a href="/#solutions">Решения</a><a href="/#process">Процесс</a><a href="/#contact">Контакты</a></nav>
     <span class="mono" style="font-size:12px">© 2026 Neurales</span>

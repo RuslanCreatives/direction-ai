@@ -42,7 +42,7 @@
       document.getElementById(button.getAttribute('aria-controls')).hidden = i !== index;
     });
     prev.disabled = index === 0;
-    count.textContent = (index + 1) + ' из ' + steps.length;
+    count.textContent = (index + 1) + ' из ' + steps.length;
     next.textContent = index === steps.length - 1 ? 'Сначала ↺' : 'Дальше →';
   }
 

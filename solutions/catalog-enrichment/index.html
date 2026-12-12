@@ -2,33 +2,33 @@
 <html lang="ru" data-theme="light">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Разметка каталога — Neurales</title>
+<link rel="canonical" href="https://neurales.co/solutions/catalog-enrichment/">
+<title>Разметка данных с помощью ИИ — Neurales</title>
 <link rel="icon" href="/favicon.png?v=neurales" type="image/png" sizes="32x32">
 <link rel="icon" href="/favicon.svg?v=neurales" type="image/svg+xml" sizes="any">
 <link rel="icon" href="/favicon-dark.png?v=neurales" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=neurales">
-<meta name="description" content="Добавляем товарам категории, атрибуты и синонимы, которые помогают поиску понимать запросы покупателей.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=solution-scenes-2">
-<script src="/site.js" defer></script>
-<script src="/solution-demo.js?v=3" defer></script>
+<meta name="description" content="Настроим разметку данных с помощью ИИ для поиска, фильтров и аналитики. Объединим фотографии, документы и обращения клиентов из ваших систем.">
+<link rel="stylesheet" href="/site.css?v=solutions-20261213">
+<link rel="stylesheet" href="/solutions/ai-agents/agents.css?v=menu-icons">
+<link rel="stylesheet" href="catalog.css">
+<script src="/site.js?v=solutions-20261213" defer></script>
+<script src="/solutions/knowledge-assistant/wave.js" defer></script>
+<script src="catalog.js" defer></script>
 </head>
-<body>
-
+<body id="top" data-theme="light">
 <header class="nav" id="nav">
   <div class="wrap">
     <a href="/" class="logo">
-      <img class="logo-on-light" src="/logos/neurales.svg" width="155" height="26" alt="Neurales">
-      <img class="logo-on-dark" src="/logos/neurales-light.svg" width="155" height="26" alt="Neurales">
+      <img src="/logos/neurales.svg" width="155" height="26" alt="Neurales">
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
       <a href="/#solutions" data-nav-dropdown="solutions">Решения</a>
       <a href="/#cases" data-nav-dropdown="cases">Кейсы</a>
       <a href="/#catalog">Разметка каталога</a>
-      <a href="/#process">Как мы работаем</a>
+      <a href="/#process">Как&nbsp;мы работаем</a>
       <a href="/#team">Команда</a>
     </nav>
     <div class="nav-right">
@@ -38,102 +38,109 @@
   </div>
 </header>
 
-<main class="solution-page">
-  <div class="wrap">
-    <a href="/#solutions" class="solution-back">← Все решения</a>
-    <header class="solution-intro">
-        <h1>Разметка каталога</h1>
-        <p class="solution-lead">Добавляем товарам категории, атрибуты и синонимы, которые помогают поиску понимать запросы покупателей.</p>
+<main>
+  <section class="agents-intro">
+    <div class="wrap">
+      <div class="intro-copy">
+        <a class="solution-back" href="/#solutions">← &nbsp; Все решения</a>
+        <h1>Разметка данных<br/><span class="intro-accent">с&nbsp;помощью ИИ</span></h1>
+        <p class="lead">ИИ выделяет нужные сведения из&nbsp;текстов, документов и&nbsp;фотографий. Настроим разметку под&nbsp;вашу задачу — например, чтобы&nbsp;улучшить поиск по&nbsp;каталогу или&nbsp;узнать, на&nbsp;что&nbsp;чаще всего жалуются клиенты.</p>
         <div class="solution-actions">
-          <a href="/#contact" class="btn btn-primary">Обсудить задачу</a>
+          <a class="btn btn-primary" href="/#contact">Обсудить задачу</a>
         </div>
-    </header>
-
-    <section class="solution-section">
-      <h2 class="idx mono">01 / Что это</h2>
-      <div class="solution-copy">
-        <p>Мы извлекаем характеристики из названий, описаний и других доступных данных карточек. Затем приводим значения к единому справочнику и проверяем спорные случаи. Структурированные атрибуты можно загрузить в PIM или поисковую систему.</p>
-        <p>Для каждой категории нужен свой набор характеристик. У платьев это длина и вырез, у обуви — размер и тип застёжки. Для каждого атрибута определяем допустимые значения и признаки, по которым его можно подтвердить.</p>
       </div>
-    </section>
-
-    <section class="solution-section">
-      <h2 class="idx mono">02 / Зачем это нужно</h2>
-      <div class="solution-copy">
-        <p>Покупатели находят подходящие товары по своим формулировкам, даже если в карточке характеристики записаны иначе. Категории и фильтры работают последовательнее, а пропуски в данных становятся видны команде.</p>
-        <p>Покупатель может искать товар совсем другими словами, чем поставщик его описал. Когда в карточках есть согласованные значения, поиск и фильтры используют одно представление товара и могут учитывать сразу несколько условий.</p>
+      <div class="order-flow">
+        <canvas aria-hidden="true"></canvas>
+        <div class="paper message supplier">
+          <img src="jordan.webp" alt="Красно-белые кроссовки Nike на шнуровке">
+          <div>
+            <small>От&nbsp;поставщика</small>
+            <strong>Nike Air Jordan 1</strong>
+            <p>AJ1 Red / Black · высокие кроссовки, размер 42 EU</p>
+          </div>
+        </div>
+        <div class="agent-mark"><img src="/favicon.svg" width="40" height="40" alt="Neurales"></div>
+        <div class="paper order">
+          <div class="paper-head"><strong>Карточка товара</strong><small>После&nbsp;разметки</small></div>
+          <div class="order-line">Размер <strong>42 EU</strong></div>
+          <div class="order-line">Высота <strong>Высокие</strong></div>
+          <div class="order-line">Застёжка <strong>Шнуровка</strong></div>
+          <small>ИИ распознал шнуровку по&nbsp;фотографии</small>
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="solution-section solution-story" id="example">
-      <h2 class="idx mono">03 / Пример работы</h2>
-      <h3 class="story-title">Как платье попадает в нужную выдачу</h3>
-      <div class="story-grid">
-        <article class="card story-scene">
-          <div class="scene-caption">
-            <h4>Из описания появляются характеристики</h4>
-            <p>Поставщик прислал одну строку текста. Разметка раскладывает её по полям, которые магазин использует для поиска и фильтров.</p>
-          </div>
-          <div class="scene-stage">
-            <div class="story-pair"><div class="sample"><div class="sample-label mono">Карточка поставщика</div>
-            <p class="sample-message">Платье <mark>миди</mark>, <mark>хлопок</mark>, вырез <mark>каре</mark>.</p></div><span class="story-transfer" aria-hidden="true"></span><div class="sample"><div class="sample-label mono">Атрибуты товара</div>
-            <dl class="sample-rows">
-            <div class="arrive"><dt>Длина</dt><dd>Миди</dd></div>
-            <div class="arrive"><dt>Материал</dt><dd>Хлопок</dd></div>
-            <div class="arrive"><dt>Вырез</dt><dd>Каре</dd></div>
-            </dl></div></div>
-          </div>
-        </article>
-        <article class="card story-scene">
-          <div class="scene-caption">
-            <h4>Разные названия ведут в один фильтр</h4>
-            <p>В каталоге вырез называется квадратным. Словарь связывает с ним «каре», сохраняя исходное описание поставщика.</p>
-          </div>
-          <div class="scene-stage">
-            <div class="sample"><div class="sample-label mono">Словарь магазина</div>
-            <div class="dictionary-map">
-                    <div><span>Каре</span><span>Квадратный вырез</span></div>
-                    <i aria-hidden="true"></i><strong>Квадратный</strong>
-                  </div></div>
-          </div>
-        </article>
-        <article class="card story-scene">
-          <div class="scene-caption">
-            <h4>Покупатель находит платье</h4>
-            <p>Поиск учитывает атрибуты. В выдачу попадает модель с вырезом каре, хотя покупатель назвал его иначе.</p>
-          </div>
-          <div class="scene-stage">
-            <div class="sample"><div class="sample-label mono">Поиск в магазине</div>
-            <div class="story-query"><i aria-hidden="true"></i><span>Платье с квадратным вырезом</span></div><div class="sample"><div class="sample-label mono">Найденный товар</div>
-            <strong class="sample-heading arrive">Платье миди из хлопка</strong><span class="sample-tag">Вырез · квадратный</span> <span class="sample-tag">Длина · миди</span></div></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="solution-section">
-      <h2 class="idx mono">04 / Как проверяем на пилоте</h2>
-      <div class="solution-copy">
-        <p>Выбираем одну категорию и набор реальных запросов. Проверяем точность атрибутов и сравниваем выдачу до и после: пустые результаты и долю подходящих товаров среди первых позиций.</p>
-        <p>Эксперт проверяет выборку размеченных карточек и отмечает неверные и неподтверждённые атрибуты. Затем на одних и тех же запросах сравниваем позиции подходящих товаров в старой и новой выдаче.</p>
-      </div>
-    </section>
-
-    <section class="solution-cta" id="discuss" aria-labelledby="discuss-title">
-      <h2 id="discuss-title">Покупатели не находят товары в каталоге?<br><em>Разберём ваши карточки и поисковые запросы</em></h2>
-      <div class="solution-cta-actions">
-        <a class="btn btn-primary" href="/#contact">Обсудить задачу</a>
-        <a class="btn btn-ghost" href="/#solutions">Другие решения</a>
-      </div>
-    </section>
+  <div class="wrap">
+<section class="solution-section" id="find">
+  <h2 class="idx mono">01 / Поиск и&nbsp;фильтры</h2>
+  <div class="solution-copy">
+    <h3 class="story-title">Почему поиск находит только одну пару из&nbsp;трёх?</h3>
+    <p>Покупатель ищет в&nbsp;интернет-магазине «кроссовки на&nbsp;шнурках». В&nbsp;этом магазине поиск отбирает модели по&nbsp;полю «Застёжка». Шнурки есть у&nbsp;всех трёх пар, но&nbsp;только у&nbsp;одной в&nbsp;этом поле указано «Шнуровка».</p>
+    <p>У&nbsp;второй пары ИИ распознаёт шнурки на&nbsp;фотографии, а&nbsp;у&nbsp;третьей находит упоминание о&nbsp;них в&nbsp;описании. В&nbsp;обеих карточках ИИ заполняет поле «Застёжка».</p>
+    <div class="paper lace-example">
+      <table>
+        <caption>Поле «Застёжка» в&nbsp;карточках товаров</caption>
+        <thead><tr><th scope="col">Модель</th><th scope="col">До&nbsp;разметки</th><th scope="col">После&nbsp;разметки</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span><img src="puma.webp" alt="">Puma Future Rider</span></th><td>Шнуровка</td><td>Шнуровка</td></tr>
+          <tr><th scope="row"><span><img src="jordan.webp" alt="">Nike Air Jordan 1</span></th><td>Пусто</td><td><mark>Шнуровка</mark></td></tr>
+          <tr><th scope="row"><span><img src="off-white.webp" alt="">Off White &amp; Red</span></th><td>Пусто</td><td><mark>Шнуровка</mark></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Теперь по&nbsp;тому же запросу покупатель видит <strong>все три пары</strong>. Их можно найти и&nbsp;без&nbsp;поисковой строки. Достаточно открыть раздел «Кроссовки» и&nbsp;в&nbsp;фильтре «Застёжка» выбрать «Шнуровка».</p>
   </div>
+</section>
+<section class="solution-section" id="demo">
+  <h2 class="idx mono">02 / Примеры работ</h2>
+  <div class="solution-copy">
+    <h3 class="story-title">Какие данные выделяет ИИ?</h3>
+    <p>Выберите товар или&nbsp;письмо клиента. Сравните поля до&nbsp;и&nbsp;после&nbsp;разметки и&nbsp;посмотрите, откуда ИИ взял каждое значение.</p>
+    <div class="paper sample">
+<div aria-label="Выберите пример" class="pick" role="group">
+<button aria-pressed="true">Кроссовки</button>
+<button aria-pressed="false">Наушники</button>
+<button aria-pressed="false">Кресло</button>
+<button aria-pressed="false">Обращение</button></div>
+<div class="product">
+<div class="photo"><img alt="Красно-белые кроссовки Nike на шнуровке" src="jordan.webp"/><img alt="Серебристые полноразмерные наушники Apple" hidden src="airpods.webp"/><img alt="Красное кресло Knoll с подлокотниками на колёсиках" hidden src="chair.webp"/></div>
+<div><small>От&nbsp;поставщика</small><h4 id="model"></h4><p id="desc"></p></div></div>
+<div class="letter" hidden><div><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m3 6 9 7 9-7"/></svg>Письмо клиента</div><p>«Заказ № 4812 обещали привезти вчера. Курьера до&nbsp;сих пор нет. Подскажите, когда&nbsp;ждать доставку?»</p></div>
+<div aria-label="Сравните данные до и после разметки" class="compare" role="group">
+<button aria-pressed="false">До&nbsp;разметки</button>
+<button aria-pressed="true">После&nbsp;разметки</button></div>
+<div aria-live="polite" id="details"></div>
+    </div>
+  </div>
+</section>
+<section class="solution-section" id="process-data"><h2 class="idx mono">03 / Как&nbsp;мы работаем</h2><div class="solution-copy">
+<h3 class="story-title">Как&nbsp;мы размечаем данные</h3>
+<p>Управляющий отелем хочет узнать, на&nbsp;что&nbsp;чаще всего жалуются гости. Для&nbsp;этого ему приходится каждый месяц перечитывать отзывы и&nbsp;вручную подсчитывать жалобы по&nbsp;каждой теме.</p>
+<div class="journey"><article><span class="journey-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M8 3v4m8 3v4m-6 3v4"/></svg></span><div><h4>Выбираем темы для&nbsp;отчёта</h4><p>Вместе с&nbsp;управляющим читаем несколько отзывов и&nbsp;составляем список тем. Например, шум в&nbsp;номере, чистота и&nbsp;завтрак. По&nbsp;каждой теме будем отдельно считать похвалу и&nbsp;жалобы.</p></div></article>
+<article><span class="journey-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h9l9 9-8 8-10-10ZM8 8h.01"/></svg></span><div><h4>Настраиваем ИИ на&nbsp;примерах</h4><p>«В&nbsp;номере было чисто, но&nbsp;всю ночь слышал соседей», — пишет гость. ИИ отмечает похвалу за&nbsp;чистоту и&nbsp;жалобу на&nbsp;шум. Так&nbsp;один отзыв можно учесть сразу по&nbsp;двум темам.</p></div></article>
+<article><span class="journey-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a9 9 0 1 1-5-8M8 11l4 4 9-10"/></svg></span><div><h4>Проверяем разметку</h4><p>Если&nbsp;гость написал «Шума с&nbsp;улицы не&nbsp;слышно», это не&nbsp;жалоба. Проверяем, как&nbsp;ИИ понял такие фразы. Если&nbsp;он ошибся, уточняем правила и&nbsp;повторяем проверку на&nbsp;других отзывах.</p></div></article>
+<article><span class="journey-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8a9 9 0 0 0-15-2L3 9m0-5v5h5M4 16a9 9 0 0 0 15 2l2-3m0 5v-5h-5"/></svg></span><div><h4>Собираем отчёт</h4><p>Теперь управляющий видит, в&nbsp;скольких отзывах за&nbsp;месяц гости жаловались на&nbsp;шум, в&nbsp;скольких — на&nbsp;чистоту, а&nbsp;в&nbsp;скольких — на&nbsp;завтрак. Из&nbsp;отчёта можно открыть отзывы по&nbsp;любой теме.</p></div></article></div></div></section>
+<section class="solution-section"><h2 class="idx mono">04 / Интеграции</h2><div class="solution-copy">
+<h3 class="story-title">Объединим данные из&nbsp;разных систем</h3>
+<p>Например, у&nbsp;поставщика есть фотографии, в&nbsp;1С хранятся артикулы, а&nbsp;в&nbsp;интернет-магазине — описания. Свяжем данные об&nbsp;одном товаре и&nbsp;передадим результат туда, где&nbsp;работает ваша команда.</p>
+<div class="path">
+<article class="channel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7 12 2l9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"></path></svg><h4>Поставщики и&nbsp;1С</h4><p>Свяжем строки из&nbsp;прайс-листов, фотографии и&nbsp;описания с&nbsp;товарами в&nbsp;1С по&nbsp;артикулам и&nbsp;штрихкодам. Если&nbsp;одному коду соответствуют несколько товаров, предложим проверить совпадение.</p></article>
+<article class="channel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"></path></svg><h4>Система управления каталогом (PIM)</h4><p>Передадим характеристики в&nbsp;нужные поля PIM. Защитим от&nbsp;перезаписи значения, которые уже проверила ваша команда. Если&nbsp;PIM нет, настроим загрузку прямо в&nbsp;интернет-магазин.</p></article>
+<article class="channel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10l2-7h14l2 7a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0M5 13v8h14v-8M10 21v-5h4v5"></path></svg><h4>Интернет-магазин, Ozon и&nbsp;Wildberries</h4><p>Для&nbsp;магазина свяжем характеристики с&nbsp;фильтрами. Для&nbsp;каждой площадки подготовим свою выгрузку и&nbsp;покажем, каких обязательных данных не&nbsp;хватает для&nbsp;публикации.</p></article>
+<article class="channel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-6 4v-5a3 3 0 0 1-1-2V7a3 3 0 0 1 3-3ZM8 9h8M8 13h5"/></svg><h4>Почта, чаты и&nbsp;CRM</h4><p>Свяжем сообщения с&nbsp;заказами по&nbsp;номеру и&nbsp;запишем тему каждого обращения в&nbsp;CRM. Руководитель увидит в&nbsp;отчёте, с&nbsp;какими проблемами чаще всего обращаются клиенты.</p></article>
+</div></div></section>
+<section class="solution-section"><h2 class="idx mono">05 / Пилот</h2><div class="solution-copy">
+<h3 class="story-title">Стоит ли внедрять разметку с&nbsp;ИИ?</h3>
+<p>Возьмём небольшую часть вашего каталога или&nbsp;подборку обращений. Сравним время и&nbsp;стоимость разметки вручную и&nbsp;с&nbsp;помощью ИИ. В&nbsp;расчёт включим и&nbsp;время сотрудника на&nbsp;проверку.</p>
+<p>По&nbsp;итогам пилота вы увидите, как&nbsp;часто ИИ ошибается, какие данные можно обрабатывать автоматически и&nbsp;при&nbsp;каком объёме работы окупится внедрение.</p>
+</div></section></div>
+<section id="brief"><div class="wrap closing"><div><h2>Какие данные вы разбираете вручную?</h2><p class="lead">Расскажите, что&nbsp;хотите найти в&nbsp;своих данных. На&nbsp;нескольких обезличенных примерах покажем, что&nbsp;сможет выделить ИИ и&nbsp;как&nbsp;проверить результат.</p><a class="btn btn-primary" href="/#contact">Написать нам</a></div><div class="paper example-message"><div class="idx mono">Пример сообщения</div><p>«У&nbsp;нас клиенты пишут в&nbsp;чаты и&nbsp;на&nbsp;почту. Чтобы&nbsp;понять, сколько жалоб на&nbsp;доставку, менеджер каждую неделю перечитывает переписку. Можно собирать эти обращения автоматически?»</p></div></div></section>
 </main>
-
 <footer>
   <div class="wrap">
     <a href="/" class="logo">
-      <img class="logo-on-light" src="/logos/neurales.svg" width="131" height="22" alt="Neurales">
-      <img class="logo-on-dark" src="/logos/neurales-light.svg" width="131" height="22" alt="Neurales">
+      <img src="/logos/neurales.svg" width="131" height="22" alt="Neurales">
     </a>
     <nav><a href="/#catalog">Разметка</a><a href="/#solutions">Решения</a><a href="/#process">Процесс</a><a href="/#contact">Контакты</a></nav>
     <span class="mono" style="font-size:12px">© 2026 Neurales</span>

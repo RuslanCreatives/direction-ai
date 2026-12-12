@@ -57,7 +57,8 @@ main [hidden]{display:none!important}
 @media(max-width:620px){
 .lace-example{margin:20px 0;padding:16px 13px 6px}
 .lace-example table,.lace-example thead th{font-size:clamp(11px,3.25vw,14px)}
-.lace-example th:first-child{width:38%}
+.lace-example th:first-child{width:35%}
+.lace-example thead th:last-child{width:35%;padding-right:0}
 .lace-example tbody span{flex-direction:column;align-items:flex-start;gap:4px}
 .lace-example img{width:min(100%,90px);height:50px}
 }

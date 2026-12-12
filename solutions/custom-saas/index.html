@@ -2,33 +2,33 @@
 <html lang="ru" data-theme="light">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Персональный SaaS — Neurales</title>
+<link rel="canonical" href="https://neurales.co/solutions/custom-saas/">
+<title>Корпоративные системы на заказ — Neurales</title>
 <link rel="icon" href="/favicon.png?v=neurales" type="image/png" sizes="32x32">
 <link rel="icon" href="/favicon.svg?v=neurales" type="image/svg+xml" sizes="any">
 <link rel="icon" href="/favicon-dark.png?v=neurales" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=neurales">
-<meta name="description" content="Веб-сервис для ваших процессов: от внутренней системы заявок до CRM, ERP или Helpdesk.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=solution-scenes-2">
-<script src="/site.js" defer></script>
-<script src="/solution-demo.js?v=3" defer></script>
+<meta name="description" content="Разрабатываем CRM, ERP, Help Desk и другие корпоративные системы. Анализируем бизнес-процессы и настраиваем интеграции с вашими программами.">
+<link rel="stylesheet" href="/site.css?v=solutions-20261213">
+<link rel="stylesheet" href="/solutions/ai-agents/agents.css?v=menu-icons">
+<link rel="stylesheet" href="systems.css">
+<script src="/site.js?v=solutions-20261213" defer></script>
+<script src="/solutions/knowledge-assistant/wave.js" defer></script>
+<script src="systems.js" defer></script>
 </head>
-<body>
-
+<body id="top" data-theme="light">
 <header class="nav" id="nav">
   <div class="wrap">
     <a href="/" class="logo">
-      <img class="logo-on-light" src="/logos/neurales.svg" width="155" height="26" alt="Neurales">
-      <img class="logo-on-dark" src="/logos/neurales-light.svg" width="155" height="26" alt="Neurales">
+      <img src="/logos/neurales.svg" width="155" height="26" alt="Neurales">
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
       <a href="/#solutions" data-nav-dropdown="solutions">Решения</a>
       <a href="/#cases" data-nav-dropdown="cases">Кейсы</a>
       <a href="/#catalog">Разметка каталога</a>
-      <a href="/#process">Как мы работаем</a>
+      <a href="/#process">Как&nbsp;мы работаем</a>
       <a href="/#team">Команда</a>
     </nav>
     <div class="nav-right">
@@ -38,102 +38,111 @@
   </div>
 </header>
 
-<main class="solution-page">
-  <div class="wrap">
-    <a href="/#solutions" class="solution-back">← Все решения</a>
-    <header class="solution-intro">
-        <h1>Персональный SaaS</h1>
-        <p class="solution-lead">Веб-сервис для ваших процессов: от внутренней системы заявок до CRM, ERP или Helpdesk.</p>
+<main>
+  <section class="agents-intro">
+    <div class="wrap">
+      <div class="intro-copy">
+        <a class="solution-back" href="/#solutions">← &nbsp; Все решения</a>
+        <h1>Разработаем<br>систему<br>под&nbsp;<span class="intro-accent">ваш бизнес</span></h1>
+        <p class="lead">Разрабатываем CRM, ERP и&nbsp;системы поддержки под&nbsp;ваши бизнес-процессы. Начинаем с&nbsp;бизнес-анализа. Выясняем, где&nbsp;заказы застревают и&nbsp;какие согласования можно убрать. Вместе с&nbsp;вами улучшаем действующие процессы или&nbsp;проектируем новые с&nbsp;нуля.</p>
         <div class="solution-actions">
-          <a href="/#contact" class="btn btn-primary">Обсудить задачу</a>
+          <a class="btn btn-primary" href="/#contact">Обсудить задачу</a>
         </div>
-    </header>
-
-    <section class="solution-section">
-      <h2 class="idx mono">01 / Что это</h2>
-      <div class="solution-copy">
-        <p>Это веб-приложение с ролями, формами, статусами и интеграциями, которые нужны вашей команде. Сотрудники работают в браузере, а ИИ можно подключить к конкретным операциям, например к разбору документов или подготовке черновиков.</p>
-        <p>В основе сервиса лежат объекты, с которыми работает команда: заявки, договоры, заказы. Для каждого описываем обязательные поля, допустимые статусы и роли сотрудников, которые могут менять запись.</p>
       </div>
-    </section>
-
-    <section class="solution-section">
-      <h2 class="idx mono">02 / Зачем это нужно</h2>
-      <div class="solution-copy">
-        <p>Разрозненные таблицы, переписки и файлы можно собрать в одном процессе. Команда видит ответственных и сроки, а руководитель может проследить, на каком этапе остановилась задача.</p>
-        <p>Такой сервис полезен, когда один запрос проходит несколько отделов. Например, снабжение получает уже одобренную спецификацию, а инициатор видит причину задержки в той же карточке.</p>
+      <div class="order-flow">
+        <canvas aria-hidden="true"></canvas>
+        <div class="paper message">
+          <div class="paper-head">
+            <strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#invoice-check"/></svg>Оплата в&nbsp;1С</strong>
+            <small>09:41</small>
+          </div>
+          <p>ООО «Вектор» оплатило заказ № 1049. На&nbsp;счёт поступило 184 000 ₽.</p>
+        </div>
+        <div class="agent-mark"><img src="/favicon.svg" width="40" height="40" alt="Neurales"></div>
+        <div class="paper order">
+          <div class="paper-head">
+            <strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#app"/></svg>Заказ № 1049</strong>
+            <small>CRM</small>
+          </div>
+          <div class="order-line">Сумма по&nbsp;договору <strong>184 000 ₽</strong></div>
+          <div class="order-line">Статус заказа <span class="status">На&nbsp;сборке</span></div>
+          <small>Сумма совпала. Склад получил задание на&nbsp;сборку.</small>
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="solution-section solution-story" id="example">
-      <h2 class="idx mono">03 / Пример работы</h2>
-      <h3 class="story-title">Как закупка проходит согласование</h3>
-      <div class="story-grid">
-        <article class="card story-scene">
-          <div class="scene-caption">
-            <h4>Заявка получает одну общую карточку</h4>
-            <p>Дизайнер отправляет заявку на два монитора. Сервис переносит данные формы в карточку, которую видят участники закупки.</p>
-          </div>
-          <div class="scene-stage">
-            <div class="story-pair"><div class="sample"><div class="sample-label mono">Форма закупки</div>
-            <dl class="sample-rows">
-            <div class="arrive"><dt>Отдел</dt><dd>Дизайн</dd></div>
-            <div class="arrive"><dt>Оборудование</dt><dd>2 монитора</dd></div>
-            <div class="arrive"><dt>Стоимость</dt><dd>64 000 ₽</dd></div>
-            </dl></div><span class="story-transfer" aria-hidden="true"></span><div class="sample"><div class="sample-label mono">Реестр закупок</div>
-            <strong class="sample-heading arrive">Два монитора для отдела дизайна</strong><span class="sample-tag">64 000 ₽</span> <span class="sample-tag">Новая заявка</span></div></div>
-          </div>
-        </article>
-        <article class="card story-scene">
-          <div class="scene-caption">
-            <h4>Сумма определяет маршрут</h4>
-            <p>В этом примере заявки до 50 000 ₽ включительно идут сразу в снабжение. Для суммы 64 000 ₽ сервис запрашивает решение руководителя.</p>
-          </div>
-          <div class="scene-stage">
-            <div class="sample"><div class="sample-label mono">Правило согласования</div>
-            <ul class="story-options"><li class="">До 50 000 ₽ → снабжение</li><li class="match">Свыше 50 000 ₽ → руководитель</li></ul></div>
-          </div>
-        </article>
-        <article class="card story-scene">
-          <div class="scene-caption">
-            <h4>Вся история остаётся в заявке</h4>
-            <p>Когда руководитель одобряет покупку, снабжение получает задачу. Дизайнер видит, у кого она сейчас.</p>
-          </div>
-          <div class="scene-stage">
-            <div class="sample"><div class="sample-label mono">История закупки</div>
-            <ol class="story-trail">
-            <li class="arrive"><strong>Дизайнер</strong><small>Отправил заявку</small></li>
-            <li class="arrive"><strong>Руководитель</strong><small>Согласовал 64 000 ₽</small></li>
-            <li class="arrive"><strong>Снабжение</strong><small>Получило задачу на закупку</small></li>
-            </ol></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="solution-section">
-      <h2 class="idx mono">04 / Как проверяем на пилоте</h2>
-      <div class="solution-copy">
-        <p>Проектируем и проверяем один процесс от заявки до результата. Измеряем время прохождения, число ручных передач и долю задач, для которых видны статус и ответственный.</p>
-        <p>Сотрудники проходят на прототипе несколько реальных маршрутов. Помимо обычного согласования проверяем возврат на доработку: кто видит комментарий, кто меняет сумму и кому уходит повторная заявка.</p>
-      </div>
-    </section>
-
-    <section class="solution-cta" id="discuss" aria-labelledby="discuss-title">
-      <h2 id="discuss-title">Согласования теряются в чатах и таблицах?<br><em>Обсудим сервис для вашего процесса</em></h2>
-      <div class="solution-cta-actions">
-        <a class="btn btn-primary" href="/#contact">Обсудить задачу</a>
-        <a class="btn btn-ghost" href="/#solutions">Другие решения</a>
-      </div>
-    </section>
+  <div class="wrap">
+<section class="solution-section" id="analysis">
+  <h2 class="idx mono">01 / Бизнес-анализ</h2>
+<div class="solution-copy"><h3 class="story-title">Сначала разберёмся, как&nbsp;устроены ваши бизнес-процессы</h3>
+<p>Например, клиент уже оплатил заказ, а&nbsp;склад всё ещё ждёт разрешения на&nbsp;сборку. Бизнес-аналитик проходит путь заказа вместе с&nbsp;менеджером, бухгалтером и&nbsp;кладовщиком. Выясняется, что&nbsp;бухгалтер вручную подтверждает каждый платёж, хотя&nbsp;большинство можно сверить в&nbsp;1С.</p>
+<figure id="process" class="paper">
+<div class="bhead"><strong>От&nbsp;оплаты до&nbsp;сборки</strong><small class="mono">BPMN 2.0</small></div>
+<div class="modes" role="group" aria-label="Вариант бизнес-процесса"><button aria-pressed="true">Как&nbsp;сейчас</button>
+<button aria-pressed="false">После&nbsp;изменений</button></div>
+<div id="drawing"></div>
+<figcaption aria-live="polite" id="interpret"></figcaption>
+</figure>
+<p>Бизнес-аналитики показывают на&nbsp;схеме, как&nbsp;процесс устроен сейчас и&nbsp;как&nbsp;его можно улучшить. Вместе с&nbsp;вашей командой решаем, какие шаги убрать, какие поручить системе и&nbsp;где&nbsp;нужно решение человека.</p>
+<p>Если&nbsp;вы запускаете новое направление, спроектируем процесс с&nbsp;нуля. Определим, кто за&nbsp;что&nbsp;отвечает, как&nbsp;отделы передают работу друг другу и&nbsp;что&nbsp;делать в&nbsp;нестандартных ситуациях. По&nbsp;этим правилам разработаем систему.</p>
+</div></section>
+<section class="solution-section" id="systems">
+  <h2 class="idx mono">02 / Системы</h2>
+<div class="solution-copy"><h3 class="story-title">Что&nbsp;мы можем разработать</h3>
+<div class="use-grid">
+<details name="tasks"><summary><span class="nav-solution-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#meeting"/></svg></span><span><small>CRM · Продажи</small>Вести сделки от&nbsp;первого звонка до&nbsp;оплаты</span></summary><p>Если&nbsp;в&nbsp;продаже участвуют несколько отделов, менеджер видит, кто рассчитывает стоимость, у&nbsp;кого договор и&nbsp;когда&nbsp;нужно ответить клиенту. ИИ переносит договорённости из&nbsp;переписки в&nbsp;карточку сделки и&nbsp;предлагает следующий шаг.</p></details>
+<details name="tasks"><summary><span class="nav-solution-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#chart"/></svg></span><span><small>ERP · Управление ресурсами</small>Планировать закупки, производство и&nbsp;отгрузки</span></summary><p>Прежде чем&nbsp;обещать срок клиенту, менеджер видит, хватит ли материалов и&nbsp;когда&nbsp;освободится производственная линия. Если&nbsp;поставка задерживается, система показывает, какие заказы под&nbsp;угрозой и&nbsp;кому нужно пересмотреть план.</p></details>
+<details name="tasks"><summary><span class="nav-solution-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#messages"/></svg></span><span><small>Help Desk · Поддержка</small>Контролировать сроки ответа и&nbsp;решения заявок</span></summary><p>Для&nbsp;каждого клиента можно задать свои сроки по&nbsp;договору. ИИ определяет тему обращения и&nbsp;предлагает исполнителя. Если&nbsp;команда не&nbsp;успевает решить вопрос, руководитель узнаёт об&nbsp;этом до&nbsp;истечения срока.</p></details>
+<details name="tasks"><summary><span class="nav-solution-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#truck"/></svg></span><span><small>WMS · Склад</small>Управлять приёмкой, хранением и&nbsp;сборкой заказов</span></summary><p>Кладовщик видит, в&nbsp;какую ячейку положить товар и&nbsp;откуда его взять при&nbsp;сборке. Система сверяет штрихкоды с&nbsp;заказом и&nbsp;предупреждает, если&nbsp;перепутали товар или&nbsp;партию.</p></details>
+<details name="tasks"><summary><span class="nav-solution-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#invoice-check"/></svg></span><span><small>СЭД · Документооборот</small>Согласовывать договоры и&nbsp;счета по&nbsp;вашим правилам</span></summary><p>Система направляет документ нужным сотрудникам в&nbsp;зависимости от&nbsp;суммы, подразделения и&nbsp;условий сделки. ИИ сравнивает версии договора и&nbsp;выделяет изменения для&nbsp;юриста. Автор видит, чьего решения ждёт документ.</p></details>
+</div></div></section>
+<section class="solution-section" id="demo">
+  <h2 class="idx mono">03 / Примеры работ</h2>
+  <div class="solution-copy">
+    <h3 class="story-title">Как&nbsp;выглядит работа в&nbsp;системе?</h3>
+    <p>Выберите систему и&nbsp;выполните предложенное действие. В&nbsp;таблице изменится статус сделки, заказа или&nbsp;обращения.</p>
+    <div class="paper console">
+<div class="topline"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#app"/></svg> Рабочий стол</strong><small>Демо</small></div>
+<div class="switcher" role="group" aria-label="Выберите систему"><button aria-pressed="true">CRM</button>
+<button aria-pressed="false">ERP</button>
+<button aria-pressed="false">Help Desk</button></div>
+<div id="board" aria-live="polite" aria-atomic="true"></div>
+<div class="op"><button id="doit" class="btn btn-primary"></button></div>
+    </div>
   </div>
-</main>
-
+</section>
+<section class="solution-section">
+  <h2 class="idx mono">04 / Интеграции</h2>
+<div class="solution-copy"><h3 class="story-title">Как&nbsp;связать системы, которые у&nbsp;вас уже есть</h3>
+<p>Подключим новую систему к&nbsp;программам, в&nbsp;которых работает ваша команда. Выберите программу, чтобы&nbsp;посмотреть пример интеграции.</p>
+<div class="partners" role="group" aria-label="Примеры интеграций"><button type="button" aria-pressed="true" aria-controls="linkExample"><img alt="" width="29" height="29" src="1c.ico"><span>1С</span></button>
+<button type="button" aria-pressed="false" aria-controls="linkExample"><img alt="" width="29" height="29" src="bitrix24.svg"><span>Битрикс24</span></button>
+<button type="button" aria-pressed="false" aria-controls="linkExample"><img alt="" width="29" height="29" src="amocrm.ico"><span>amoCRM</span></button>
+<button type="button" aria-pressed="false" aria-controls="linkExample"><img alt="" width="29" height="29" src="moysklad.svg"><span>МойСклад</span></button>
+<button type="button" aria-pressed="false" aria-controls="linkExample"><img alt="" width="29" height="29" src="naumen.png"><span>Naumen Service Desk</span></button>
+<button type="button" aria-pressed="false" aria-controls="linkExample"><img alt="" width="29" height="29" src="jira.svg"><span>Jira</span></button>
+<button type="button" aria-pressed="false" aria-controls="linkExample"><img alt="" width="29" height="29" src="diadoc.ico"><span>Контур.<wbr>Диадок</span></button>
+<button type="button" aria-pressed="false" aria-controls="linkExample"><img alt="" width="29" height="29" src="saby.svg"><span>Saby (СБИС)</span></button>
+<button type="button" aria-pressed="false" aria-controls="linkExample"><img alt="" width="29" height="29" src="telegram.svg"><span>Telegram</span></button>
+</div>
+<div id="linkExample" aria-live="polite" aria-atomic="true"><h4>От&nbsp;оплаты до&nbsp;сборки</h4><p>Когда&nbsp;в&nbsp;1С появляются данные об&nbsp;оплате, система сверяет сумму с&nbsp;договором. Если&nbsp;условия выполнены, в&nbsp;CRM меняется статус заказа, а&nbsp;склад получает задание на&nbsp;сборку.</p></div>
+<p><strong>Вашей системы нет в&nbsp;списке?</strong> Подключаем и&nbsp;другие программы, включая&nbsp;ваши внутренние системы. Проверим, как&nbsp;организовать обмен данными, и&nbsp;при&nbsp;необходимости разработаем модуль интеграции.</p>
+</div></section>
+<section class="solution-section" id="launch">
+  <h2 class="idx mono">05 / Разработка</h2>
+<div class="solution-copy"><h3 class="story-title">От&nbsp;первой версии до&nbsp;запуска в&nbsp;компании</h3>
+<div class="path">
+<article><span class="mono">01 / Анализ</span><h4>Определим границы первой версии</h4><p>По&nbsp;итогам бизнес-анализа выберем один процесс и&nbsp;договоримся, как&nbsp;оценить результат. Архитектор проверит интеграции и&nbsp;предложит, где&nbsp;разместить систему — на&nbsp;ваших серверах или&nbsp;в&nbsp;облаке. До&nbsp;разработки вы получите схему процесса, план работ, оценку сроков и&nbsp;стоимости.</p></article>
+<article><span class="mono">02 / Первая рабочая версия (MVP)</span><h4>Запустим один процесс целиком</h4><p>Например, для&nbsp;ERP начнём с&nbsp;обработки заказа от&nbsp;проверки запасов до&nbsp;отгрузки. Дизайнер покажет команде будущий интерфейс. Разработчики подключат данные и&nbsp;настроят права доступа. Один отдел опробует систему на&nbsp;реальных заказах.</p></article>
+<article><span class="mono">03 / Внедрение</span><h4>Проверим результат и&nbsp;подключим остальные отделы</h4><p>Сравним, сколько времени проходит от&nbsp;оплаты до&nbsp;начала сборки и&nbsp;как&nbsp;часто сотрудникам приходится вмешиваться вручную. Вместе решим, что&nbsp;доработать перед&nbsp;запуском. Перенесём данные, обучим сотрудников и&nbsp;поэтапно подключим остальные отделы.</p></article>
+</div></div></section></div>
+<section id="brief"><div class="wrap closing"><div><h2>Что&nbsp;мешает вашей команде работать быстрее?</h2><p class="lead">Опишите процесс, который хотите изменить или&nbsp;запустить с&nbsp;нуля. Если&nbsp;у&nbsp;вас пока&nbsp;нет схемы или&nbsp;технического задания, начнём с&nbsp;разговора с&nbsp;вашей командой.</p><a class="btn btn-primary" href="/#contact">Написать нам</a></div>
+<div class="paper example-message"><div class="idx mono">Пример сообщения</div><p>«У&nbsp;нас четыре филиала. Каждый планирует закупки в&nbsp;своей таблице. Бывает, один филиал заказывает товар, который у&nbsp;другого лежит без&nbsp;движения. Можно перед&nbsp;закупкой проверять остатки сразу по&nbsp;всей сети?»</p></div></div></section></main>
 <footer>
   <div class="wrap">
     <a href="/" class="logo">
-      <img class="logo-on-light" src="/logos/neurales.svg" width="131" height="22" alt="Neurales">
-      <img class="logo-on-dark" src="/logos/neurales-light.svg" width="131" height="22" alt="Neurales">
+      <img src="/logos/neurales.svg" width="131" height="22" alt="Neurales">
     </a>
     <nav><a href="/#catalog">Разметка</a><a href="/#solutions">Решения</a><a href="/#process">Процесс</a><a href="/#contact">Контакты</a></nav>
     <span class="mono" style="font-size:12px">© 2026 Neurales</span>

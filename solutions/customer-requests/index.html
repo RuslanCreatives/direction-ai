@@ -2,33 +2,33 @@
 <html lang="ru" data-theme="light">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://neurales.co/solutions/customer-requests/">
 <title>Обращения клиентов — Neurales</title>
 <link rel="icon" href="/favicon.png?v=neurales" type="image/png" sizes="32x32">
 <link rel="icon" href="/favicon.svg?v=neurales" type="image/svg+xml" sizes="any">
 <link rel="icon" href="/favicon-dark.png?v=neurales" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=neurales">
-<meta name="description" content="Распределяйте письма и тикеты между нужными командами и помогайте операторам быстрее отвечать.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=solution-scenes-2">
-<script src="/site.js" defer></script>
-<script src="/solution-demo.js?v=3" defer></script>
+<meta name="description" content="ИИ отвечает на частые вопросы клиентов в чате и по почте, а сложные обращения передаёт сотруднику вместе с перепиской.">
+<link rel="stylesheet" href="/site.css?v=solutions-20261213">
+<link rel="stylesheet" href="/solutions/ai-agents/agents.css?v=menu-icons">
+<link rel="stylesheet" href="requests.css">
+<script src="/site.js?v=solutions-20261213" defer></script>
+<script src="/solutions/knowledge-assistant/wave.js" defer></script>
+<script src="requests.js" defer></script>
 </head>
-<body>
-
+<body id="top" data-theme="light">
 <header class="nav" id="nav">
   <div class="wrap">
     <a href="/" class="logo">
-      <img class="logo-on-light" src="/logos/neurales.svg" width="155" height="26" alt="Neurales">
-      <img class="logo-on-dark" src="/logos/neurales-light.svg" width="155" height="26" alt="Neurales">
+      <img src="/logos/neurales.svg" width="155" height="26" alt="Neurales">
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
       <a href="/#solutions" data-nav-dropdown="solutions">Решения</a>
       <a href="/#cases" data-nav-dropdown="cases">Кейсы</a>
       <a href="/#catalog">Разметка каталога</a>
-      <a href="/#process">Как мы работаем</a>
+      <a href="/#process">Как&nbsp;мы работаем</a>
       <a href="/#team">Команда</a>
     </nav>
     <div class="nav-right">
@@ -38,98 +38,226 @@
   </div>
 </header>
 
-<main class="solution-page">
-  <div class="wrap">
-    <a href="/#solutions" class="solution-back">← Все решения</a>
-    <header class="solution-intro">
-        <h1>Обращения клиентов</h1>
-        <p class="solution-lead">Распределяйте письма и тикеты между нужными командами и помогайте операторам быстрее отвечать.</p>
+<main>
+  <section class="agents-intro">
+    <div class="wrap">
+      <div class="intro-copy">
+        <a class="solution-back" href="/#solutions">← &nbsp; Все решения</a>
+        <h1>ИИ для&nbsp;работы<br><span class="intro-accent">с&nbsp;обращениями</span></h1>
+        <p class="lead">Клиент пишет в&nbsp;чат, на&nbsp;почту или&nbsp;оставляет заявку на&nbsp;сайте. ИИ сам отвечает на&nbsp;частые вопросы, а&nbsp;сложные передаёт сотруднику вместе с&nbsp;перепиской. Клиенту не&nbsp;нужно объяснять всё заново.</p>
         <div class="solution-actions">
-          <a href="/#contact" class="btn btn-primary">Обсудить задачу</a>
+          <a class="btn btn-primary" href="/#contact">Обсудить задачу</a>
         </div>
-    </header>
+      </div>
+      <div class="order-flow">
+        <canvas aria-hidden="true"></canvas>
+        <div class="paper message">
+          <div class="paper-head"><strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#messages"/></svg>Клиент · Михаил</strong></div>
+          <p>Заказ № 1850 сегодня привезут? Хочу понять, когда&nbsp;быть дома.</p>
+        </div>
+        <div class="agent-mark"><img src="/favicon.svg" width="40" height="40" alt="Neurales"></div>
+        <div class="paper order">
+          <div class="paper-head"><strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#truck"/></svg>ИИ проверил заказ</strong></div>
+          <p>Михаил, курьер уже в&nbsp;пути. Сегодня он будет у&nbsp;вас с&nbsp;16:00 до&nbsp;18:00.</p>
+          <small>Источник · Служба доставки</small>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <section class="solution-section">
-      <h2 class="idx mono">01 / Что это</h2>
+  <div class="wrap">
+    <section class="solution-section" id="uses">
+      <h2 class="idx mono">01 / Возможности</h2>
       <div class="solution-copy">
-        <p>Система читает текст обращения, определяет тему и по правилам распределяет заявку между очередями. Она может подготовить черновик ответа по базе знаний и передать его оператору на проверку.</p>
-        <p>Для каждой очереди задаём признаки обращения и перечень данных, нужных оператору. Например, вопрос о списании и запрос на возврат денег могут содержать слово «оплата», но требуют разных специалистов.</p>
+        <h3 class="story-title">Что&nbsp;можно поручить ИИ?</h3>
+        <p>Выберите отдел, чтобы&nbsp;увидеть пример работы с&nbsp;клиентом.</p>
+        <div class="situations">
+          <div class="problems" role="group" aria-label="Выберите отдел">
+            <button type="button" aria-pressed="true" aria-controls="uses-0">
+              <span class="nav-solution-icon"><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#meeting"/></svg></span>Продажи
+            </button>
+            <button type="button" aria-pressed="false" aria-controls="uses-1">
+              <span class="nav-solution-icon"><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#truck"/></svg></span>Доставка
+            </button>
+            <button type="button" aria-pressed="false" aria-controls="uses-2">
+              <span class="nav-solution-icon"><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#messages"/></svg></span>Поддержка
+            </button>
+            <button type="button" aria-pressed="false" aria-controls="uses-3">
+              <span class="nav-solution-icon"><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#invoice-check"/></svg></span>Бухгалтерия
+            </button>
+          </div>
+          <div class="outcome" aria-live="polite" aria-atomic="true">
+            <div class="example-pane" id="uses-0" aria-hidden="false">
+              <div>
+                <strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#messages"/></svg>Клиент</strong>
+                <p>Можно завтра посмотреть вашу систему? Нас будет трое.</p>
+              </div>
+              <div class="activity">
+                <strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#app"/></svg>Что&nbsp;сделал ИИ</strong>
+                <p>Вечером сверился с&nbsp;календарём менеджера и&nbsp;нашёл два варианта для&nbsp;встречи.</p>
+              </div>
+              <div class="response">
+                <strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#robot"/></svg>Ответ ИИ</strong>
+                <p>Завтра можем показать систему в&nbsp;11:00 или&nbsp;15:30 по&nbsp;Москве. Когда&nbsp;вам удобнее?</p>
+              </div>
+            </div>
+            <div class="example-pane" id="uses-1" aria-hidden="true">
+              <div>
+                <strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#messages"/></svg>Клиент</strong>
+                <p>Заказ вчера ещё был на&nbsp;складе. Его уже отправили?</p>
+              </div>
+              <div class="activity">
+                <strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#app"/></svg>Что&nbsp;сделал ИИ</strong>
+                <p>Нашёл заказ в&nbsp;личном кабинете клиента и&nbsp;проверил статус у&nbsp;перевозчика.</p>
+              </div>
+              <div class="response">
+                <strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#robot"/></svg>Ответ ИИ</strong>
+                <p>Да, сегодня в&nbsp;09:20 перевозчик забрал заказ. По&nbsp;его данным, доставка запланирована на&nbsp;завтра.</p>
+              </div>
+            </div>
+            <div class="example-pane" id="uses-2" aria-hidden="true">
+              <div>
+                <strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#messages"/></svg>Клиент</strong>
+                <p>Счёт № 312 мы оплатили. Почему сотрудники до&nbsp;сих пор не&nbsp;могут войти?</p>
+              </div>
+              <div class="activity">
+                <strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#app"/></svg>Что&nbsp;сделал ИИ</strong>
+                <p>Проверил оплату и&nbsp;передал номер счёта и&nbsp;переписку специалисту по&nbsp;доступу.</p>
+              </div>
+              <div class="response">
+                <strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#robot"/></svg>Ответ ИИ</strong>
+                <p>Оплата по&nbsp;счёту № 312 прошла. Передал вопрос специалисту. Он ответит здесь, в&nbsp;этом чате.</p>
+              </div>
+            </div>
+            <div class="example-pane" id="uses-3" aria-hidden="true">
+              <div>
+                <strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#messages"/></svg>Клиент</strong>
+                <p>Сегодня закрываем квартал. Нужен акт за&nbsp;март до&nbsp;15:00.</p>
+              </div>
+              <div class="activity">
+                <strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#app"/></svg>Что&nbsp;сделал ИИ</strong>
+                <p>Нашёл компанию в&nbsp;CRM по&nbsp;адресу отправителя и&nbsp;поставил бухгалтеру задачу со&nbsp;сроком до&nbsp;15:00.</p>
+              </div>
+              <div class="response">
+                <strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#robot"/></svg>Ответ ИИ</strong>
+                <p>Передал бухгалтеру запрос на&nbsp;акт за&nbsp;март для&nbsp;ООО «Вектор». Уточняю, будет ли акт готов к&nbsp;15:00.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="solution-section">
-      <h2 class="idx mono">02 / Зачем это нужно</h2>
+    <section class="solution-section" id="demo">
+      <h2 class="idx mono">02 / Примеры работ</h2>
       <div class="solution-copy">
-        <p>Операторы тратят меньше времени на сортировку и пересылку, а клиенту реже приходится повторять свой вопрос после перевода. Срочные и неоднозначные обращения можно сразу отправлять на ручную проверку.</p>
-        <p>Сотрудник получает в одном тикете исходное сообщение, номер заказа и причину назначения. Даже если вопрос приходится передать дальше, следующая команда видит, что уже известно и что осталось уточнить.</p>
+        <h3 class="story-title">Как&nbsp;ИИ обрабатывает обращения?</h3>
+        <p>Выберите обращение и&nbsp;посмотрите, когда&nbsp;ИИ отвечает сам, а&nbsp;когда&nbsp;подключает специалиста.</p>
+        <div class="situations">
+          <div class="problems" role="group" aria-label="Выберите пример обращения">
+            <button type="button" aria-pressed="true" aria-controls="demo-0">
+              <span class="nav-solution-icon"><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#suitcase"/></svg></span>Продажи
+            </button>
+            <button type="button" aria-pressed="false" aria-controls="demo-1">
+              <span class="nav-solution-icon"><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#truck"/></svg></span>Доставка
+            </button>
+            <button type="button" aria-pressed="false" aria-controls="demo-2">
+              <span class="nav-solution-icon"><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#messages"/></svg></span>Возврат
+            </button>
+          </div>
+          <div class="outcome" aria-live="polite" aria-atomic="true">
+            <div class="example-pane" id="demo-0" aria-hidden="false">
+              <div>
+                <strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#messages"/></svg>Клиент · Анна</strong>
+                <p>Нужно 40 кресел в&nbsp;офис. Пришлёте расчёт с&nbsp;доставкой в&nbsp;Казань?</p>
+              </div>
+              <div class="activity">
+                <strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#suitcase"/></svg>ИИ создал заявку в&nbsp;CRM</strong>
+                <p>В&nbsp;заявке уже есть количество и&nbsp;город доставки. Для&nbsp;расчёта не&nbsp;хватает модели кресла.</p>
+              </div>
+              <div class="response">
+                <strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#robot"/></svg>ИИ спрашивает</strong>
+                <p>Анна, какие кресла вы выбрали? Пришлите, пожалуйста, ссылку или&nbsp;фото.</p>
+              </div>
+            </div>
+            <div class="example-pane" id="demo-1" aria-hidden="true">
+              <div>
+                <strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#messages"/></svg>Клиент · Михаил</strong>
+                <p>Заказ № 1850 сегодня привезут? Хочу понять, когда&nbsp;быть дома.</p>
+              </div>
+              <div class="activity">
+                <strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#truck"/></svg>ИИ проверил заказ</strong>
+                <p>Михаил пишет из&nbsp;личного кабинета. Служба доставки подтвердила время приезда курьера.</p>
+              </div>
+              <div class="response">
+                <strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#robot"/></svg>ИИ отвечает</strong>
+                <p>Михаил, курьер уже в&nbsp;пути. Сегодня он будет у&nbsp;вас с&nbsp;16:00 до&nbsp;18:00.</p>
+              </div>
+            </div>
+            <div class="example-pane" id="demo-2" aria-hidden="true">
+              <div>
+                <strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#messages"/></svg>Клиент · Ирина</strong>
+                <p>Заказала одну лампу, привезли две. И&nbsp;списали дважды. Как&nbsp;вернуть лишнюю?</p>
+              </div>
+              <div class="activity">
+                <strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#messages"/></svg>ИИ передал вопрос специалисту</strong>
+                <p>Нужно сверить состав заказа и&nbsp;оба списания. Специалист получил переписку и&nbsp;черновик.</p>
+              </div>
+              <div class="response">
+                <strong><svg aria-hidden="true"><use href="/logos/solution-icons.svg?v=tasks#robot"/></svg>Черновик ИИ · не&nbsp;отправлен</strong>
+                <p>Ирина, подскажите номер заказа. Проверим оба списания и&nbsp;расскажем, как&nbsp;вернуть вторую лампу.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="solution-section solution-story" id="example">
-      <h2 class="idx mono">03 / Пример работы</h2>
-      <h3 class="story-title">Как обращение попадает к нужному оператору</h3>
-      <div class="story-grid">
-        <article class="card story-scene">
-          <div class="scene-caption">
-            <h4>Из сообщения собирается тикет</h4>
-            <p>Клиент описывает расхождение. Система сохраняет номер заказа, слова клиента и статус, который он видит.</p>
-          </div>
-          <div class="scene-stage">
-            <div class="story-pair"><div class="sample"><div class="sample-label mono">Чат поддержки</div>
-            <p class="sample-message">Заказ <mark>№ 1842</mark> оплатил вчера, но статус всё ещё <mark>«Ожидает оплаты»</mark>.</p></div><span class="story-transfer" aria-hidden="true"></span><div class="sample"><div class="sample-label mono">Тикет</div>
-            <dl class="sample-rows">
-            <div class="arrive"><dt>Заказ</dt><dd>№ 1842</dd></div>
-            <div class="arrive"><dt>По словам клиента</dt><dd>Оплачен вчера</dd></div>
-            <div class="arrive"><dt>Статус заказа</dt><dd>Ожидает оплаты</dd></div>
-            </dl></div></div>
-          </div>
-        </article>
-        <article class="card story-scene">
-          <div class="scene-caption">
-            <h4>Тикет направляется в очередь платежей</h4>
-            <p>Клиент спрашивает о статусе оплаты. Эту очередь увидят специалисты, у которых есть доступ к платёжной системе.</p>
-          </div>
-          <div class="scene-stage">
-            <div class="sample"><div class="sample-label mono">Распределение обращений</div>
-            <ul class="story-options"><li class="">Доставка</li><li class="match">Оплата и возвраты</li><li class="">Изменение заказа</li></ul></div>
-          </div>
-        </article>
-        <article class="card story-scene">
-          <div class="scene-caption">
-            <h4>Оператор получает черновик ответа</h4>
-            <p>Факт оплаты ещё предстоит проверить. В черновике уже есть номер заказа и вопрос, который поможет найти операцию.</p>
-          </div>
-          <div class="scene-stage">
-            <div class="sample"><div class="sample-label mono">Рабочее место оператора</div>
-            <span class="sample-tag">Заказ № 1842</span><p class="story-bubble arrive">Проверим платёж по заказу № 1842. Подскажите, пожалуйста, в какое время вы его оплатили?</p><small class="story-foot arrive">Черновик · ожидает проверки оператором</small></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="solution-section">
-      <h2 class="idx mono">04 / Как проверяем на пилоте</h2>
+    <section class="solution-section" id="launch">
+      <h2 class="idx mono">03 / Внедрение</h2>
       <div class="solution-copy">
-        <p>Подключаем один канал или очередь. Сравниваем долю верных назначений, число повторных переводов и время до первого ответа на одинаковых типах обращений.</p>
-        <p>Сначала запускаем распределение в теневом режиме: система предлагает очередь, а диспетчер назначает её как обычно. Разбираем расхождения и только после проверки включаем автоматическую передачу для согласованных тем.</p>
-      </div>
-    </section>
-
-    <section class="solution-cta" id="discuss" aria-labelledby="discuss-title">
-      <h2 id="discuss-title">Обращения приходится разбирать вручную?<br><em>Посмотрим, как распределять их по командам</em></h2>
-      <div class="solution-cta-actions">
-        <a class="btn btn-primary" href="/#contact">Обсудить задачу</a>
-        <a class="btn btn-ghost" href="/#solutions">Другие решения</a>
+        <h3 class="story-title">Начнём с&nbsp;одного канала и&nbsp;одной задачи</h3>
+        <p>Бизнес-аналитик и&nbsp;архитектор разберут с&nbsp;вами несколько обезличенных обращений. Проверят, какие данные доступны в&nbsp;почте, CRM или&nbsp;системе заказов. До&nbsp;разработки вы получите план пилота, оценку сроков и&nbsp;стоимости.</p>
+        <div class="path">
+          <article>
+            <span class="mono">01 / Правила</span>
+            <h4>Когда&nbsp;ИИ может ответить сам</h4>
+            <p>Вместе с&nbsp;вашей командой определим, что&nbsp;можно поручить ИИ. Например, он может сообщить срок доставки по&nbsp;данным из&nbsp;системы заказов. Если&nbsp;срок прошёл, а&nbsp;заказ не&nbsp;доставлен, к&nbsp;разговору подключится диспетчер.</p>
+          </article>
+          <article>
+            <span class="mono">02 / Пилот</span>
+            <h4>Как&nbsp;проверим ответы</h4>
+            <p>На&nbsp;прошлых обращениях проверим, как&nbsp;ИИ справляется с&nbsp;типовыми вопросами и&nbsp;когда&nbsp;подключает сотрудника. Затем подключим новые обращения. На&nbsp;этом этапе сотрудники увидят черновики и&nbsp;сами решат, что&nbsp;отправить клиенту.</p>
+          </article>
+          <article>
+            <span class="mono">03 / Запуск</span>
+            <h4>Что&nbsp;изменится для&nbsp;команды</h4>
+            <p>С&nbsp;вашего согласия включим автоматические ответы по&nbsp;проверенным темам. Сравним результат с&nbsp;тем, что&nbsp;было до&nbsp;запуска. В&nbsp;продажах, например, посмотрим, сколько заявок осталось без&nbsp;ответа. В&nbsp;поддержке — как&nbsp;часто клиенту пришлось писать повторно по&nbsp;тому же вопросу.</p>
+          </article>
+        </div>
       </div>
     </section>
   </div>
+
+  <section id="brief">
+    <div class="wrap closing">
+      <div>
+        <h2>Что&nbsp;вы хотите поручить ИИ?</h2>
+        <p class="lead">Опишите один пример без&nbsp;личных данных клиента. Мы предложим, что&nbsp;можно автоматизировать и&nbsp;как&nbsp;проверить результат на&nbsp;вашей переписке.</p>
+        <a class="btn btn-primary" href="/#contact">Написать нам</a>
+      </div>
+      <div class="paper example-message">
+        <div class="idx mono">Первое сообщение может быть таким</div>
+        <p>«Заявки на&nbsp;расчёт приходят на&nbsp;общую почту. Менеджер сначала выясняет объём заказа и&nbsp;город доставки. Можно сразу спрашивать об&nbsp;этом клиента и&nbsp;сохранять ответы в&nbsp;CRM?»</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
     <a href="/" class="logo">
-      <img class="logo-on-light" src="/logos/neurales.svg" width="131" height="22" alt="Neurales">
-      <img class="logo-on-dark" src="/logos/neurales-light.svg" width="131" height="22" alt="Neurales">
+      <img src="/logos/neurales.svg" width="131" height="22" alt="Neurales">
     </a>
     <nav><a href="/#catalog">Разметка</a><a href="/#solutions">Решения</a><a href="/#process">Процесс</a><a href="/#contact">Контакты</a></nav>
     <span class="mono" style="font-size:12px">© 2026 Neurales</span>
