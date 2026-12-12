@@ -126,7 +126,7 @@ button,input,textarea{font:inherit;color:inherit}
 .nav-panel-solutions .nav-panel-list a{
   display:grid;grid-template-columns:38px minmax(0,1fr);align-items:start;gap:12px;
 }
-.nav-panel-list .nav-solution-icon{
+.nav-solution-icon{
   display:grid;place-items:center;width:38px;height:38px;border:1px solid #dedede;
   border-radius:8px;background:#fff;color:#000;
 }

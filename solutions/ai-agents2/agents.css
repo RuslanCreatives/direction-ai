@@ -96,10 +96,7 @@ summary {
 }
 summary::-webkit-details-marker {display:none}
 summary small {display:block;font-weight:400;margin-bottom:4px;letter-spacing:0}
-summary svg {
-  width:38px;height:38px;padding:8px;border:1px solid #dedede;
-  border-radius:var(--r-sm);background:var(--surface);
-}
+summary .nav-solution-icon {flex:none}
 summary::after {
   content:"";width:16px;height:16px;margin-left:auto;flex:none;
   background:linear-gradient(currentColor 0 0) center/100% 1.5px no-repeat,
