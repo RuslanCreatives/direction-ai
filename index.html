@@ -616,111 +616,151 @@ function whenVisible(el, cb) {
 }
 
 /* ---------- dot field: живое полотно частиц ---------- */
-function dotField(canvas, opts = {}) {
-  const ctx = canvas.getContext('2d');
-  const host = opts.host || canvas.parentElement;
-  const focus = opts.focus || [.72, .45];          // центр «дыхания» полотна
-  let w, h, dots = [], running = false, ripples = [];
-  const m = {x:-1e4, y:-1e4, tx:-1e4, ty:-1e4, on:0, want:0};
+let particleClickCount = 0;
 
-  function resize() {
-    const dpr = Math.min(devicePixelRatio || 1, 2), r = canvas.getBoundingClientRect();
-    w = r.width; h = r.height;
-    canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-    const gap = w < 700 ? 17 : (opts.gap || 21);
-    const cols = Math.ceil(w / gap) + 2, rows = Math.ceil(h / gap) + 2;
-    const ox = (w - (cols - 1) * gap) / 2, oy = (h - (rows - 1) * gap) / 2;
-    dots = [];
-    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-      const bx = ox + i * gap, by = oy + j * gap;
-      // небольшой шум в позициях, чтобы сетка не выглядела «механической»
-      dots.push({bx: bx + (Math.random() - .5) * 3, by: by + (Math.random() - .5) * 3, ox:0, oy:0, vx:0, vy:0, seed: Math.random() * 6.28});
-    }
-  }
-
-  // многослойное «дыхание»: сумма волн разных масштабов → значение -1..1
-  function field(x, y, t) {
-    const fx = w * focus[0], fy = h * focus[1];
-    const r = Math.hypot(x - fx, y - fy);
-    return (
-      Math.sin(x * .011 + t * .55) * .9 +
-      Math.sin(y * .014 - t * .42 + Math.sin(x * .004 + t * .2) * 2) * .8 +
-      Math.sin((x + y) * .007 + t * .31) * .7 +
-      Math.sin(r * .018 - t * 1.1) * 1.1
-    ) / 3.5;
-  }
-
-  const setMouse = e => { const r = canvas.getBoundingClientRect(); m.tx = e.clientX - r.left; m.ty = e.clientY - r.top; if (m.x < -5000) { m.x = m.tx; m.y = m.ty; } m.want = 1; };
-  host.addEventListener('pointermove', setMouse, {passive:true});
-  host.addEventListener('pointerdown', e => { setMouse(e); ripples.push({x:m.tx, y:m.ty, r:0}); }, {passive:true});
-  host.addEventListener('pointerleave', () => { m.want = 0; });
-
-  function frame(now) {
-    if (!running) return;
-    const t = now / 1000;
-    m.x += (m.tx - m.x) * .14; m.y += (m.ty - m.y) * .14;
-    m.on += (m.want - m.on) * .05;
-    ctx.clearRect(0, 0, w, h);
-
-    const R = Math.min(170, w * .22), R2 = R * R, sig = 2 * R2 * .35;
-    ripples = ripples.filter(rp => rp.r < Math.max(w, h));
-    ripples.forEach(rp => rp.r += 9);
-
-    for (const d of dots) {
-      const n = field(d.bx, d.by, t);
-      // базовое смещение: полотно колышется по вертикали, как ткань
-      let tx = Math.cos(n * 3 + d.seed) * 2.2, ty = n * 9, lift = 0;
-
-      // курсор раздвигает частицы и «поднимает» их к зрителю
-      if (m.on > .01) {
-        const dx = d.bx - m.x, dy = d.by - m.y, d2 = dx * dx + dy * dy;
-        if (d2 < R2 * 3) {
-          const dd = Math.sqrt(d2) || 1, f = Math.exp(-d2 / sig) * m.on;
-          tx += dx / dd * f * 42; ty += dy / dd * f * 42;
-          // лёгкий вихрь вокруг курсора
-          tx += -dy / dd * f * 10; ty += dx / dd * f * 10;
-          lift = f;
-        }
-      }
-      // волны от клика
-      for (const rp of ripples) {
-        const dx = d.bx - rp.x, dy = d.by - rp.y, dd = Math.sqrt(dx * dx + dy * dy) || 1;
-        const k = Math.exp(-((dd - rp.r) ** 2) / 900) * Math.max(0, 1 - rp.r / 900);
-        if (k > .01) { tx += dx / dd * k * 22; ty += dy / dd * k * 22; lift = Math.max(lift, k * .8); }
-      }
-
-      // пружина: частицы догоняют цель с инерцией — отсюда «желейность»
-      d.vx += (tx - d.ox) * .07; d.vy += (ty - d.oy) * .07;
-      d.vx *= .84; d.vy *= .84;
-      d.ox += d.vx; d.oy += d.vy;
-
-      // глубина резкости: «ближние» частицы крупнее и ярче, дальние — мелкие и тусклые
-      const z = (n + 1) / 2;
-      const depth = Math.min(1, z * .9 + lift * .9);
-      const rad = .6 + depth * 1.6;
-      let a = .16 + depth * .78;
-      // мягкое затухание к краям
-      const ex = Math.min(d.bx, w - d.bx) / 120, ey = Math.min(d.by, h - d.by) / 120;
-      a *= Math.max(0, Math.min(1, ex, ey));
-      if (a < .02) continue;
-
-      const x = d.bx + d.ox, y = d.by + d.oy;
-      // цвет берётся из общего градиента студии: ближние частицы «ловят» цвет, дальние остаются серыми
-      const c = Math.min(1, lift * 1.4);
-      ctx.fillStyle = `rgba(${dotColor(d.bx, d.by, w, h, t, depth, lift)},${Math.min(1, (a + c * .2) * TH.dotA + c * .25)})`;
-      if (rad < 1.1) ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
-      else { ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.283); ctx.fill(); }
-    }
-    requestAnimationFrame(frame);
-  }
-
-  resize();
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 120); });
-  if (reduce) { running = true; frame(0); running = false; return; }
-  whenVisible(canvas, v => { if (v && !running) { running = true; requestAnimationFrame(frame); } else if (!v) running = false; });
+// Slight tilt, uneven lobes and a rounded tip. The shape fades back to a circle.
+function heartScale(x, y, tilt) {
+  const down = y * Math.cos(tilt) - x * Math.sin(tilt);
+  const square = down * down;
+  const pole = square * square * square * square;
+  return 1 - .16 * down + (down < 0 ? -.53 : .27) * pole
+    + .06 * x * down + .035 * x * (4 * square - 1);
 }
-dotField(document.getElementById('heroNet'));
-dotField(document.getElementById('ctaNet'), {focus:[.25, .55], gap:24});
+
+document.querySelectorAll('#heroNet, #ctaNet').forEach(canvas => {
+  const section = canvas.parentElement;
+  const contact = canvas.id === 'ctaNet';
+  const ctx = canvas.getContext('2d');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const ripples = [];
+  const pointer = { x: 0, y: 0, tx: 0, ty: 0, strength: 0, active: false };
+  const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  let width, height, visible = false, frame = 0, last = 0, time = 0;
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = document.documentElement.dataset.theme === 'light' ? '#242331' : '#fff';
+    const mobile = width < 760;
+    const step = mobile ? 7 : 8;
+    const radius = mobile ? 115 : 225;
+    const t = time * .72;
+    for (let col = 0, x = step / 2; x < width; col++, x += step) {
+      const u = x / width;
+      // Two drifting curves with a broad, softer field between them.
+      const bend = Math.sin(6 * u - t);
+      const crest = .36 + .23 * bend + .09 * Math.cos(12 * u + t);
+      const trough = .64 + .19 * Math.cos(7 * u + t * .8);
+      // Keep the strongest part of the wave visible beside the contact form.
+      const emphasis = contact ? Math.min(1, (u - .23) ** 2 * 13) : Math.min(1, u ** 2 * 1.65);
+      const weight = mobile ? .39 + .36 * (2 * u - 1) ** 2 : .32 + .68 * emphasis;
+      for (let row = 0, y = step / 2; y < height; row++, y += step) {
+        const v = y / height;
+        const warp = .07 * Math.sin(9 * v + 5 * u + t);
+        const a = (v - crest + warp) * 11;
+        const b = (v - trough - warp) * 16;
+        const density = 1 / (1 + a*a) + .75 / (1 + b*b);
+        const dx = x - pointer.x, dy = y - pointer.y;
+        const near = pointer.strength * Math.max(0, 1 - (dx*dx + dy*dy) / (radius*radius)) ** 3;
+        // Push dots outward and reveal sparse areas along the moving ring.
+        let shiftX = 0, shiftY = 0, lift = 0;
+        for (const wave of ripples) {
+          const rx = x - wave.x, ry = y - wave.y;
+          const distance = Math.sqrt(rx * rx + ry * ry);
+          let front = wave.radius;
+          if (wave.heart && distance > 0) {
+            const scale = heartScale(rx / distance, ry / distance, wave.tilt);
+            front *= 1 + (scale - 1) * (1 - (wave.radius / wave.range) ** 2);
+          }
+          const offset = (distance - front) / 32;
+          if (Math.abs(offset) > 2.5) continue;
+          const strength = Math.exp(-offset * offset) * (1 - wave.radius / wave.range);
+          const push = 22 * strength / Math.max(distance, 1);
+          shiftX += rx * push;
+          shiftY += ry * push;
+          lift = Math.max(lift, strength);
+        }
+        const threshold = (bayer[(row % 4) * 4 + col % 4] + .5) / 16;
+        const amount = Math.min(1, (density + near * .6 + lift * .9 - threshold) * 5 + .5);
+        if (amount <= 0) continue;
+        const fade = Math.min(1, v * 9, (1 - v) * 5);
+        const alpha = weight * (.25 + .31 * Math.min(1.25, density)) + near * .36 + lift * .36;
+        ctx.globalAlpha = fade * amount * Math.min(1, alpha);
+        ctx.beginPath();
+        const drift = Math.sin(8 * u + 5 * v - 2 * t);
+        ctx.arc(x + dx * near * .36 + 5 * drift + shiftX, y + dy * near * .36 + 100 * warp * drift + shiftY,
+                1.2 + 1.05 * Math.min(1, density) + near + lift * .8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
+  function tick(now) {
+    frame = requestAnimationFrame(tick);
+    if (now - last < 1000 / 64) return;
+    const dt = Math.min(now - last, 80);
+    last = now;
+    time += dt / 1000;
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const wave = ripples[i];
+      wave.radius += dt * .54;
+      if (wave.radius >= wave.range) ripples.splice(i, 1);
+    }
+    const follow = 1 - Math.exp(-dt / 85);
+    pointer.x += (pointer.tx - pointer.x) * follow;
+    pointer.y += (pointer.ty - pointer.y) * follow;
+    pointer.strength += (Number(pointer.active) - pointer.strength) * (1 - Math.exp(-dt / 160));
+    draw();
+  }
+
+  function sync() {
+    cancelAnimationFrame(frame);
+    if (visible && !document.hidden && !motion.matches) {
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    } else {
+      ripples.length = 0;
+      pointer.strength = 0;
+      pointer.active = false;
+      if (visible) draw();
+    }
+  }
+
+  section.addEventListener('click', e => {
+    if (motion.matches || e.target.closest('a, button, form')) return;
+    const rect = canvas.getBoundingClientRect();
+    if (ripples.length >= 4) ripples.shift();
+    ripples.push({
+      x: e.clientX - rect.left, y: e.clientY - rect.top,
+      radius: 0, range: Math.min(900, rect.width * 1.3),
+      heart: ++particleClickCount % 3 === 0,
+      tilt: (Math.random() - .5) * .32
+    });
+  });
+  section.addEventListener('pointermove', e => {
+    if (motion.matches || e.pointerType === 'touch') return;
+    const rect = canvas.getBoundingClientRect();
+    pointer.tx = e.clientX - rect.left;
+    pointer.ty = e.clientY - rect.top;
+    if (pointer.strength < .01) {
+      pointer.x = pointer.tx;
+      pointer.y = pointer.ty;
+    }
+    pointer.active = true;
+  });
+  section.addEventListener('pointerleave', () => { pointer.active = false; });
+  new ResizeObserver(() => {
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    const scale = Math.min(devicePixelRatio, 2);
+    canvas.width = width * scale;
+    canvas.height = height * scale;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    draw();
+  }).observe(canvas);
+  motion.addEventListener('change', sync);
+  document.addEventListener('visibilitychange', sync);
+  whenVisible(canvas, on => { visible = on; sync(); });
+});
 
 /* ---------- свечение тянется за курсором: два пятна с разной инерцией, цвета смешиваются ---------- */
 (function glowFollow() {
