@@ -576,6 +576,7 @@ h2 em{font-style:normal;color:var(--muted)}
   .project-intro{display:block;position:static}
   .project-intro::before{content:none}
   .project-art{display:none}
+  .project-flow{border-top:0}
   .project-flow li{scroll-margin-top:96px}
 }
 @media(max-width:640px){
