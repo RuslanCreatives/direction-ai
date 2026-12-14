@@ -114,6 +114,21 @@ function whenVisible(el, cb) {
 /* ---------- dot field: живое полотно частиц ---------- */
 let particleClickCount = 0;
 
+// Общая волна частиц на первом экране и у формы.
+const waveSpeed = .72;
+function waveColumn(u, t) {
+  const bend = Math.sin(6 * u - t);
+  return {
+    crest: .36 + .23 * bend + .09 * Math.cos(12 * u + t),
+    trough: .64 + .19 * Math.cos(7 * u + t * .8)
+  };
+}
+function waveDensity(crest, trough, v, warp) {
+  const a = (v - crest + warp) * 11;
+  const b = (v - trough - warp) * 16;
+  return 1 / (1 + a*a) + .75 / (1 + b*b);
+}
+
 // Slight tilt, uneven lobes and a rounded tip. The shape fades back to a circle.
 function heartScale(x, y, tilt) {
   const down = y * Math.cos(tilt) - x * Math.sin(tilt);
@@ -139,22 +154,18 @@ document.querySelectorAll('#heroNet, #ctaNet').forEach(canvas => {
     const mobile = width < 760;
     const step = mobile ? 7 : 8;
     const radius = mobile ? 115 : 225;
-    const t = time * .72;
+    const t = time * waveSpeed;
     for (let col = 0, x = step / 2; x < width; col++, x += step) {
       const u = x / width;
       // Two drifting curves with a broad, softer field between them.
-      const bend = Math.sin(6 * u - t);
-      const crest = .36 + .23 * bend + .09 * Math.cos(12 * u + t);
-      const trough = .64 + .19 * Math.cos(7 * u + t * .8);
+      const {crest, trough} = waveColumn(u, t);
       // Keep the strongest part of the wave visible beside the contact form.
       const emphasis = contact ? Math.min(1, (u - .23) ** 2 * 13) : Math.min(1, u ** 2 * 1.65);
       const weight = mobile ? .39 + .36 * (2 * u - 1) ** 2 : .32 + .68 * emphasis;
       for (let row = 0, y = step / 2; y < height; row++, y += step) {
         const v = y / height;
         const warp = .07 * Math.sin(9 * v + 5 * u + t);
-        const a = (v - crest + warp) * 11;
-        const b = (v - trough - warp) * 16;
-        const density = 1 / (1 + a*a) + .75 / (1 + b*b);
+        const density = waveDensity(crest, trough, v, warp);
         const dx = x - pointer.x, dy = y - pointer.y;
         const near = pointer.strength * Math.max(0, 1 - (dx*dx + dy*dy) / (radius*radius)) ** 3;
         // Push dots outward and reveal sparse areas along the moving ring.
@@ -293,6 +304,27 @@ document.querySelectorAll('#heroNet, #ctaNet').forEach(canvas => {
   const line = (c, ...p) => { c.beginPath(); c.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); c.stroke(); };
   const dot = (c, x, y, r) => { c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill(); };
   const SHAPES = {
+    analysis(c) {
+      c.beginPath(); c.arc(42, 42, 32, 0, Math.PI * 2); c.stroke();
+      c.lineWidth = 13;
+      line(c, 65, 65, 89, 89);
+      c.lineWidth = 7;
+      line(c, 29, 51, 29, 45);
+      line(c, 42, 51, 42, 37);
+      line(c, 55, 51, 55, 30);
+    },
+    design(c) {
+      c.lineWidth = 9;
+      line(c, 50, 33, 50, 66);
+      line(c, 17, 66, 17, 50, 83, 50, 83, 66);
+      rr(c, 30, 8, 40, 26, 6); c.fill();
+      for (const x of [17, 50, 83]) { rr(c, x - 13, 66, 26, 26, 5); c.fill(); }
+    },
+    deployment(c) {
+      c.stroke(new Path2D('M30 74H25A19 19 0 0 1 23 36A27 27 0 0 1 76 34A20 20 0 0 1 75 74H70'));
+      line(c, 50, 90, 50, 44);
+      line(c, 34, 60, 50, 44, 66, 60);
+    },
     savings(c) {
       c.beginPath(); c.arc(50, 50, 42, 0, Math.PI * 2); c.stroke();
       c.lineWidth = 8;
@@ -362,8 +394,11 @@ document.querySelectorAll('#heroNet, #ctaNet').forEach(canvas => {
   function shapeField(canvas) {
     const ctx = canvas.getContext('2d'), card = canvas.closest('.item, .pr') || canvas.parentElement;
     const grid = canvas.closest('.sol, .cooperation-list') || card;
-    const shape = SHAPES[canvas.dataset.shape];
-    let w, h, dots = [], running = false, gx = 0, gy = 0, GW = 1, GH = 1, born = false;
+    const stages = canvas.closest('#process')?.querySelector('.project-flow');
+    let shape = SHAPES[canvas.dataset.shape];
+    const compact = card.matches('.pr');
+    const opacity = compact ? .96 : TH.dotA;
+    let w, h, dots = [], running = false, gx = 0, gy = 0, GW = 1, GH = 1, born = false, scale = 1;
     const m = {x:-1e4, y:-1e4, tx:-1e4, ty:-1e4, on:0, want:0};
 
     function build() {
@@ -373,7 +408,7 @@ document.querySelectorAll('#heroNet, #ctaNet').forEach(canvas => {
       canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const mk = () => { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); return c; };
       const sharp = mk(), sc = sharp.getContext('2d');
-      const s = Math.min(w, h) / 100;
+      const s = Math.min(w, h) / (stages ? 112 : 100);
       sc.translate((w - 100 * s) / 2, (h - 100 * s) / 2); sc.scale(s, s);
       sc.strokeStyle = sc.fillStyle = '#000'; sc.lineWidth = 10; sc.lineCap = sc.lineJoin = 'round';
       shape(sc);
@@ -381,17 +416,119 @@ document.querySelectorAll('#heroNet, #ctaNet').forEach(canvas => {
       const soft = mk(), so = soft.getContext('2d');
       so.filter = 'blur(' + (3.5 * s) + 'px)'; so.drawImage(sharp, 0, 0);
       const A = sc.getImageData(0, 0, sharp.width, sharp.height).data, B = so.getImageData(0, 0, soft.width, soft.height).data;
-      const gap = 4.6;
+      scale = stages ? Math.max(.75, h / 250) : compact ? Math.max(.44, h / 132) : 1;
+      const gap = 4.6 * scale;
       dots = [];
       for (let y = gap / 2; y < h; y += gap) for (let x = gap / 2; x < w; x += gap) {
         const k = (Math.round(y) * sharp.width + Math.round(x)) * 4 + 3;
         const a = A[k] / 255, b = B[k] / 255;
         if (a < .5 && b < .45) continue;
+        if (stages) {
+          const depth = Math.min(1, a * .4 + b * .75);
+          const color = dotColor(x, y, w, h, 0, depth, 0);
+          dots.push({x, y, radius: (.5 + depth * 1.25) * scale,
+            color: `rgba(${color},${(.22 + depth * .78) * opacity})`,
+            phase: Math.random() * Math.PI * 2});
+          continue;
+        }
         const bx = x + (Math.random() - .5) * .6, by = y + (Math.random() - .5) * .6;
         // до первого показа частицы разбросаны и потом собираются в фигуру
         const sx = born ? 0 : (Math.random() - .5) * w * .9, sy = born ? 0 : (Math.random() - .5) * h * 1.2;
         dots.push({bx, by, v: Math.min(1, a * .4 + b * .75), ox: sx, oy: sy, vx: 0, vy: 0, seed: Math.random() * 6.28});
       }
+    }
+
+    if (stages) {
+      const icons = {analysis: 'analysis', design: 'design', development: 'saas', deployment: 'deployment', results: 'reports'};
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      let active, raf, visible = false, hover = false, strength = 0, last = 0;
+      let start = -Infinity, from = [], current = [];
+
+      function render(now) {
+        const elapsed = motion.matches ? Infinity : now - start;
+        const moving = elapsed < 640;
+        const step = Math.min(1, (now - last) / 220);
+        last = now;
+        strength = motion.matches ? 0 : Math.max(0, Math.min(1, strength + (hover ? step : -step)));
+        const t = now / 1000;
+        ctx.clearRect(0, 0, w, h);
+        const count = moving ? Math.max(from.length, dots.length) : dots.length;
+        current.length = count;
+        for (let i = 0; i < count; i++) {
+          const point = dots[i % dots.length];
+          let {x, y, radius, phase, color} = point;
+          // У собранной фигуры меняется только радиус. Даже крупные точки не сливаются.
+          if (strength) {
+            const wave = Math.sin(13 * x / w + 6 * y / h - 3 * t + 1.5 * Math.sin(9 * y / h + t));
+            const sparkle = Math.sin(phase + t * (4 + Math.cos(phase) * 2));
+            radius *= 1 + strength * (-.13 + .25 * wave + .16 * sparkle);
+          }
+          if (moving) {
+            const origin = from[i % from.length];
+            const k = Math.max(0, Math.min(1, (elapsed - i * 73 % 160) / 480));
+            const f = k * k * (3 - 2 * k);
+            const arc = 4 * f * (1 - f) * h * .14;
+            x = origin.x + (x - origin.x) * f + arc * Math.cos(phase);
+            y = origin.y + (y - origin.y) * f + arc * Math.sin(phase);
+            radius = (i < from.length ? origin.radius : 0) * (1 - f) + (i < dots.length ? radius : 0) * f;
+            if (f < .5) color = origin.color;
+          }
+          const pos = current[i] ??= {};
+          pos.x = x; pos.y = y; pos.radius = radius; pos.color = color;
+          ctx.fillStyle = color;
+          dot(ctx, x, y, radius);
+        }
+        if (!moving) from = [];
+        if (visible && !document.hidden && !motion.matches && (moving || hover || strength > 0)) {
+          raf = requestAnimationFrame(render);
+        }
+      }
+
+      function refresh() {
+        cancelAnimationFrame(raf);
+        render(performance.now());
+      }
+      function highlight(on) {
+        hover = on;
+        last = performance.now();
+        refresh();
+      }
+      function select(stage) {
+        if (stage !== active) {
+          active?.classList.remove('active');
+          active = stage;
+          active.classList.add('active');
+          shape = SHAPES[icons[stage.dataset.stage]];
+          // При быстром наведении берём позиции текущего кадра.
+          from = current;
+          current = [];
+          start = from.length ? performance.now() : -Infinity;
+          build();
+        }
+        highlight(true);
+      }
+      for (const stage of stages.children) {
+        stage.tabIndex = 0;
+        stage.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') select(stage); });
+        stage.addEventListener('focus', () => select(stage));
+        stage.addEventListener('click', () => select(stage));
+      }
+      stages.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') highlight(false); });
+      stages.addEventListener('focusout', e => { if (!stages.contains(e.relatedTarget)) highlight(false); });
+      canvas.addEventListener('pointerenter', () => highlight(true));
+      canvas.addEventListener('pointerleave', () => highlight(false));
+      select(stages.firstElementChild);
+      highlight(false);
+      new ResizeObserver(() => {
+        if (canvas.clientWidth === Math.round(w) && canvas.clientHeight === Math.round(h)) return;
+        start = -Infinity;
+        build();
+        refresh();
+      }).observe(canvas);
+      motion.addEventListener('change', refresh);
+      document.addEventListener('visibilitychange', refresh);
+      whenVisible(canvas, on => { visible = on; refresh(); });
+      return;
     }
 
     function frame(now) {
@@ -413,10 +550,10 @@ document.querySelectorAll('#heroNet, #ctaNet').forEach(canvas => {
         d.vx += (tx - d.ox) * .06; d.vy += (ty - d.oy) * .06; d.vx *= .85; d.vy *= .85;
         d.ox += d.vx; d.oy += d.vy;
         const z = (n + 1) / 2, depth = Math.min(1, d.v * .75 + z * .35 + lift * .8);
-        const rad = .5 + depth * 1.25, a = (.22 + depth * .78) * TH.dotA;
+        const rad = (.5 + depth * 1.25) * scale, a = (.22 + depth * .78) * opacity;
         const c = dotColor(gx + d.bx, gy + d.by, GW, GH, t, depth, lift);
         ctx.fillStyle = `rgba(${c},${Math.min(1, a)})`;
-        const x = d.bx + d.ox, y = d.by + d.oy;
+        const x = d.bx + d.ox * scale, y = d.by + d.oy * scale;
         if (rad < 1.05) ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
         else { ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.283); ctx.fill(); }
       }

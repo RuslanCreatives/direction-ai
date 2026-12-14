@@ -12,9 +12,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./site.css?v=menu-center-20261213">
+<link rel="stylesheet" href="./site.css?v=icons-20261214">
 <script src="./site.js?v=solutions-20261213" defer></script>
-<noscript><style>.reveal{opacity:1;transform:none}#form .fields{display:none}</style></noscript>
+<noscript><style>
+  .reveal{opacity:1;transform:none}
+  #form .fields,.project-art{display:none}
+  .project-intro{display:block}
+</style></noscript>
 </head>
 <body>
 
@@ -303,137 +307,90 @@
 </section>
 
 <!-- ================= PROCESS ================= -->
-<section class="sec proc-sec" id="process">
+<section class="sec project-stages" id="process" aria-labelledby="stages-title">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="project-intro">
       <div class="idx mono reveal">03 / Как&nbsp;мы работаем</div>
-      <div>
-        <h2 class="reveal">Сначала цифры, <em>потом внедрение</em></h2>
-        <p class="reveal d1">Не&nbsp;продаём «ИИ ради&nbsp;ИИ». Каждое решение проходит проверку на&nbsp;одной реальной задаче — и&nbsp;вы видите результат до&nbsp;того, как&nbsp;масштабировать.</p>
-      </div>
-    </div>
-
-    <div class="proc">
-      <div class="proc-line"></div>
-      <div class="step reveal">
-        <div class="node mono">01</div>
-        <h3>Аудит</h3>
-        <p>Выясняем, что&nbsp;мешает вашей команде и&nbsp;почему. Когда&nbsp;причина понятна, предлагаем решение.</p>
-        <div class="out"><b>Результат</b>Карта процессов и&nbsp;список задач, где&nbsp;ИИ даст эффект</div>
-      </div>
-      <div class="step reveal d1">
-        <div class="node mono">02</div>
-        <h3>Пилот</h3>
-        <p>Проверяем решение на&nbsp;одной задаче и&nbsp;сравниваем время до&nbsp;и&nbsp;после. Вы решаете, стоит ли его внедрять.</p>
-        <div class="out"><b>Результат</b>Замер «до&nbsp;/ после» и&nbsp;расчёт экономии</div>
-      </div>
-      <div class="step reveal d2">
-        <div class="node mono">03</div>
-        <h3>Внедрение</h3>
-        <p>Встраиваем решение в&nbsp;ваши системы, обучаем команду и&nbsp;следим за&nbsp;качеством после&nbsp;запуска.</p>
-        <div class="out"><b>Результат</b>Работающий процесс и&nbsp;метрики качества</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PRINCIPLES ================= -->
-<section class="sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="idx mono reveal">04 / Принципы</div>
-      <div><h2 class="reveal">Как&nbsp;мы <em>считаем пользу</em></h2></div>
-    </div>
-    <div class="princ">
-      <div class="pr reveal"><span class="mono">t<span>₀</span> → t<span>₁</span></span><p>Замеряем время на&nbsp;задачу до&nbsp;запуска и&nbsp;после. Это главная метрика пилота.</p></div>
-      <div class="pr reveal d1"><span class="mono">1<span>×</span>задача</span><p>Начинаем с&nbsp;одного процесса, а&nbsp;не&nbsp;с&nbsp;«цифровой трансформации» всего бизнеса.</p></div>
-      <div class="pr reveal d2"><span class="mono">human<span>+</span>AI</span><p>Человек проверяет спорные ответы модели — качество не&nbsp;падает ради&nbsp;скорости.</p></div>
-      <div class="pr reveal d3"><span class="mono">your<span>/</span>data</span><p>Работаем внутри&nbsp;ваших систем и&nbsp;с&nbsp;вашими требованиями к&nbsp;безопасности данных.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PROJECT STAGES ================= -->
-<section hidden class="sec project-stages" id="project-stages" aria-labelledby="stages-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="idx mono reveal">05 / Этапы проекта</div>
       <h2 class="reveal" id="stages-title">Сначала разберёмся <em>в&nbsp;вашем бизнесе</em></h2>
+      <div class="project-art" aria-hidden="true">
+        <canvas class="project-ribbon shape-dots"></canvas>
+      </div>
     </div>
-    <ol class="project-flow reveal" role="list">
-      <li>
-        <div class="np-mark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="13.5" r="9.5"/><path d="m20.5 20.5 7 7M9 16v-3m4.5 3V9m4.5 7v-5"/></svg></div>
-        <span class="np-index mono">01</span>
-        <h3>Бизнес-анализ</h3>
-        <p>Уточняем цели бизнеса, изучаем процесс с&nbsp;сотрудниками и&nbsp;фиксируем текущие показатели.</p>
-      </li>
-      <li>
-        <div class="np-mark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="3" width="12" height="8" rx="2"/><path d="M16 11v5M7 21v-5h18v5"/><rect x="2" y="21" width="10" height="7" rx="2"/><rect x="20" y="21" width="10" height="7" rx="2"/></svg></div>
-        <span class="np-index mono">02</span>
-        <h3>Проектирование</h3>
-        <p>Проектируем будущий процесс и&nbsp;архитектуру системы. Согласуем критерии приёмки.</p>
-      </li>
-      <li>
-        <div class="np-mark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="3"/><path d="M3 11h26M7 8h.1M11 8h.1M12 16l-3 3 3 3m8-6 3 3-3 3m-3-7-2 8"/></svg></div>
-        <span class="np-index mono">03</span>
-        <h3>Разработка</h3>
-        <p>Создаём и&nbsp;тестируем решение. Показываем рабочую версию и&nbsp;проводим пилот с&nbsp;вашей командой.</p>
-      </li>
-      <li>
-        <div class="np-mark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22v4a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-4M16 21V4m-7 7 7-7 7 7"/></svg></div>
-        <span class="np-index mono">04</span>
-        <h3>Внедрение</h3>
-        <p>Настраиваем интеграции и&nbsp;доступ, обучаем сотрудников и&nbsp;запускаем систему.</p>
-      </li>
-      <li>
-        <div class="np-mark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v23h24M8 20l6-7 5 4 9-10m-7 0h7v7"/></svg></div>
-        <span class="np-index mono">05</span>
-        <h3>Оценка результата</h3>
-        <p>Сравниваем показатели до&nbsp;и&nbsp;после&nbsp;запуска. Обсуждаем с&nbsp;вами итоги и&nbsp;следующие шаги.</p>
-      </li>
-    </ol>
-    <div class="project-docs reveal">
-      <article>
-        <h3><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M10 10h8m-8 5h5m-5 5h2m5 3 9-9 3 3-9 9-4 1z"/></svg>Условия работы</h3>
-        <p>Согласуем объём работ, сроки и&nbsp;стоимость. Можем работать по&nbsp;договору или&nbsp;без&nbsp;отдельного договора.</p>
-      </article>
-      <article>
-        <h3><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 25V8a2 2 0 0 1 2-2h8l3 4h11a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 13h26"/></svg>Проектная документация</h3>
-        <p>Готовим ТЗ, план проекта и&nbsp;протоколы приёмки. Работаем и&nbsp;с&nbsp;вашей документацией.</p>
-      </article>
-      <article>
-        <h3><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8C12 5 7 5 3 6v20c4-1 9-1 13 2 4-3 9-3 13-2V6c-4-1-9-1-13 2Zm0 0v20M7 11l5 1m-5 4 5 1m8-5 5-1m-5 6 5-1"/></svg>Продуктовая документация</h3>
-        <p>Описываем требования к&nbsp;продукту и&nbsp;сценарии использования. Обновляем инструкции.</p>
-      </article>
+    <div class="project-content reveal">
+      <ol class="project-flow" role="list">
+        <li data-stage="analysis">
+          <span class="mono" aria-hidden="true">01</span>
+          <h3>Бизнес-анализ</h3>
+          <p>Уточняем цели бизнеса, изучаем процесс с&nbsp;сотрудниками и&nbsp;фиксируем текущие показатели.</p>
+        </li>
+        <li data-stage="design">
+          <span class="mono" aria-hidden="true">02</span>
+          <h3>Проектирование</h3>
+          <p>Проектируем будущий процесс и&nbsp;архитектуру системы. Согласуем критерии приёмки.</p>
+        </li>
+        <li data-stage="development">
+          <span class="mono" aria-hidden="true">03</span>
+          <h3>Разработка</h3>
+          <p>Создаём и&nbsp;тестируем решение. Показываем рабочую версию и&nbsp;проводим пилот с&nbsp;вашей командой.</p>
+        </li>
+        <li data-stage="deployment">
+          <span class="mono" aria-hidden="true">04</span>
+          <h3>Внедрение</h3>
+          <p>Настраиваем интеграции и&nbsp;доступ, обучаем сотрудников и&nbsp;запускаем систему.</p>
+        </li>
+        <li data-stage="results">
+          <span class="mono" aria-hidden="true">05</span>
+          <h3>Оценка результата</h3>
+          <p>Сравниваем показатели до&nbsp;и&nbsp;после&nbsp;запуска. Обсуждаем с&nbsp;вами итоги и&nbsp;следующие шаги.</p>
+        </li>
+      </ol>
+      <details class="project-docs">
+        <summary>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"/></svg>
+          Условия работы и&nbsp;документация
+        </summary>
+        <article>
+          <h3>Условия работы</h3>
+          <p>Согласуем объём работ, сроки и&nbsp;стоимость. Можем работать по&nbsp;договору или&nbsp;без&nbsp;отдельного договора.</p>
+        </article>
+        <article>
+          <h3>Проектная документация</h3>
+          <p>Готовим ТЗ, план проекта и&nbsp;протоколы приёмки. Работаем и&nbsp;с&nbsp;вашей документацией.</p>
+        </article>
+        <article>
+          <h3>Продуктовая документация</h3>
+          <p>Описываем требования к&nbsp;продукту и&nbsp;сценарии использования. Обновляем инструкции.</p>
+        </article>
+      </details>
     </div>
   </div>
 </section>
 
 <!-- ================= COOPERATION ================= -->
-<section hidden class="sec cooperation" id="cooperation" aria-labelledby="cooperation-title">
+<section class="sec cooperation" id="principles" aria-labelledby="cooperation-title">
   <div class="wrap">
     <div class="sec-head">
-      <div class="idx mono reveal">06 / Сотрудничество</div>
+      <div class="idx mono reveal">04 / Сотрудничество</div>
       <h2 class="reveal" id="cooperation-title">Наши <em>принципы</em></h2>
     </div>
-    <div class="princ cooperation-list">
-      <article class="pr reveal">
-        <canvas class="shape-dots" data-shape="savings" aria-hidden="true"></canvas>
+    <div class="cooperation-list reveal">
+      <article class="pr">
+        <span class="pr-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M10 17V7h3a3 3 0 0 1 0 6H8m0 2h5"/></svg></span>
         <h3>Экономическая польза</h3>
         <p>Сравниваем затраты на&nbsp;разработку и&nbsp;поддержку с&nbsp;ожидаемой экономией. Если&nbsp;задачу проще решить без&nbsp;ИИ, предложим такой вариант.</p>
       </article>
-      <article class="pr reveal">
-        <canvas class="shape-dots" data-shape="controls" aria-hidden="true"></canvas>
+      <article class="pr">
+        <span class="pr-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></span>
         <h3>Контроль над&nbsp;ИИ</h3>
         <p>Вы определяете, какие действия ИИ выполняет сам, а&nbsp;для&nbsp;каких нужно подтверждение сотрудника.</p>
       </article>
-      <article class="pr reveal">
-        <canvas class="shape-dots" data-shape="shield" aria-hidden="true"></canvas>
+      <article class="pr">
+        <span class="pr-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 20 6v5c0 5-3 8-8 10.5C7 19 4 16 4 11V6z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/></svg></span>
         <h3>Защита данных</h3>
         <p>Помогаем разработать политику работы с&nbsp;данными. Определяем, что&nbsp;можно передавать ИИ, где&nbsp;хранить данные и&nbsp;кому давать доступ.</p>
       </article>
-      <article class="pr reveal">
-        <canvas class="shape-dots" data-shape="choice" aria-hidden="true"></canvas>
+      <article class="pr">
+        <span class="pr-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21v-5c0-3-1-4-3-6L3 4m0 6V4h6m3 12c0-3 1-4 3-6l6-6m-6 0h6v6"/></svg></span>
         <h3>Выбор подрядчика</h3>
         <p>Заранее согласуем условия передачи кода и&nbsp;документации. Вы сможете развивать систему сами или&nbsp;с&nbsp;другой командой.</p>
       </article>
@@ -508,7 +465,7 @@
   </div>
 </footer>
 
-<script src="/home.js?v=20261214"></script>
+<script src="/home.js?v=stage-wave-20261214"></script>
 <script src="/contact.js?v=20261213"></script>
 </body>
 </html>
