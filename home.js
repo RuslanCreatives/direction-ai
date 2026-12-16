@@ -511,6 +511,7 @@ document.querySelectorAll('#heroNet, #ctaNet').forEach(canvas => {
 
 /* ---------- cluster: chaos -> structure ---------- */
 (function cluster() {
+  if (!document.querySelector('#cluster')) return;
   const c = document.getElementById('cluster'), ctx = c.getContext('2d');
   const cats = [
     {name:'Обувь'}, {name:'Одежда'}, {name:'Электроника'}, {name:'Дом и сад'}
@@ -576,6 +577,7 @@ document.querySelectorAll('#heroNet, #ctaNet').forEach(canvas => {
 
 /* ---------- labeling demo ---------- */
 (function demo() {
+  if (!document.querySelector('.console')) return;
   const items = [
     {raw:'Кроссовки муж NIKE Air Zoom черн. р.42 сетка', conf:.97, attrs:[['Категория','Обувь / Кроссовки'],['Бренд','Nike'],['Пол','Мужской'],['Цвет','Чёрный'],['Размер','42'],['Материал','Текстиль']]},
     {raw:'Платье миди жен. зел. хлопок 100% р-р 46', conf:.95, attrs:[['Категория','Одежда / Платья'],['Пол','Женский'],['Длина','Миди'],['Цвет','Зелёный'],['Материал','Хлопок'],['Размер','46 (RU)']]},
@@ -614,6 +616,7 @@ document.querySelectorAll('#heroNet, #ctaNet').forEach(canvas => {
 
 /* ---------- search compare ---------- */
 (function search() {
+  if (!document.querySelector('.search')) return;
   const q = document.getElementById('q'), box = document.querySelector('.search');
   const bad = box.querySelectorAll('[data-g="1"]'), good = box.querySelectorAll('[data-g="2"]');
   const cb = document.getElementById('cntBad'), cg = document.getElementById('cntGood');

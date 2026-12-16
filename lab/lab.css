@@ -1,0 +1,17 @@
+.hero{min-height:76svh;padding-block:130px 88px}
+.lab-projects{scroll-margin-top:84px;padding-block:32px clamp(64px,8vw,112px)}
+.lab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px;align-items:start}
+.lab-card{overflow:hidden;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);cursor:pointer;box-shadow:var(--card-shadow);transition:box-shadow .25s,border-color .25s}
+.lab-card:hover{border-color:var(--line2);box-shadow:0 12px 32px -10px var(--line2)}
+.lab-card img{display:block;width:100%;height:auto}
+.lab-card div{padding:clamp(20px,3vw,36px)}
+.lab-card .mono{font-size:13px;color:var(--muted)}
+.lab-card h3{font-size:clamp(26px,3vw,40px);margin-top:14px;font-weight:500;line-height:1.15;letter-spacing:-.03em}
+.lab-card p{margin:14px 0 0;color:var(--muted);line-height:1.6}
+.lab-card .case-link{display:inline-block;margin-top:20px}
+.lab-card:hover .case-link{text-decoration-color:currentColor}
+@media(max-width:800px){
+  .lab-grid{grid-template-columns:1fr;gap:28px}
+  .hero{padding-block:112px 64px}
+  .hero-cta .btn{flex:none;padding-inline:14px;font-size:15px}
+}
