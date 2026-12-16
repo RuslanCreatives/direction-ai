@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./site.css?v=mobile-process-20261214-2">
+<link rel="stylesheet" href="./site.css?v=cases-20261216">
 <script src="./site.js?v=solutions-20261213" defer></script>
 <noscript><style>
   .reveal{opacity:1;transform:none}
@@ -158,80 +158,49 @@
         <p class="reveal d1">Каждый проект начинается с&nbsp;замера «до», поэтому&nbsp;о&nbsp;результате мы говорим цифрами.</p>
       </div>
     </div>
-  </div>
-
-  <div class="cases-bleed reveal">
-    <div class="cases-track" id="casesTrack" tabindex="0" role="region" aria-roledescription="карусель" aria-label="Кейсы студии">
-
-      <article class="case" aria-roledescription="слайд" aria-label="1 из 5">
-        <div class="case-top">
-          <div class="case-logo"><img class="lockup lg-aik th-light" src="./logos/aikbank-light.png" alt="AikBank" width="154" height="26"><img class="lockup lg-aik th-dark" src="./logos/aikbank-dark.png" alt="AikBank" width="154" height="26"></div>
-          <div class="case-tags"><span>Банк</span><span>Колл-центр</span><span>Маршрутизация</span></div>
+    <div class="case-grid reveal">
+      <a class="case-card" href="/cases/aikbank/">
+        <div class="case-cover" style="background:#266eff">
+          <img src="./logos/aikbank-light.png" alt="AikBank">
         </div>
-        <h3>Подбор оператора для&nbsp;звонка в&nbsp;контакт-центр</h3>
-        <p class="case-desc">Сделали систему, которая определяет запрос клиента и&nbsp;соединяет его с&nbsp;оператором, лучше других решающим такие задачи.</p>
-        <div class="case-stats"><div class="stat"><b>68→72%</b><span>клиентов сохранили вклад после&nbsp;звонка</span></div><div class="stat"><b>+40</b><span>вкладов на&nbsp;каждую тысячу клиентов</span></div></div>
-        <a href="/cases/aikbank/" class="case-link">Посмотреть кейс</a>
-      </article>
-
-      <article class="case" aria-roledescription="слайд" aria-label="2 из 5">
-        <div class="case-top">
-          <div class="case-logo brand-atlas"><img class="lockup" src="./logos/atlas.svg" alt="Атлас" width="141" height="36"></div>
-          <div class="case-tags"><span>Поддержка</span><span>RAG</span><span>Граф знаний</span></div>
+        <h3>Подбор оператора для звонка в банк</h3>
+        <p>Система определяет цель звонка и выбирает оператора, который лучше справляется с такими запросами.</p>
+        <div class="tg"><span>Банк</span><span>Колл-центр</span><span>Маршрутизация</span></div>
+        <div class="case-results">
+          <div><b>68 → 72%</b><span>доля клиентов, сохранивших вклад</span></div>
+          <div><b>+40</b><span>вкладов на каждую тысячу клиентов</span></div>
         </div>
-        <h3>Поиск по&nbsp;истории обращений в&nbsp;поддержку</h3>
-        <p class="case-desc">Собрали граф знаний из&nbsp;истории тикетов и&nbsp;дали операторам ИИ-помощника, который находит похожие случаи и&nbsp;предлагает решение.</p>
-        <div class="case-stats"><div class="stat"><b>−28,6%</b><span>к&nbsp;медианному времени решения обращения</span></div><div class="stat"><b>+77,6%</b><span>к&nbsp;точности поиска похожих обращений</span></div></div>
-        <a href="/cases/atlas/" class="case-link">Посмотреть кейс</a>
-      </article>
-
-      <article class="case" aria-roledescription="слайд" aria-label="3 из 5">
-        <div class="case-top">
-          <div class="case-logo"><img class="lockup lg-podborka mono" src="./logos/podborka.svg" alt="Podborka" width="122" height="26"></div>
-          <div class="case-tags"><span>E-commerce</span><span>Разметка данных</span><span>Поиск</span></div>
+        <span class="case-link">Посмотреть кейс</span>
+      </a>
+      <a class="case-card" href="/cases/atlas/">
+        <div class="case-cover" style="background:#1a9fe0">
+          <img src="./logos/atlas.svg" alt="Атлас">
         </div>
-        <h3>Поиск по&nbsp;каталогу с&nbsp;разметкой и&nbsp;проверкой по&nbsp;фото</h3>
-        <p class="case-desc">Разметили карточки по&nbsp;описаниям, отзывам и&nbsp;фото, и&nbsp;первым в&nbsp;выдаче стало платье, которое просил покупатель.</p>
-        <div class="case-stats"><div class="stat"><b>798→98</b><span>карточек осталось после&nbsp;разметки</span></div><div class="stat"><b>1-е</b><span>место у&nbsp;нужного платья после&nbsp;проверки по&nbsp;фото</span></div></div>
-        <a href="/cases/podborka/" class="case-link">Посмотреть кейс</a>
-      </article>
-
-      <article class="case" aria-roledescription="слайд" aria-label="4 из 5">
-        <div class="case-top">
-          <div class="case-logo"><i class="di"></i>Логотип</div>
-          <div class="case-tags"><span>Финансы</span><span>Helpdesk</span><span>RAG</span></div>
+        <h3>ИИ-помощник для службы поддержки</h3>
+        <p>Помощник ищет похожие обращения в истории поддержки и подсказывает оператору, как решить проблему.</p>
+        <div class="tg"><span>Поддержка</span><span>RAG</span><span>Граф знаний</span></div>
+        <div class="case-results">
+          <div><b>−28,6%</b><span>медианное время решения обращения</span></div>
+          <div><b>+77,6%</b><span>точность поиска похожих обращений</span></div>
         </div>
-        <h3>Ассистент поддержки на&nbsp;базе знаний</h3>
-        <p class="case-desc">Отвечает клиентам по&nbsp;регламентам со&nbsp;ссылкой на&nbsp;источник, сложное передаёт оператору.</p>
-        <div class="case-stats"><div class="stat"><b>65%</b><span>обращений без&nbsp;оператора</span></div><div class="stat"><b>×3</b><span>быстрее первый ответ</span></div></div>
-        <a href="#" class="case-link" data-soon>Посмотреть кейс</a>
-      </article>
-
-      <article class="case" aria-roledescription="слайд" aria-label="5 из 5">
-        <div class="case-top">
-          <div class="case-logo"><i class="tr"></i>Логотип</div>
-          <div class="case-tags"><span>Ритейл</span><span>Аналитика</span><span>ИИ-агент</span></div>
+        <span class="case-link">Посмотреть кейс</span>
+      </a>
+      <a class="case-card" href="/cases/podborka/">
+        <div class="case-cover" style="background:#111111">
+          <img src="./logos/podborka.svg" alt="Podborka">
         </div>
-        <h3>Автоматизация еженедельной отчётности</h3>
-        <p class="case-desc">Агент выгружает данные из&nbsp;учёта и&nbsp;CRM и&nbsp;пишет сводку для&nbsp;руководителей.</p>
-        <div class="case-stats"><div class="stat"><b>160&nbsp;ч</b><span>в&nbsp;месяц освободилось у&nbsp;аналитиков</span></div><div class="stat"><b>15&nbsp;мин</b><span>вместо&nbsp;двух дней на&nbsp;отчёт</span></div></div>
-        <a href="#" class="case-link" data-soon>Посмотреть кейс</a>
-      </article>
-
+        <h3>Поиск одежды по описанию и фото</h3>
+        <p>Разметили каталог по фото, описаниям и отзывам. В тесте нужное платье попало на первое место в выдаче.</p>
+        <div class="tg"><span>E-commerce</span><span>Разметка данных</span><span>Поиск</span></div>
+        <div class="case-results">
+          <div><b>798 → 98</b><span>платьев в выборке после разметки</span></div>
+          <div><b>1-е</b><span>место в выдаче после проверки по фото</span></div>
+        </div>
+        <span class="case-link">Посмотреть кейс</span>
+      </a>
     </div>
   </div>
-
-  <div class="wrap">
-    <div class="cases-ctl reveal">
-      <div class="cases-num mono"><b id="casesCur">01</b> / 05</div>
-      <div class="cases-dots" id="casesDots"></div>
-      <div class="cases-arrows">
-        <button type="button" id="casesPrev" aria-label="Предыдущий кейс"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <button type="button" id="casesNext" aria-label="Следующий кейс"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-      </div>
-    </div>
-  </div>
-<div class="wrap" style="padding-top:2rem"><h3>Проектные сценарии студии</h3><p><a class="case-link" href="/cases/naumen/">Naumen Contact Center · Абонент звонит из-за подорожания тарифа. Кому передать звонок?</a></p><p><a class="case-link" href="/cases/bank-hlynov/">Банк «Хлынов» · Перенос отпуска. Нужно ли сначала согласовать даты с руководителем?</a></p></div></section>
+</section>
 
 <!-- ================= CATALOG ================= -->
 <!-- Блок сохранён. Для возврата перенесите id="catalog" с карточки на секцию и снимите hidden. -->
@@ -465,7 +434,7 @@
   </div>
 </footer>
 
-<script src="/home.js?v=stage-wave-20261214"></script>
+<script src="/home.js?v=cases-20261216"></script>
 <script src="/contact.js?v=20261213"></script>
 </body>
 </html>

@@ -307,17 +307,37 @@ h2 em{font-style:normal;color:var(--muted)}
 .note{font-size:11.5px;color:var(--dim)}
 @media(max-width:480px){.s-cols{grid-template-columns:1fr}}
 
-/* ---------- cases: слайдер ---------- */
+/* ---------- cases ---------- */
 /* Keep the host's legacy scenario list out of the page even before JS runs. */
 #cases > .wrap:has(> h3 + p > .case-link){display:none}
-.cases-bleed{position:relative}
-.cases-track{display:flex;gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;
-  padding:4px max(32px, calc((100% - var(--maxw)) / 2 + 32px)) 24px;scroll-padding-inline:max(32px, calc((100% - var(--maxw)) / 2 + 32px));cursor:grab}
-.cases-track::-webkit-scrollbar{display:none}
-.cases-track.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
-.cases-track.drag *{pointer-events:none}
-.case{flex:0 0 min(560px, 84%);scroll-snap-align:start;display:flex;flex-direction:column;min-height:460px;padding:32px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--case-bg);box-shadow:var(--card-shadow);transition:border-color .3s}
-.case:hover{border-color:var(--line2)}
+.case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.case-card{
+  --pad:clamp(20px,2vw,28px);
+  display:flex;flex-direction:column;overflow:hidden;padding:var(--pad);
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--card-shadow);transition:box-shadow .25s,border-color .25s;
+}
+.case-card:hover{border-color:var(--line2);box-shadow:0 12px 32px -10px var(--line2)}
+.case-cover{display:grid;place-items:center;aspect-ratio:400/208;margin:calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0}
+.case-cover img{width:48%;max-width:196px;height:auto;filter:brightness(0) invert(1)}
+.case-cover img[src$="atlas.svg"]{width:41%}
+.case-card h3{margin:26px 0 12px;font:500 clamp(23px,2.1vw,29px)/1.12 var(--font);letter-spacing:-.038em;text-wrap:balance}
+.case-card p{flex:1;color:var(--muted);font-size:15px;line-height:1.48;text-wrap:pretty}
+.case-card .tg{margin-bottom:22px}
+.case-results{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:22px 0;border-block:1px solid var(--line)}
+.case-results b{display:block;white-space:nowrap;letter-spacing:-.055em;font-size:clamp(26px,2.5vw,35px);font-weight:500;line-height:1.15}
+.case-results span{display:block;margin-top:6px;color:var(--muted);font-size:13px;line-height:1.35;text-wrap:pretty}
+.case-card .case-link{margin-top:20px;align-self:flex-start}
+.case-card:is(:hover,:focus-visible) .case-link{text-decoration-color:currentColor}
+@media(max-width:980px){
+  .case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .case-grid{grid-template-columns:1fr;max-width:480px;margin:auto}
+  .case-card h3{margin-top:22px;font-size:26px}
+  .case-results b{font-size:min(7.5vw,32px)}
+}
+
 .case-top{display:flex;justify-content:space-between;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-bottom:32px}
 .case-logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:-.01em;color:var(--text)}
 .case-logo i{width:22px;height:22px;background:currentColor;display:block;flex:none}
@@ -333,36 +353,14 @@ h2 em{font-style:normal;color:var(--muted)}
 :root:not([data-theme="light"]) .case-logo .mono,[data-theme="dark"] .case-logo .mono{filter:invert(1)}
 .case-tags{display:flex;gap:6px;flex-wrap:wrap}
 .case-tags span{font-size:13px;line-height:1;padding:7px 12px;border-radius:var(--r-pill);border:1px solid var(--tag-line);background:var(--tag-bg);color:var(--tag-fg);white-space:nowrap}
-.case h3{font-size:clamp(24px,2.2vw,30px);font-weight:var(--hw);letter-spacing:-.025em;line-height:1.15;margin-bottom:12px}
-.case-desc{color:var(--muted);font-size:16px;line-height:1.5}
-.case>.case-link{margin-top:20px;align-self:flex-start}
 .case-link,.sol-card-link{font-size:15px;font-weight:500;color:var(--text);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px;transition:text-decoration-color .3s,color .3s}
 .case-link:hover,.sol-card-link:hover{text-decoration-color:currentColor}
 .case-stats{margin-top:auto;padding-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .stat{padding:20px 20px 18px;border-radius:calc(var(--r-card) - 4px);background:var(--tile-bg);color:var(--tile-fg)}
 .stat b{display:block;font-size:clamp(36px,3.4vw,48px);font-weight:600;letter-spacing:-.04em;line-height:1;margin-bottom:10px;white-space:nowrap}
 .stat span{display:block;font-size:14.5px;line-height:1.35;color:var(--tile-sub)}
-/* управление */
-.cases-ctl{display:flex;align-items:center;gap:24px;margin-top:12px}
-.cases-num{font-size:13px;color:var(--dim);min-width:64px}
-.cases-num b{color:var(--text);font-weight:500}
-.cases-dots{flex:1;display:flex;gap:6px}
-.cases-dots button{flex:1;height:22px;padding:0;border:0;background:none;cursor:pointer;position:relative}
-.cases-dots button::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:var(--line2);border-radius:2px;transition:background .3s}
-.cases-dots button[aria-current="true"]::before{background:var(--text)}
-.cases-dots button:hover::before{background:var(--dim)}
-.cases-dots button[aria-current="true"]:hover::before{background:var(--text)}
-.cases-arrows{display:flex;gap:8px}
-.cases-arrows button{width:48px;height:48px;display:grid;place-items:center;border-radius:var(--r-pill);border:1px solid var(--line2);background:var(--ghost-bg);color:var(--text);cursor:pointer;transition:border-color .3s,background .3s,opacity .3s}
-.cases-arrows button:hover{border-color:var(--ghost-line-h);background:var(--ghost-bg-h)}
-.cases-arrows button:disabled{opacity:.35;cursor:default}
-@media(max-width:900px){
-  .case{flex-basis:86%;min-height:420px;padding:24px 20px 20px}
-  .case-top{margin-bottom:24px}
-  .cases-track{padding-inline:16px;scroll-padding-inline:16px;gap:12px}
-  .cases-arrows button{width:42px;height:42px}
-}
-@media(max-width:640px){.cases-num{display:none}.stat{padding:16px 14px 14px}.stat b{font-size:32px}.stat span{font-size:13.5px}}
+@media(max-width:900px){.case-top{margin-bottom:24px}}
+@media(max-width:640px){.stat{padding:16px 14px 14px}.stat b{font-size:32px}.stat span{font-size:13.5px}}
 
 /* ---------- solutions grid ---------- */
 .sol{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;box-shadow:var(--card-shadow)}
@@ -375,8 +373,8 @@ h2 em{font-style:normal;color:var(--muted)}
 .sol .num{position:absolute;top:34px;right:30px;font-size:12px;color:var(--dim)}
 .sol h3{font-size:21px;font-weight:500;letter-spacing:-.015em;margin:26px 0 10px}
 .sol p{color:var(--muted);font-size:15px}
-.sol .tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
-.sol .tg span,
+.case-card .tg,.sol .tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.case-card .tg span,.sol .tg span,
 [data-theme="light"] .case .case-tags span{line-height:inherit;background:transparent;font-size:11px;font-family:"JetBrains Mono",monospace;color:var(--muted);border:1px solid var(--line);border-radius:calc(var(--r-sm) * .6);padding:3px 7px}
 [data-theme="light"] .case .case-tags span{font-size:14px;padding:5px 10px}
 @media(max-width:980px){.sol{grid-template-columns:1fr 1fr}}
