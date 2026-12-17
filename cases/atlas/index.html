@@ -3,74 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Кейс «Атлас»: поиск по прошлым обращениям — Neurales</title>
-<link rel="icon" href="/favicon.png?v=neurales" type="image/png" sizes="32x32">
-<link rel="icon" href="/favicon.svg?v=neurales" type="image/svg+xml" sizes="any">
-<link rel="icon" href="/favicon-dark.png?v=neurales" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=neurales">
-<meta name="description" content="Как граф знаний из истории тикетов и ИИ-помощник сократили медианное время решения обращений на 28,6%.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=icons-20261214">
-<script src="/site.js?v=solutions-20261213" defer></script>
-<style>
-.cp{padding:128px 0 40px}
-.cp-back{display:inline-block;font-size:13px;color:var(--muted);margin-bottom:40px;transition:color .2s}
-.cp-back:hover{color:var(--text)}
-.cp-head{max-width:920px}
-.cp-head .case-logo .lockup{height:38px}
-.cp-head .case-top{justify-content:flex-start;gap:16px 24px;margin-bottom:28px}
-.cp h1{font-size:clamp(34px,4.6vw,64px);line-height:1.05;max-width:none;margin-bottom:24px}
-.cp-lead{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:40em}
-.cp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:56px 0 24px}
-.cp-stats .stat{padding:24px 22px 22px}
-.cp-sec{display:grid;grid-template-columns:260px 1fr;gap:32px;padding:72px 0;border-bottom:1px solid var(--line)}
-.cp-sec:last-of-type{border-bottom:0}
-.cp-sec{align-items:start}
-.cp-sec>*{min-width:0}
-.cp-sec .idx{position:sticky;top:104px;padding-top:6px}
-.cp-text{max-width:760px}
-.cp-text>p{font-size:18px;line-height:1.6;color:var(--muted);margin-bottom:18px}
-.cp-text>p.cp-goal{color:var(--text);font-size:20px;line-height:1.45;font-weight:500;margin-top:28px;padding-left:20px;border-left:2px solid var(--text)}
-.cp-steps{list-style:none;counter-reset:st;margin-top:28px;display:grid;gap:0}
-.cp-steps>li{counter-increment:st;position:relative;padding:24px 0 24px 64px;border-top:1px solid var(--line)}
-.cp-steps>li::before{content:counter(st,decimal-leading-zero);position:absolute;left:0;top:26px;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--dim)}
-.cp-steps h3,.cp-h3{font-size:22px;font-weight:var(--hw);letter-spacing:-.02em;line-height:1.25;margin-bottom:10px}
-.cp-h3{margin:8px 0 12px}
-.cp-h3+p{font-size:17px;color:var(--muted)}
-.cp-steps p,.cp-steps ul{font-size:17px;line-height:1.6;color:var(--muted)}
-.cp-steps ul{list-style:none;display:grid;gap:10px}
-.cp-steps ul li{position:relative;padding-left:20px}
-.cp-steps ul li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:1px;background:var(--dim)}
-.cp-table-wrap{overflow-x:auto;margin:24px 0 12px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card-bg);box-shadow:var(--card-shadow)}
-.cp-table{width:100%;border-collapse:collapse;font-size:16px;min-width:560px}
-.cp-table td:first-child{min-width:180px}
-.cp-table th,.cp-table td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--line)}
-.cp-table tr:last-child td{border-bottom:0}
-.cp-table th{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);font-family:"JetBrains Mono",monospace}
-.cp-table td{color:var(--muted);font-variant-numeric:tabular-nums}
-.cp-table td:first-child{color:var(--text)}
-.cp-table td:nth-child(n+2),.cp-table th:nth-child(n+2){text-align:right;white-space:nowrap}
-.cp-table td:last-child{color:var(--text);font-weight:600}
-.cp-src{font-size:13.5px!important;color:var(--dim)!important;margin-bottom:48px!important}
-.cp-src a{text-decoration:underline;text-underline-offset:3px}
-.cp-src a:hover{color:var(--text)}
-.cp-cta{margin:40px 0 80px;padding:56px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--case-bg);box-shadow:var(--card-shadow)}
-.cp-cta h2{max-width:16em;margin-bottom:32px;font-size:clamp(28px,3.4vw,44px)}
-.cp-cta-btns{display:flex;gap:12px;flex-wrap:wrap}
-@media(max-width:900px){.cp-stats{grid-template-columns:1fr 1fr}.cp-sec{grid-template-columns:minmax(0,1fr);gap:18px;padding:52px 0}.cp-steps>li{padding-left:44px}.cp-sec .idx{position:static}}
-@media(max-width:640px){.cp{padding-top:100px}.cp-cta{padding:28px 20px}.cp-cta-btns .btn{flex:1;justify-content:center}.cp-text>p{font-size:17px}}
-</style>
+<title>Как ускорить работу поддержки · «Атлас» · Neurales</title>
+<link rel="icon" href="../../favicon.png?v=neurales" type="image/png" sizes="32x32">
+<link rel="icon" href="../../favicon.svg?v=neurales" type="image/svg+xml" sizes="any">
+<link rel="icon" href="../../favicon-dark.png?v=neurales" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=neurales">
+<meta name="description" content="Как ИИ-помощник «Атласа» находит решения в архиве поддержки и связанных служебных заметках.">
+<meta name="color-scheme" content="only light">
+<link rel="stylesheet" href="../../site.css?v=cases-20261216">
+<link rel="stylesheet" href="../../solutions/ai-agents/agents.css?v=menu-icons">
+<link rel="stylesheet" href="./atlas.css?v=case-6">
+<script src="../../site.js?v=solutions-20261213" defer></script>
+<link rel="stylesheet" href="../case-tags.css?v=20261217">
 </head>
-<body>
-
-<!-- ================= NAV ================= -->
+<body id="top" data-theme="light">
 <header class="nav" id="nav">
   <div class="wrap">
     <a href="/" class="logo">
-      <img class="logo-on-light" src="/logos/neurales.svg" width="155" height="26" alt="Neurales">
-      <img class="logo-on-dark" src="/logos/neurales-light.svg" width="155" height="26" alt="Neurales">
+      <img src="../../logos/neurales.svg" width="155" height="26" alt="Neurales">
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
       <a href="/#solutions" data-nav-dropdown="solutions">Решения</a>
@@ -91,102 +41,108 @@
 
     <header class="cp-head">
       <div class="case-top">
-        <div class="case-logo brand-atlas"><img class="lockup" src="/logos/atlas.svg" alt="Атлас" width="141" height="36"></div>
-        <div class="case-tags"><span>Поддержка</span><span>RAG</span><span>Граф знаний</span></div>
+        <div class="case-logo brand-atlas"><img class="lockup" src="../../logos/atlas.svg" alt="Атлас" width="141" height="36"></div>
+        <div class="tg"><span>Поддержка</span><span>RAG</span><span>Граф знаний</span></div>
       </div>
-      <h1>Поиск по&nbsp;прошлым обращениям, после&nbsp;которого <span class="grad">поддержка решает вопросы быстрее</span></h1>
-      <p class="cp-lead">Собрали граф знаний из&nbsp;истории тикетов и&nbsp;дали операторам ИИ-помощника, который находит похожие случаи и&nbsp;предлагает решение.</p>
+      <h1>Как ускорить работу поддержки, <span class="intro-accent">когда похожую проблему уже решали</span></h1>
+      <p class="cp-lead lead">Создали ИИ‑помощника для операторов поддержки «Атласа». По вопросу клиента он находит похожий случай и подсказывает оператору, что помогло в прошлый раз.</p>
+      <nav class="cp-nav" aria-label="Разделы кейса">
+        <a href="#task">Задача</a>
+        <a href="#solution">Решение</a>
+        <a href="#result">Результат</a>
+      </nav>
     </header>
 
-    <div class="cp-stats">
-      <div class="stat"><b>−28,6%</b><span>медианное время решения обращения</span></div>
-      <div class="stat"><b>−62%</b><span>среднее время решения</span></div>
-      <div class="stat"><b>+77,6%</b><span>точность поиска похожих обращений</span></div>
-      <div class="stat"><b>100%</b><span>нужный тикет в&nbsp;первой тройке</span></div>
-    </div>
+    <figure class="outcomes" aria-label="Сравнения из исследования LinkedIn">
+      <div class="pairs">
+      <div><b>Поиск по фрагментам → поиск по графу</b>
+      <div class="values">
+          <div class="stat paper"><b>40% → 86%</b><span>случаев, когда поиск показывал нужное обращение первым</span></div>
+          <div class="stat paper"><b>64% → 100%</b><span>запросов с нужным обращением в первой тройке</span></div>
+        </div></div>
+      <div><b>Работа вручную → с ИИ‑помощником</b>
+      <div class="values">
+          <div class="stat paper"><b>7 ч → 5 ч</b><span>медианное время решения</span></div>
+          <div class="stat paper"><b>40 ч → 15 ч</b><span>среднее время решения</span></div>
+        </div></div>
+      </div>
+    </figure>
 
-    <section class="cp-sec">
+    <section class="cp-sec solution-section" id="task">
       <div class="idx mono">01 / Задача</div>
-      <div class="cp-text">
-        <p>Операторам поддержки «Атласа» чаще всего помогает опыт прошлых обращений: похожую проблему кто-то уже решал. Но&nbsp;найти её&nbsp;в&nbsp;архиве было трудно. Тикеты написаны по-разному, а&nbsp;решение может лежать в&nbsp;связанном обращении, о&nbsp;котором оператор не&nbsp;знает.</p>
-        <p>Первая версия ИИ-помощника работала по&nbsp;стандартной схеме RAG. Каждый тикет воспринимался как&nbsp;простой текст и&nbsp;нарезался на&nbsp;куски фиксированной длины. Так&nbsp;терялись структура тикета и&nbsp;связи между&nbsp;тикетами. Кроме&nbsp;того, нарезка могла отделить описание проблемы от&nbsp;решения, и&nbsp;ответы получались неполными.</p>
-        <p class="cp-goal">Нужно было сделать так, чтобы&nbsp;помощник находил правильное обращение и&nbsp;приводил решение целиком.</p>
+      <div class="cp-text solution-copy">
+        <h2 class="story-title">Похожее обращение нашлось. А где решение?</h2>
+        <p>Когда клиент пишет в поддержку «Атласа», ему отвечает оператор. ИИ‑помощник ищет в архиве, как коллеги решали похожую проблему. Посмотрим на примере со счётом.</p>
+        <figure><div class="mono example-title">Клиент не может найти счёт</div>
+        <div class="row"><div class="cell paper"><b>Сегодня клиент пишет в поддержку</b>«Хочу оплатить счёт за май. В личном кабинете вижу только апрельский. Где майский?»</div><div class="cell paper"><b>В архиве есть похожий вопрос</b>«Открываю документы за май, а там пусто. Как скачать счёт?»</div></div>
+        <figcaption>В прошлый раз оператор оставил в переписке ссылку на служебную заметку. Именно в ней он описал, как клиенту удалось найти счёт.</figcaption></figure>
+        <p>В первой версии ИИ‑помощник искал ответ по отдельным фрагментам переписки. Так он мог найти вопрос о счёте и пропустить решение по ссылке.</p>
       </div>
     </section>
 
-    <section class="cp-sec">
+    <section class="cp-sec solution-section" id="solution">
       <div class="idx mono">02 / Решение</div>
-      <div class="cp-text">
-        <p>Мы изменили то, как&nbsp;хранятся и&nbsp;ищутся данные. Модель осталась прежней.</p>
-        <ol class="cp-steps">
-          <li><h3>Граф знаний вместо&nbsp;нарезки</h3><p>Каждый тикет превратили в&nbsp;дерево, где&nbsp;узлы&nbsp;— это разделы: краткое описание, подробное описание, приоритет и&nbsp;так&nbsp;далее. Затем тикеты связали друг с&nbsp;другом в&nbsp;общий граф. Благодаря&nbsp;этому описание проблемы и&nbsp;решение остаются вместе.</p></li>
-          <li><h3>Два типа связей</h3><p>Явные связи берутся из&nbsp;полей самого тикета. Неявные определяются по&nbsp;схожести заголовков: если&nbsp;эмбеддинги близки выше порога, тикеты считаются связанными.</p></li>
-          <li><h3>Разбор тикетов</h3><p>Для&nbsp;типовых полей использовались простые правила, а&nbsp;остальной текст разбирала LLM по&nbsp;заранее заданному шаблону. Эмбеддинги считались для&nbsp;текстовых разделов и&nbsp;сохранялись в&nbsp;векторной базе.</p></li>
-          <li><h3>Как&nbsp;отвечает система</h3>
-            <ul>
-              <li>LLM разбирает вопрос оператора на&nbsp;сущности и&nbsp;намерение, например «найти решение».</li>
-              <li>Система находит наиболее подходящие тикеты, сравнивая значения из&nbsp;вопроса с&nbsp;соответствующими разделами. Совпадение сразу по&nbsp;нескольким признакам считается признаком релевантности.</li>
-              <li>Затем LLM формирует запрос к&nbsp;графу, достаёт нужные данные и&nbsp;на&nbsp;их&nbsp;основе пишет ответ.</li>
-              <li>Если&nbsp;запрос к&nbsp;графу не&nbsp;сработал, система возвращается к&nbsp;обычному текстовому поиску.</li>
-            </ul>
-          </li>
-        </ol>
+      <div class="cp-text solution-copy">
+        <h2 class="story-title">Научили ИИ‑помощника находить решение по ссылке из переписки</h2>
+        <p>Мы собрали граф знаний из архива поддержки. Для каждого обращения сохранили переписку и указали, к каким записям ведут ссылки в ней.</p>
+        <figure class="net"><svg class="wide" viewBox="0 0 700 278" role="img" aria-label="Новый вопрос похож на обращение из архива. В архивном обращении есть ссылка на служебную заметку."><line x1="98" y1="155" x2="45" y2="76" stroke="var(--line2)" stroke-width="1.25"/><line x1="45" y1="76" x2="22" y2="32" stroke="var(--line2)" stroke-width="1.25"/><line x1="45" y1="76" x2="112" y2="24" stroke="var(--line2)" stroke-width="1.25"/><line x1="45" y1="76" x2="158" y2="58" stroke="var(--line2)" stroke-width="1.25"/><line x1="158" y1="58" x2="175" y2="116" stroke="var(--line2)" stroke-width="1.25"/><line x1="22" y1="32" x2="112" y2="24" stroke="var(--line2)" stroke-width="1.25"/><circle cx="45" cy="76" r="5" fill="var(--dim)"/><circle cx="22" cy="32" r="3" fill="var(--dim)"/><circle cx="112" cy="24" r="4" fill="var(--dim)"/><circle cx="158" cy="58" r="4" fill="var(--dim)"/><circle cx="175" cy="116" r="3" fill="var(--dim)"/><line x1="348" y1="100" x2="242" y2="185" stroke="var(--line2)" stroke-width="1.25"/><line x1="242" y1="185" x2="193" y2="211" stroke="var(--line2)" stroke-width="1.25"/><line x1="242" y1="185" x2="290" y2="246" stroke="var(--line2)" stroke-width="1.25"/><line x1="242" y1="185" x2="338" y2="196" stroke="var(--line2)" stroke-width="1.25"/><line x1="338" y1="196" x2="415" y2="240" stroke="var(--line2)" stroke-width="1.25"/><line x1="193" y1="211" x2="290" y2="246" stroke="var(--line2)" stroke-width="1.25"/><circle cx="242" cy="185" r="5" fill="var(--dim)"/><circle cx="193" cy="211" r="3" fill="var(--dim)"/><circle cx="290" cy="246" r="4" fill="var(--dim)"/><circle cx="338" cy="196" r="4" fill="var(--dim)"/><circle cx="415" cy="240" r="3" fill="var(--dim)"/><line x1="601" y1="155" x2="494" y2="64" stroke="var(--line2)" stroke-width="1.25"/><line x1="494" y1="64" x2="416" y2="28" stroke="var(--line2)" stroke-width="1.25"/><line x1="494" y1="64" x2="550" y2="16" stroke="var(--line2)" stroke-width="1.25"/><line x1="494" y1="64" x2="621" y2="63" stroke="var(--line2)" stroke-width="1.25"/><line x1="621" y1="63" x2="679" y2="28" stroke="var(--line2)" stroke-width="1.25"/><line x1="416" y1="28" x2="550" y2="16" stroke="var(--line2)" stroke-width="1.25"/><circle cx="494" cy="64" r="5" fill="var(--dim)"/><circle cx="416" cy="28" r="3" fill="var(--dim)"/><circle cx="550" cy="16" r="4" fill="var(--dim)"/><circle cx="621" cy="63" r="4" fill="var(--dim)"/><circle cx="679" cy="28" r="3" fill="var(--dim)"/><line x1="601" y1="155" x2="508" y2="214" stroke="var(--line2)" stroke-width="1.25"/><line x1="508" y1="214" x2="462" y2="254" stroke="var(--line2)" stroke-width="1.25"/><line x1="508" y1="214" x2="574" y2="255" stroke="var(--line2)" stroke-width="1.25"/><line x1="508" y1="214" x2="645" y2="215" stroke="var(--line2)" stroke-width="1.25"/><line x1="645" y1="215" x2="674" y2="252" stroke="var(--line2)" stroke-width="1.25"/><line x1="462" y1="254" x2="574" y2="255" stroke="var(--line2)" stroke-width="1.25"/><circle cx="508" cy="214" r="5" fill="var(--dim)"/><circle cx="462" cy="254" r="3" fill="var(--dim)"/><circle cx="574" cy="255" r="4" fill="var(--dim)"/><circle cx="645" cy="215" r="4" fill="var(--dim)"/><circle cx="674" cy="252" r="3" fill="var(--dim)"/><line x1="98" y1="155" x2="348" y2="100" stroke="var(--text)" stroke-width="2.4" stroke-dasharray="5 6"/><line x1="348" y1="100" x2="601" y2="155" stroke="var(--text)" stroke-width="2.4"/><circle cx="98" cy="155" r="20" fill="var(--tile-bg)"/><circle cx="98" cy="155" r="11" fill="var(--text)"/><circle cx="98" cy="155" r="4" fill="var(--surface)"/><g stroke="var(--surface2)" stroke-width="6" stroke-linejoin="round" paint-order="stroke"><text class="" x="98" y="195" text-anchor="middle">Новый вопрос</text></g><circle cx="348" cy="100" r="20" fill="var(--tile-bg)"/><circle cx="348" cy="100" r="11" fill="var(--text)"/><circle cx="348" cy="100" r="4" fill="var(--surface)"/><g stroke="var(--surface2)" stroke-width="6" stroke-linejoin="round" paint-order="stroke"><text class="" x="348" y="68" text-anchor="middle">Обращение из архива</text></g><circle cx="601" cy="155" r="20" fill="var(--tile-bg)"/><circle cx="601" cy="155" r="11" fill="var(--text)"/><circle cx="601" cy="155" r="4" fill="var(--surface)"/><g stroke="var(--surface2)" stroke-width="6" stroke-linejoin="round" paint-order="stroke"><text class="" x="601" y="195" text-anchor="middle">Служебная заметка</text></g><rect x="141" y="116" width="158" height="27" rx="13" fill="var(--surface)" stroke="var(--line)"/><text class="edge" x="220" y="134" text-anchor="middle">Похожая проблема</text><rect x="396" y="116" width="158" height="27" rx="13" fill="var(--surface)" stroke="var(--line)"/><text class="edge" x="475" y="134" text-anchor="middle">Ссылка в переписке</text></svg><svg class="small" viewBox="0 0 330 370" role="img" aria-label="Новый вопрос похож на обращение из архива. В архивном обращении есть ссылка на служебную заметку."><line x1="165" y1="50" x2="51" y2="75" stroke="var(--line2)" stroke-width="1.25"/><line x1="51" y1="75" x2="23" y2="29" stroke="var(--line2)" stroke-width="1.25"/><line x1="51" y1="75" x2="73" y2="14" stroke="var(--line2)" stroke-width="1.25"/><line x1="51" y1="75" x2="14" y2="103" stroke="var(--line2)" stroke-width="1.25"/><line x1="14" y1="103" x2="76" y2="125" stroke="var(--line2)" stroke-width="1.25"/><line x1="23" y1="29" x2="73" y2="14" stroke="var(--line2)" stroke-width="1.25"/><circle cx="51" cy="75" r="5" fill="var(--dim)"/><circle cx="23" cy="29" r="3" fill="var(--dim)"/><circle cx="73" cy="14" r="4" fill="var(--dim)"/><circle cx="14" cy="103" r="4" fill="var(--dim)"/><circle cx="76" cy="125" r="3" fill="var(--dim)"/><line x1="165" y1="182" x2="273" y2="145" stroke="var(--line2)" stroke-width="1.25"/><line x1="273" y1="145" x2="308" y2="98" stroke="var(--line2)" stroke-width="1.25"/><line x1="273" y1="145" x2="303" y2="177" stroke="var(--line2)" stroke-width="1.25"/><line x1="273" y1="145" x2="252" y2="92" stroke="var(--line2)" stroke-width="1.25"/><line x1="252" y1="92" x2="295" y2="219" stroke="var(--line2)" stroke-width="1.25"/><line x1="308" y1="98" x2="303" y2="177" stroke="var(--line2)" stroke-width="1.25"/><circle cx="273" cy="145" r="5" fill="var(--dim)"/><circle cx="308" cy="98" r="3" fill="var(--dim)"/><circle cx="303" cy="177" r="4" fill="var(--dim)"/><circle cx="252" cy="92" r="4" fill="var(--dim)"/><circle cx="295" cy="219" r="3" fill="var(--dim)"/><line x1="165" y1="314" x2="48" y2="269" stroke="var(--line2)" stroke-width="1.25"/><line x1="48" y1="269" x2="20" y2="230" stroke="var(--line2)" stroke-width="1.25"/><line x1="48" y1="269" x2="79" y2="215" stroke="var(--line2)" stroke-width="1.25"/><line x1="48" y1="269" x2="21" y2="325" stroke="var(--line2)" stroke-width="1.25"/><line x1="21" y1="325" x2="77" y2="356" stroke="var(--line2)" stroke-width="1.25"/><line x1="20" y1="230" x2="79" y2="215" stroke="var(--line2)" stroke-width="1.25"/><circle cx="48" cy="269" r="5" fill="var(--dim)"/><circle cx="20" cy="230" r="3" fill="var(--dim)"/><circle cx="79" cy="215" r="4" fill="var(--dim)"/><circle cx="21" cy="325" r="4" fill="var(--dim)"/><circle cx="77" cy="356" r="3" fill="var(--dim)"/><line x1="165" y1="50" x2="165" y2="182" stroke="var(--text)" stroke-width="2.4" stroke-dasharray="5 6"/><line x1="165" y1="182" x2="165" y2="314" stroke="var(--text)" stroke-width="2.4"/><circle cx="165" cy="50" r="20" fill="var(--tile-bg)"/><circle cx="165" cy="50" r="11" fill="var(--text)"/><circle cx="165" cy="50" r="4" fill="var(--surface)"/><g stroke="var(--surface2)" stroke-width="6" stroke-linejoin="round" paint-order="stroke"><text class="" x="165" y="25" text-anchor="middle">Новый вопрос</text></g><circle cx="165" cy="182" r="20" fill="var(--tile-bg)"/><circle cx="165" cy="182" r="11" fill="var(--text)"/><circle cx="165" cy="182" r="4" fill="var(--surface)"/><g stroke="var(--surface2)" stroke-width="6" stroke-linejoin="round" paint-order="stroke"><text class="" x="165" y="217" text-anchor="middle">Обращение из архива</text></g><circle cx="165" cy="314" r="20" fill="var(--tile-bg)"/><circle cx="165" cy="314" r="11" fill="var(--text)"/><circle cx="165" cy="314" r="4" fill="var(--surface)"/><g stroke="var(--surface2)" stroke-width="6" stroke-linejoin="round" paint-order="stroke"><text class="" x="165" y="349" text-anchor="middle">Служебная заметка</text></g><rect x="86" y="89" width="158" height="27" rx="13" fill="var(--surface)" stroke="var(--line)"/><text class="edge" x="165" y="107" text-anchor="middle">Похожая проблема</text><rect x="86" y="246" width="158" height="27" rx="13" fill="var(--surface)" stroke="var(--line)"/><text class="edge" x="165" y="264" text-anchor="middle">Ссылка в переписке</text></svg><figcaption>Пунктир показывает, какие вопросы помощник счёл похожими. Сплошная линия ведёт к заметке, на которую сослался оператор.</figcaption></figure>
+        <p>Помощник находит в архиве переписку с другим клиентом, который тоже не видел счёт за май в личном кабинете. По ссылке из переписки он получает текст заметки и подсказывает оператору, что проверить первым.</p>
+        <figure><div class="mono example-title">Как из заметки получается подсказка</div>
+        <div class="row"><div class="cell paper"><b>Заметка из прошлого обращения</b>«У клиента две организации в одном кабинете. Он выбрал ту, на которую выставлен счёт, и смог его скачать».</div><div class="cell paper with-agent"><b>Подсказка оператору сейчас</b>«Уточните, есть ли у клиента в кабинете несколько организаций. Если да, попросите проверить, какая из них сейчас выбрана».</div></div>
+        </figure>
+
       </div>
     </section>
 
-    <section class="cp-sec">
-      <div class="idx mono">03 / Итоги и&nbsp;цифры</div>
-      <div class="cp-text">
-        <h3 class="cp-h3">Качество на&nbsp;тестовом наборе</h3>
-        <p>Базовый вариант и&nbsp;новый использовали одну и&nbsp;ту&nbsp;же модель и&nbsp;одинаковые эмбеддинги. Различались только структура данных и&nbsp;способ поиска.</p>
-        <div class="cp-table-wrap">
-          <table class="cp-table">
-            <thead><tr><th>Метрика</th><th>Базовый RAG</th><th>С&nbsp;графом знаний</th></tr></thead>
-            <tbody>
-              <tr><td>Точность поиска (MRR)</td><td>0,522</td><td>0,927</td></tr>
-              <tr><td>Нужный тикет на&nbsp;первом месте</td><td>40%</td><td>86%</td></tr>
-              <tr><td>Нужный тикет в&nbsp;первой тройке</td><td>64%</td><td>100%</td></tr>
-              <tr><td>Качество ответа (ROUGE)</td><td>0,183</td><td>0,546</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="cp-src">Источник: показатели поиска и&nbsp;качества ответов из&nbsp;<a href="https://arxiv.org/html/2404.17723v1" target="_blank" rel="noopener">публикации на&nbsp;arXiv</a>.</p>
-
-        <h3 class="cp-h3">Результат в&nbsp;работе</h3>
-        <p>Систему запустили в&nbsp;поддержке на&nbsp;несколько продуктовых направлений и&nbsp;сравнивали две группы операторов: одна использовала инструмент, другая работала по-старому. Наблюдение шло около&nbsp;шести месяцев.</p>
-        <div class="cp-table-wrap">
-          <table class="cp-table">
-            <thead><tr><th>Время решения обращения</th><th>Без&nbsp;инструмента</th><th>С&nbsp;инструментом</th><th>Изменение</th></tr></thead>
-            <tbody>
-              <tr><td>Медиана</td><td>7&nbsp;ч</td><td>5&nbsp;ч</td><td>−28,6%</td></tr>
-              <tr><td>Среднее</td><td>40&nbsp;ч</td><td>15&nbsp;ч</td><td>−62%</td></tr>
-              <tr><td>Самые долгие случаи (90-й перцентиль)</td><td>87&nbsp;ч</td><td>47&nbsp;ч</td><td>−46%</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="cp-src">Источник: данные по&nbsp;группам с&nbsp;инструментом и&nbsp;без&nbsp;него, <a href="https://arxiv.org/html/2404.17723v1" target="_blank" rel="noopener">arXiv</a>.</p>
-
-        <p class="cp-goal">Сильнее всего ускорились самые сложные обращения. Именно там раньше уходило больше всего времени на&nbsp;поиск похожих случаев.</p>
-      </div>
-    </section>
-
-    <section class="cp-cta">
-      <h2>Похожая задача в&nbsp;поддержке? <em>Разберём её&nbsp;на&nbsp;созвоне</em></h2>
-      <div class="cp-cta-btns">
-        <a href="/#contact" class="btn btn-primary">Обсудить задачу</a>
-        <a href="/#cases" class="btn btn-ghost">Другие кейсы</a>
+    <section class="cp-sec solution-section" id="result">
+      <div class="idx mono">03 / Результат</div>
+      <div class="cp-text solution-copy">
+        <h2 class="story-title">Оператор сразу видит, что помогло в похожем случае</h2>
+        <p>Раньше оператору мог попасться только вопрос другого клиента. Теперь помощник сам извлекает решение из связанной заметки. Оператору больше не нужно открывать её и искать ответ вручную.</p>
+        <figure class="desk"><figcaption>Пример диалога оператора с ИИ‑помощником</figcaption>
+        <div class="chatframe">
+        <div class="chatbar"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2v-13q0-2 2-2 M9 4v16"/></svg><div class="chatlabel">Атлас <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6 M10 14l1-4 8-8 3 3-8 8z"/></svg><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.2M12 12h.2M19 12h.2"/></svg></div>
+        <div class="chatsheet">
+        <div class="ask">Клиент видит в кабинете счёт за апрель, а за май нет. У нас уже такое было?</div>
+        <div class="archive"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/></svg>Нашёл похожее обращение в архиве</div>
+        <div class="reply">Да. В прошлый раз у клиента было две организации в одном кабинете. Он переключился на ту, на которую выставили счёт, и смог его скачать. <span class="srcpill"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z M14 3v6h5 M9 13h6 M9 17h4"/></svg>Заметка оператора</span></div>
+        <div class="reply">Сначала уточните, <b>какая организация выбрана</b> в личном кабинете.</div>
+        <div class="chatactions" aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h10q2 0 2 2v9q0 2-2 2H9q-2 0-2-2v-9q0-2 2-2 M16 5q0-2-2-2H5Q3 3 3 5v9q0 2 2 2"/></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10v11H3V10z M6 10l5-8q3 0 2 4l-1 3h7q3 0 2 4l-2 6q-.6 2-3 2H6"/></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(180 12 12)" d="M6 10v11H3V10z M6 10l5-8q3 0 2 4l-1 3h7q3 0 2 4l-2 6q-.6 2-3 2H6"/></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 9A9 9 0 0 0 4 7l-1 2 M3 4v5h5 M3.5 15A9 9 0 0 0 20 17l1-2 M21 20v-5h-5"/></svg><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.2M12 12h.2M19 12h.2"/></svg></div>
+        <div class="ask">Как лучше спросить у клиента?</div>
+        <div class="reply" style="margin-top:22px">Здравствуйте! Подскажите, у вас в личном кабинете несколько организаций? Если да, проверьте, пожалуйста, выбрана ли та, на которую выставлен счёт за май.</div>
+        <div class="chatactions" aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h10q2 0 2 2v9q0 2-2 2H9q-2 0-2-2v-9q0-2 2-2 M16 5q0-2-2-2H5Q3 3 3 5v9q0 2 2 2"/></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10v11H3V10z M6 10l5-8q3 0 2 4l-1 3h7q3 0 2 4l-2 6q-.6 2-3 2H6"/></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(180 12 12)" d="M6 10v11H3V10z M6 10l5-8q3 0 2 4l-1 3h7q3 0 2 4l-2 6q-.6 2-3 2H6"/></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 9A9 9 0 0 0 4 7l-1 2 M3 4v5h5 M3.5 15A9 9 0 0 0 20 17l1-2 M21 20v-5h-5"/></svg><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.2M12 12h.2M19 12h.2"/></svg></div>
+        <div class="compose" aria-hidden="true"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg><span>Задайте вопрос</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0z M5 11v1a7 7 0 0 0 14 0v-1 M12 19v3"/></svg><div class="voice"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4 M7.5 6v12 M12 3v18 M16.5 7v10 M21 10v4"/></svg></div></div>
+        </div></div></figure>
+        <p>В примере со счётом оператор уже в первом ответе может попросить клиента проверить, какая организация выбрана. Если после переключения клиент открыл счёт, вопрос решён. Если организация выбрана верно, а счёта нет, оператор ищет другую причину.</p>
       </div>
     </section>
   </div>
+
+  <section id="brief" aria-labelledby="brief-title">
+    <div class="wrap closing">
+      <div>
+        <h2 id="brief-title">Как проверить эффект у вас</h2>
+        <p class="lead">Выберем частую проблему и проверим на вашем архиве, как часто помощник находит нужное обращение и даёт полную инструкцию. Затем сравним работу операторов с помощником и без него.</p>
+        <a class="btn btn-primary" href="/#contact">Обсудить пилот с Neurales</a>
+      </div>
+      <div class="paper example-message">
+        <ul class="pilot">
+          <li>Сколько минут оператор потратил на решение?</li>
+          <li>Сколько времени прошло от первого сообщения до подтверждённого решения?</li>
+          <li>Какая доля клиентов обратилась повторно по той же причине в течение семи дней после решения?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
     <a href="/" class="logo">
-      <img class="logo-on-light" src="/logos/neurales.svg" width="131" height="22" alt="Neurales">
-      <img class="logo-on-dark" src="/logos/neurales-light.svg" width="131" height="22" alt="Neurales">
+      <img class="logo-on-light" src="../../logos/neurales.svg" width="131" height="22" alt="Neurales">
+      <img class="logo-on-dark" src="../../logos/neurales-light.svg" width="131" height="22" alt="Neurales">
     </a>
-    <nav><a href="/#solutions">Решения</a><a href="/#process">Процесс</a><a href="/#contact">Контакты</a></nav>
+    <nav><a href="/#solutions">Решения</a><a href="/#process">Процесс</a><a href="/#contact">Контакты</a><a href="#top">В начало ↑</a></nav>
     <span class="mono" style="font-size:12px">© 2026 Neurales</span>
   </div>
 </footer>

@@ -3,90 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Кейс AikBank: подбор оператора для звонка в контакт-центр — Neurales</title>
-<link rel="icon" href="/favicon.png?v=neurales" type="image/png" sizes="32x32">
-<link rel="icon" href="/favicon.svg?v=neurales" type="image/svg+xml" sizes="any">
-<link rel="icon" href="/favicon-dark.png?v=neurales" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=neurales">
-<meta name="description" content="Банк передавал входящие звонки первому свободному оператору. Мы сделали систему, которая определяет запрос клиента и соединяет его с оператором, лучше всех решающим такие задачи.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=icons-20261214">
-<script src="/site.js?v=solutions-20261213" defer></script>
-<style>
-.cp{padding:128px 0 40px}
-.cp-back{display:inline-block;font-size:13px;color:var(--muted);margin-bottom:40px;transition:color .2s}
-.cp-back:hover{color:var(--text)}
-.cp-head{max-width:920px}
-.cp-head .case-logo .lockup{height:38px}
-.cp-head .case-top{justify-content:flex-start;gap:16px 24px;margin-bottom:28px}
-.cp h1{font-size:clamp(34px,4.6vw,64px);line-height:1.05;max-width:none;margin-bottom:24px}
-.cp-lead{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:40em}
-.cp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:56px 0 24px}
-.cp-stats .stat{padding:24px 22px 22px}
-.cp-sec{display:grid;grid-template-columns:260px 1fr;gap:32px;padding:72px 0;border-bottom:1px solid var(--line)}
-.cp-sec:last-of-type{border-bottom:0}
-.cp-sec{align-items:start}
-.cp-sec>*{min-width:0}
-.cp-sec .idx{position:sticky;top:104px;padding-top:6px}
-.cp-text{max-width:760px}
-.cp-text>p{font-size:18px;line-height:1.6;color:var(--muted);margin-bottom:18px}
-.cp-text>p.cp-goal{color:var(--text);font-size:20px;line-height:1.45;font-weight:500;margin-top:28px;padding-left:20px;border-left:2px solid var(--text)}
-.cp-steps{list-style:none;counter-reset:st;margin-top:28px;display:grid;gap:0}
-.cp-steps>li{counter-increment:st;position:relative;padding:24px 0 24px 64px;border-top:1px solid var(--line)}
-.cp-steps>li::before{content:counter(st,decimal-leading-zero);position:absolute;left:0;top:26px;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--dim)}
-.cp-steps h3,.cp-h3{font-size:22px;font-weight:var(--hw);letter-spacing:-.02em;line-height:1.25;margin-bottom:10px}
-.cp-h3{margin:8px 0 12px}
-.cp-h3+p{font-size:17px;color:var(--muted)}
-.cp-steps p,.cp-steps ul{font-size:17px;line-height:1.6;color:var(--muted)}
-.cp-steps ul{list-style:none;display:grid;gap:10px}
-.cp-steps ul li{position:relative;padding-left:20px}
-.cp-steps ul li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:1px;background:var(--dim)}
-.cp-table-wrap{overflow-x:auto;margin:24px 0 12px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card-bg);box-shadow:var(--card-shadow)}
-.cp-table{width:100%;border-collapse:collapse;font-size:16px;min-width:560px}
-.cp-table td:first-child{min-width:180px}
-.cp-table th,.cp-table td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--line)}
-.cp-table tr:last-child td{border-bottom:0}
-.cp-table th{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);font-family:"JetBrains Mono",monospace}
-.cp-table td{color:var(--muted);font-variant-numeric:tabular-nums}
-.cp-table td:first-child{color:var(--text)}
-.cp-table td:nth-child(n+2),.cp-table th:nth-child(n+2){text-align:right;white-space:nowrap}
-.cp-table td:last-child{color:var(--text);font-weight:600}
-.cp-src{font-size:13.5px!important;color:var(--dim)!important;margin-bottom:48px!important}
-.cp-src a{text-decoration:underline;text-underline-offset:3px}
-.cp-src a:hover{color:var(--text)}
-.cp-cta{margin:40px 0 80px;padding:56px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--case-bg);box-shadow:var(--card-shadow)}
-.cp-cta h2{max-width:16em;margin-bottom:32px;font-size:clamp(28px,3.4vw,44px)}
-.cp-cta-btns{display:flex;gap:12px;flex-wrap:wrap}
-@media(max-width:900px){.cp-stats{grid-template-columns:1fr 1fr}.cp-sec{grid-template-columns:minmax(0,1fr);gap:18px;padding:52px 0}.cp-steps>li{padding-left:44px}.cp-sec .idx{position:static}}
-@media(max-width:640px){.cp{padding-top:100px}.cp-cta{padding:28px 20px}.cp-cta-btns .btn{flex:1;justify-content:center}.cp-text>p{font-size:17px}}
-.cp-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 14px}
-.cp-pair>div{padding:20px 22px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card-bg);box-shadow:var(--card-shadow)}
-.cp-pair>div.on{border-color:var(--text)}
-.cp-pair b{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:500;margin-bottom:6px}
-.cp-pair b i{font-style:normal;font-size:12px;font-weight:400;color:var(--dim);font-family:"JetBrains Mono",monospace}
-.cp-pair>div.on b i{color:var(--text)}
-.cp-pair span{display:block;font-size:15.5px;line-height:1.5;color:var(--muted)}
-.cp-ex{margin-top:28px}
-.cp-ex-in{font-size:20px;font-weight:500;line-height:1.4;margin:6px 0 14px}
-.cp-cap{font-size:15px!important;color:var(--dim)!important}
-.cp-log{list-style:none;margin:24px 0 12px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card-bg);box-shadow:var(--card-shadow);overflow:hidden}
-.cp-log li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.55;color:var(--muted)}
-.cp-log li:last-child{border-bottom:0;color:var(--text)}
-.cp-log time{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--dim);padding-top:2px}
-.cp-log b{color:var(--text);font-weight:600}
-@media(max-width:640px){.cp-pair{grid-template-columns:1fr}.cp-log li{grid-template-columns:1fr;gap:4px}}
-</style>
-</head>
-<body>
+<title>Мы разработали прототип, который выбирает оператора по теме звонка · Neurales</title>
+<link rel="icon" href="../../favicon.png?v=neurales" type="image/png" sizes="32x32">
+<link rel="icon" href="../../favicon.svg?v=neurales" type="image/svg+xml" sizes="any">
+<link rel="icon" href="../../favicon-dark.png?v=neurales" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=neurales">
+<meta name="description" content="Как прототип Neurales выбирает свободного оператора в контакт-центре AikBank по теме звонка вкладчика.">
+<meta name="color-scheme" content="only light">
+<link rel="stylesheet" href="../../site.css?v=cases-20261216">
+<link rel="stylesheet" href="../../solutions/ai-agents/agents.css?v=menu-icons">
+<link rel="stylesheet" href="./bank.css?v=20261217">
+<script src="../../site.js?v=solutions-20261213" defer></script>
+<!-- Lucide Icons
+ISC License
 
-<!-- ================= NAV ================= -->
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+—
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<link rel="stylesheet" href="../case-tags.css?v=20261217">
+<script src="./bank.js?v=20261217" defer></script>
+</head>
+<body id="top" data-theme="light">
 <header class="nav" id="nav">
   <div class="wrap">
     <a href="/" class="logo">
-      <img class="logo-on-light" src="/logos/neurales.svg" width="155" height="26" alt="Neurales">
-      <img class="logo-on-dark" src="/logos/neurales-light.svg" width="155" height="26" alt="Neurales">
+      <img src="../../logos/neurales.svg" width="155" height="26" alt="Neurales">
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Основная навигация">
       <a href="/#solutions" data-nav-dropdown="solutions">Решения</a>
@@ -107,98 +88,189 @@
 
     <header class="cp-head">
       <div class="case-top">
-        <div class="case-logo"><img class="lockup th-light" src="/logos/aikbank-light.png" alt="AikBank" width="225" height="38"><img class="lockup th-dark" src="/logos/aikbank-dark.png" alt="AikBank" width="225" height="38"></div>
-        <div class="case-tags"><span>Банк</span><span>Колл-центр</span><span>Маршрутизация</span></div>
+        <div class="case-logo"><img class="lockup" src="../../logos/aikbank-light.png" alt="AikBank" width="225" height="38"></div>
+        <div class="tg"><span>Банк</span><span>Колл-центр</span><span>Маршрутизация</span></div>
       </div>
-      <h1>Звонок в&nbsp;банк получал первый свободный оператор. <span class="grad">Мы&nbsp;научили систему выбирать нужного</span></h1>
-      <p class="cp-lead">Банк принимает звонки клиентов в&nbsp;контакт-центре. Мы&nbsp;сделали систему, которая определяет запрос клиента и&nbsp;соединяет его с&nbsp;оператором, лучше других решающим именно такие задачи.</p>
+      <h1>Мы разработали прототип, <span class="intro-accent">который выбирает оператора по теме звонка</span></h1>
+
+<p class="cp-lead lead">Клиент хочет забрать деньги со вклада на неделю раньше. Когда он звонит в банк, свободны два оператора — Анна и Игорь.</p>
+      <nav class="cp-nav" aria-label="Разделы кейса"><a href="#task">Как было</a><a href="#solution">Что мы сделали</a><a href="#result">Что изменилось</a></nav>
     </header>
+    <figure class="routing" aria-label="Вопрос вкладчика и два свободных оператора">
+ <div class="caller">
+  <div class="intent">О чём вкладчик спросит после соединения</div>
+  <blockquote>«Сколько я потеряю на процентах, если закрою вклад сегодня?»</blockquote>
+ </div>
+ <div class="branch" aria-hidden="true"><i></i><i></i></div>
+ <div class="operator anna">
 
-    <div class="cp-stats">
-      <div class="stat"><b>68→72%</b><span>клиентов сохранили вклад после&nbsp;звонка</span></div>
-      <div class="stat"><b>+40</b><span>сохранённых вкладов на&nbsp;каждую тысячу клиентов</span></div>
-      <div class="stat"><b>100&nbsp;₽</b><span>средний бонус за&nbsp;сохранение не&nbsp;вырос</span></div>
-      <div class="stat"><b>+1&nbsp;с</b><span>к&nbsp;среднему ожиданию ответа</span></div>
+  <span class="agent-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span>
+  <b>Анна</b>
+  <p>Свободна</p>
+ </div>
+ <div class="operator igor">
+
+  <span class="agent-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span>
+  <b>Игорь</b>
+  <p>Свободен</p>
+ </div>
+</figure>
+
+<section class="story solution-section" id="task"><div class="chapter"><h2 class="idx mono">01 / Как было</h2><div class="chapter-nav" role="navigation" aria-label="Как было"><a href="#before">Звонок вкладчика</a><a href="#question">Вопрос и гипотеза</a></div></div><div class="copy">
+<div class="passage" id="before">
+<h3>По очереди звонок достался бы Анне</h3>
+<p>Клиент интересуется досрочным снятием вклада. Для него важно получить расчёт сразу. Он хочет сравнить две суммы — сколько банк выплатит сегодня и сколько в конце срока. Рассчитать обе суммы могут и Анна, и Игорь.</p>
+</div>
+<div class="passage" id="question">
+<h4>Кто из них чаще отвечает на такие вопросы за один разговор?</h4>
+<p>Мы в Neurales предположили, что у каждого оператора могут быть свои сильные стороны.</p>
+<aside class="hypothesis" aria-label="Наша гипотеза"><b><svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17c0-3-4-3.5-4-8a7 7 0 0 1 14 0c0 4.5-4 5-4 8zM9.5 20h5M11 22h2"/></svg>Наша гипотеза</b><p>Больше клиентов получат ответ за один разговор, если направлять звонок тому из свободных операторов, кто чаще решал вопросы по выбранной теме.</p></aside>
+</div></div></section>
+<section class="story solution-section" id="solution"><div class="chapter"><h2 class="idx mono">02 / Что мы сделали</h2><div class="chapter-nav" role="navigation" aria-label="Что мы сделали"><a href="#compare">Сравнение по темам</a><a href="#answered">Как считали ответы</a><a href="#selection">Выбор оператора</a></div></div><div class="copy">
+<div class="passage" id="compare">
+<h3>Мы сравнили результаты Анны и Игоря по каждой теме</h3>
+<p>Мы проанализировали разговоры с вкладчиками. Для сравнения взяли две темы — <strong>«Досрочное снятие»</strong> и <strong>«Открытие вклада»</strong>.</p>
+<p>Анне и Игорю досталось по 20 вопросов о досрочном снятии и по 20 об открытии вклада. Результат у обоих одинаковый — в <strong>30 случаях из 40</strong> клиент получил ответ за одну итерацию.</p>
+<figure id="comparison" class="evidence" aria-labelledby="comparison-title">
+<figcaption id="comparison-title"><span class="fig-title">Доля вопросов, решённых за одну итерацию</span><span class="micro">80 вопросов</span></figcaption>
+<table aria-labelledby="comparison-title"><thead><tr><th scope="col">Тема звонка</th><th scope="col">Анна</th><th scope="col">Игорь</th></tr></thead><tbody><tr class="all"><th scope="row">Все вопросы</th><td><b>75%</b> <span>30 из 40</span></td><td><b>75%</b> <span>30 из 40</span></td></tr><tr><th scope="row">Досрочное снятие</th><td><b>60%</b> <span>12 из 20</span></td><td class="win"><b>85%</b> <span>17 из 20</span></td></tr><tr><th scope="row">Открытие вклада</th><td class="win"><b>90%</b> <span>18 из 20</span></td><td><b>65%</b> <span>13 из 20</span></td></tr></tbody></table>
+<p class="finding">Если смотреть только на общий результат, у обоих <strong>75%</strong>. А по темам видно, что с досрочным снятием чаще справлялся <strong>Игорь</strong>, с открытием вклада — <strong>Анна</strong>.</p>
+</figure>
+<details class="extra" id="method"><summary>Как мы подготовили данные о звонках</summary><div class="inner">
+<p>Для сравнения мы выбрали две темы, по которым клиенты звонили почти одинаково часто. Из <strong>756 звонков по вкладам</strong> 53 касались условий досрочного снятия, 54 — открытия вклада.</p>
+<figure id="report"><button type="button" class="expand" data-label="Условия досрочного снятия" aria-label="Увеличить таблицу. Условия досрочного снятия — 53 звонка" aria-haspopup="dialog"><span class="report-view"><img src="report.png" alt="Выделена строка «Условия досрочного снятия» — 53 звонка."><span class="report-focus" aria-hidden="true"><span class="report-volume"></span><span class="report-rate"></span></span></span></button></figure>
+<p>Разговоры Анны и Игоря и результаты по каждой теме мы смоделировали отдельно. На <strong>80 вопросов</strong> пришлось <strong>88 звонков</strong>. Восемь раз клиенты звонили повторно. Чтобы учесть каждый вопрос один раз, мы связали записи разговоров, журнал и карточки по номеру звонка.</p>
+<dl id="inputs" aria-label="Какие данные мы получили по каждому звонку"><div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v4m4-8v12m4-15v18m4-15v12m4-10v8m4-6v4"/></svg><span>Записи разговоров<small>88 записей</small></span></dt><dd>Расшифровали разговоры и сверили текст со сценариями. Исправили ошибки распознавания. Отделили вопросы клиентов от ответов операторов.</dd></div><div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h.2M11 8h6M7 12h.2M11 12h6M7 16h.2M11 16h6"/></svg><span>Журнал звонков<small>96 строк</small></span></dt><dd>По коду события нашли и удалили одну лишнюю строку. Остались 88 входящих звонков и 7 переводов. Для каждого звонка определили, кто ответил первым.</dd></div><div><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="10" r="2"/><path d="M5 16c.5-3 5.5-3 6 0m3-4 1.5 1.5L19 10"/></svg><span>Карточки обращений<small>88 карточек</small></span></dt><dd>Нашли номер обращения и проверили, есть ли отметка «Ответ дан». По номеру обращения связали звонки одного клиента по одному вопросу.</dd></div></dl>
+<p>По словам клиента мы определяли тему, а внутри темы — сам вопрос. В наш словарь для досрочного снятия вошли фразы «заберу вклад раньше срока» и «закрою вклад сегодня». Если клиент спрашивал, сколько процентов он потеряет, мы отмечали «Расчёт процентов».</p>
+<figure id="topics" class="evidence" aria-labelledby="topics-title">
+<figcaption id="topics-title"><span class="fig-title"><svg viewBox="0 0 52 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 9v2"/><path d="M6 7v6"/><path d="M10 4v12"/><path d="M14 7v6"/><path d="M18 2v16"/><path d="M22 6v8"/><path d="M26 9v2"/><path d="M30 4v12"/><path d="M34 1v18"/><path d="M38 6v8"/><path d="M42 8v4"/><path d="M46 6v8"/><path d="M50 9v2"/></svg>О чём спрашивали клиенты</span><span class="micro">88 звонков</span></figcaption>
+<table aria-labelledby="topics-title"><thead><tr><th scope="col">Что сказал клиент</th><th scope="col">Тема звонка</th><th scope="col">Вопрос клиента</th><th scope="col">Звонки</th></tr></thead><tbody>
+<tr><th scope="row" class="speak">«Сколько процентов я потеряю, если заберу вклад раньше срока?»</th><td data-field="Тема">Досрочное снятие</td><td data-field="Вопрос">Расчёт процентов</td><td data-field="Звонки" class="ncalls">23</td></tr>
+<tr><th scope="row" class="speak">«Как закрыть вклад раньше срока в приложении?»</th><td data-field="Тема">Досрочное снятие</td><td data-field="Вопрос">Закрытие вклада в приложении</td><td data-field="Звонки" class="ncalls">21</td></tr>
+<tr><th scope="row" class="speak">«Какие документы нужны для открытия вклада?»</th><td data-field="Тема">Открытие вклада</td><td data-field="Вопрос">Список документов</td><td data-field="Звонки" class="ncalls">22</td></tr>
+<tr><th scope="row" class="speak">«С какой суммы можно открыть вклад?»</th><td data-field="Тема">Открытие вклада</td><td data-field="Вопрос">Минимальная сумма вклада</td><td data-field="Звонки" class="ncalls">22</td></tr>
+</tbody></table></figure>
+<p>По каждому из 80 обращений мы взяли <strong>первый звонок</strong>. У Анны и Игоря оказалось по десять вопросов каждого вида. Для сравнения по теме «Досрочное снятие» мы объединили десять вопросов о процентах и десять вопросов о приложении у каждого оператора.</p>
+<p>Чтобы сверить отметку «Ответ дан» с разговором, мы искали в ответе оператора слова из сценария. В расчёте процентов таким словом была «разница». Правильность самих сумм мы не проверяли.</p>
+<p>По номеру обращения и дате звонка мы нашли восемь повторных звонков за семь дней. Во всех восьми случаях клиент остался без ответа в первом разговоре.</p>
+<p>Во всех 88 смоделированных звонках тема разговора совпала с пунктом меню. Для звонков банка это совпадение нужно проверить отдельно. По пункту меню «Досрочное снятие» нельзя узнать, нужен ли вкладчику расчёт процентов или помощь с приложением.</p>
+</div></details>
+</div>
+<div class="passage" id="answered">
+<h4>Как мы узнавали, получил ли клиент ответ?</h4>
+<p>Для примера рассмотрим две ситуации:</p>
+<dl class="call-pair" aria-label="Что ответила Анна и что она отметила в карточках"><div><dt><svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16v3a2 2 0 0 1-2.2 2 18.4 18.4 0 0 1-15.9-15A2.5 2.5 0 0 1 5 3h3l2 5-2 2a14 14 0 0 0 6 6l2-2 5 2Z"/></svg>Звонок № 202</dt><dd><blockquote>«Я уточню и перезвоню».</blockquote><span><svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>В карточке — «Обещан обратный звонок»</span></dd></div><div><dt><svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16v3a2 2 0 0 1-2.2 2 18.4 18.4 0 0 1-15.9-15A2.5 2.5 0 0 1 5 3h3l2 5-2 2a14 14 0 0 0 6 6l2-2 5 2Z"/></svg>Звонок № 204</dt><dd><blockquote>«Сегодня вы получите 100 000 ₽, через неделю — 102 000 ₽. Разница — 2 000 ₽».</blockquote><span><svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>В карточке — «Ответ дан»</span></dd></div></dl>
+<p>Мы считали вопрос решённым, если первый оператор ответил клиенту, <strong>не переводил звонок</strong> и поставил в карточке отметку <strong>«Ответ дан»</strong>. Ещё мы проверяли, что в течение семи дней клиент не звонил снова по тому же вопросу.</p>
+<details class="extra" id="response-notes"><summary>Что услышали клиенты, которым не ответили сразу</summary><div class="inner">
+<p>В <strong>60 случаях из 80</strong> клиент получил ответ за один разговор. Мы проверили, чем закончились остальные 20 разговоров.</p>
+<figure class="evidence" id="outcomes" aria-labelledby="outcomes-title"><figcaption id="outcomes-title"><span class="fig-title">Что услышали клиенты</span></figcaption><div class="outcome-bar" aria-hidden="true"><i></i><i></i><i></i></div><ul><li><span class="outcome-mark" aria-hidden="true"></span><b>7 раз</b><span>«Сейчас соединю вас с коллегой».</span></li><li><span class="outcome-mark" aria-hidden="true"></span><b>7 раз</b><span>«Мне нужно уточнить ответ. Пожалуйста, перезвоните позже».</span></li><li><span class="outcome-mark" aria-hidden="true"></span><b>6 раз</b><span>«Я уточню и перезвоню».</span></li></ul><div class="readout">В <strong>13 из 20 случаев</strong> перевода не было, но клиент так и не получил ответ за этот разговор.</div></figure>
+</div></details>
+</div>
+<div class="passage" id="selection">
+<h4>Как прототип выбирает оператора</h4>
+<p>До соединения с оператором мы знаем, какой пункт меню выбрал клиент. Но «Досрочное снятие» выбирают по разным причинам: одному вкладчику нужен расчёт процентов, другой хочет узнать, как закрыть вклад в приложении.</p>
+<p>Поэтому мы связали каждый пункт меню с результатами по всей теме. Для досрочного снятия это <strong>60% у Анны</strong> и <strong>85% у Игоря</strong>.</p>
+<div class="availability"><p>При новом звонке программа проверяет, кто свободен.</p>
+<div class="cases"><p><svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7.5" r="4.25"/><path d="M1.5 21a7.5 7.5 0 0 1 15 0M16 3.75a4.25 4.25 0 0 1 0 7.5M18 14a7.5 7.5 0 0 1 4.5 7"/></svg><span><strong>Если свободны оба,</strong> она выбирает того, кто чаще отвечал за один разговор по этой теме.</span></p>
+<p><svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="4.25"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg><span><strong>Если свободен один,</strong> он отвечает сразу.</span></p></div></div>
+</div></div></section>
+<section class="story solution-section" id="result"><div class="chapter"><h2 class="idx mono">03 / Что изменилось</h2><div class="chapter-nav" role="navigation" aria-label="Что изменилось"><a href="#after">Тот же звонок</a><a href="#trials">Восемь сценариев</a><a href="#benefits">Расчёт пользы</a></div></div><div class="copy">
+<div class="passage" id="after">
+<h3>По теме звонка программа выбрала Игоря</h3>
+<p>Вернёмся к звонку нашего вкладчика. Мы сохранили те же условия — в меню выбрано <strong>«Досрочное снятие»</strong>, оба оператора свободны, Анна освободилась первой.</p>
+<figure id="change" aria-labelledby="change-title"><figcaption id="change-title">Кто ответил бы вкладчику</figcaption><dl><div class="side old"><dt>По очереди · Без прототипа</dt><dd><span class="agent-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span><strong>Анна</strong><p>Освободилась раньше Игоря.</p></dd></div><div class="side new"><dt>По теме · Прототип Neurales</dt><dd><span class="agent-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span><strong>Игорь</strong><p>При досрочном снятии дал ответ сразу в 17 случаях из 20. Анна — в 12.</p></dd></div></dl></figure>
+</div>
+<div class="passage" id="trials">
+<div class="tests"><h4>Всего мы сравнили очередь и прототип в <strong>восьми сценариях</strong>.</h4><div class="cases-count"><p><span aria-hidden="true" class="units"><i></i><i></i><i></i><i></i><i></i><i></i></span>В шести случаях результат совпал.</p><p><span aria-hidden="true" class="units"><i></i><i></i></span>В двух случаях программа выбрала другого оператора.</p></div></div>
+<p>Первый случай мы только что разобрали. Во втором клиент выбрал <strong>«Открытие вклада»</strong>, а первым освободился Игорь. К моменту звонка Анна тоже была свободна. Программа выбрала её — у Анны 18 ответов из 20 по этой теме, у Игоря — 13.</p>
+<details class="extra" id="routing-details"><summary>Как программа сработала во всех восьми сценариях</summary><div class="inner">
+<p>Вот как прототип выбирает оператора, если вкладчик выбрал «Досрочное снятие».</p>
+<figure id="process" aria-label="Как звонок о досрочном снятии попадает к оператору. Пример для Анны и Игоря.">
+  <dl class="flow-in">
+    <div>
+      <dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 2v6h6"/><path d="m22 2-6 6"/><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>Голосовое меню</dt>
+      <dd>Вкладчик выбрал «Досрочное&nbsp;снятие».</dd>
     </div>
-
-    <section class="cp-sec">
-      <div class="idx mono">01 / Задача</div>
-      <div class="cp-text">
-        <p>Когда&nbsp;мы&nbsp;пришли в&nbsp;проект, звонок уходил первому свободному оператору в&nbsp;очереди, независимо от&nbsp;того, с&nbsp;чем&nbsp;звонил клиент.</p>
-        <p>Голосовое меню передавало тему обращения, в&nbsp;карточке клиента были продукт и&nbsp;дата окончания срока, но&nbsp;при&nbsp;выборе оператора эти данные не&nbsp;использовались. Хочет&nbsp;ли клиент закрыть вклад, оператор узнавал только в&nbsp;разговоре, и&nbsp;к&nbsp;этому разговору он&nbsp;мог оказаться не&nbsp;готов лучше других.</p>
-        <p class="cp-goal">Нужно было, чтобы&nbsp;звонок получал оператор, который лучше всех справляется именно с&nbsp;таким запросом.</p>
-      </div>
-    </section>
-
-    <section class="cp-sec">
-      <div class="idx mono">02 / Решение</div>
-      <div class="cp-text">
-        <p>Система берёт тему из&nbsp;голосового меню и&nbsp;данные из&nbsp;карточки клиента, смотрит, кто из&nbsp;операторов свободен, и&nbsp;сравнивает, чем&nbsp;у&nbsp;каждого заканчивались похожие разговоры. Звонок получает тот, у&nbsp;кого результат лучше. Условия, которые операторы могут предложить клиенту, одинаковые.</p>
-
-        <div class="cp-ex">
-          <h3 class="cp-h3">Один звонок: как&nbsp;это работает</h3>
-          <p class="cp-ex-in">Клиент выбрал в&nbsp;голосовом меню «Закрытие вклада»</p>
-          <div class="cp-pair">
-            <div><b>Анна <i>было</i></b><span>Свободна. Следующая по&nbsp;очереди.</span></div>
-            <div class="on"><b>Игорь <i>стало</i></b><span>Свободен. Его клиенты чаще оставляли вклад в&nbsp;банке после&nbsp;похожих разговоров.</span></div>
-          </div>
-          <p class="cp-cap">Раньше звонок получила&nbsp;бы Анна как&nbsp;первая свободная. Теперь система соединяет клиента с&nbsp;Игорем. Имена в&nbsp;примере изменены.</p>
-        </div>
-
-        <div class="cp-ex">
-          <h3 class="cp-h3">Почему звонок получил Игорь</h3>
-          <p>Руководитель смены открывает запись звонка в&nbsp;журнале и&nbsp;видит, по&nbsp;какому правилу система выбрала оператора.</p>
-          <ol class="cp-log">
-            <li><time>10:42:01</time><span>Клиент выбрал тему «Закрытие вклада». До&nbsp;окончания срока вклада семь дней.</span></li>
-            <li><time>10:42:02</time><span>Анна и&nbsp;Игорь свободны. У&nbsp;обоих есть право предложить одни и&nbsp;те&nbsp;же условия. В&nbsp;прежней очереди следующей была&nbsp;бы Анна.</span></li>
-            <li><time>10:42:02</time><span>Система сравнила историю похожих звонков. После&nbsp;разговора с&nbsp;Анной вклад сохранили 62&nbsp;из&nbsp;100 клиентов, после&nbsp;разговора с&nbsp;Игорем&nbsp;— 76&nbsp;из&nbsp;100.</span></li>
-            <li><time>10:42:03</time><span><b>Соединён с&nbsp;Игорем.</b> Если&nbsp;бы свободна была только Анна, звонок сразу получила&nbsp;бы она.</span></li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <section class="cp-sec">
-      <div class="idx mono">03 / Итоги и&nbsp;цифры</div>
-      <div class="cp-text">
-        <h3 class="cp-h3">Сколько клиентов остаются после&nbsp;звонка о&nbsp;закрытии вклада</h3>
-        <p>Чтобы&nbsp;проверить, влияет&nbsp;ли выбор оператора на&nbsp;результат, мы&nbsp;случайным образом разделили клиентов на&nbsp;две равные группы. Одной группе звонки передавали по&nbsp;прежней очереди, другой&nbsp;— через&nbsp;новую систему.</p>
-        <div class="cp-table-wrap">
-          <table class="cp-table">
-            <thead><tr><th>Показатель</th><th>Прежняя очередь</th><th>Подбор оператора</th></tr></thead>
-            <tbody>
-              <tr><td>Сохранили вклад</td><td>680 из&nbsp;1&nbsp;000</td><td>720 из&nbsp;1&nbsp;000</td></tr>
-              <tr><td>Среднее ожидание ответа</td><td>18&nbsp;с</td><td>19&nbsp;с</td></tr>
-              <tr><td>Средний бонус за&nbsp;сохранение вклада</td><td>100&nbsp;₽</td><td>100&nbsp;₽</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="cp-src">Каждого клиента считали один раз и&nbsp;давали обеим группам 30&nbsp;дней после&nbsp;окончания срока вклада.</p>
-
-        <p class="cp-goal">Разница в&nbsp;четыре процентных пункта&nbsp;— это 40&nbsp;вкладов дополнительно на&nbsp;каждую тысячу клиентов. Вкладов сохранилось больше при&nbsp;том&nbsp;же среднем бонусе, а&nbsp;ждать ответа клиентам приходится на&nbsp;секунду дольше.</p>
-      </div>
-    </section>
-
-    <section class="cp-cta">
-      <h2>Обсудим маршрутизацию <em>в&nbsp;вашем контакт-центре?</em></h2>
-      <div class="cp-cta-btns">
-        <a href="/#contact" class="btn btn-primary">Обсудить задачу</a>
-        <a href="/#cases" class="btn btn-ghost">Другие кейсы</a>
-      </div>
-    </section>
+    <div>
+      <dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>Результаты по теме</dt>
+      <dd>Игорь дал ответ сразу в 17 случаях из 20, Анна — в 12.</dd>
+    </div>
+  </dl>
+  <div class="flow-merge" aria-hidden="true"><i></i></div>
+  <div class="flow-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg><span>Прототип проверяет, кто&nbsp;свободен</span></div>
+  <div class="flow-split" aria-hidden="true"><i></i><i></i><i></i></div>
+  <dl class="flow-out">
+    <div>
+      <dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg>Свободны оба</dt>
+      <dd>Ответит Игорь.</dd>
+    </div>
+    <div>
+      <dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg>Свободен один</dt>
+      <dd>Он ответит сразу.</dd>
+    </div>
+    <div>
+      <dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></svg>Оба заняты</dt>
+      <dd>Клиент ждёт, пока освободится оператор.</dd>
+    </div>
+  </dl>
+</figure>
+<p>Если тема неизвестна, для сравнения не хватает данных или результаты равны, прототип сохраняет обычную очередь.</p>
+<p>Перед проверкой мы указали, кого должен выбрать прототип в каждом сценарии и когда клиенту нужно подождать. Все восемь результатов совпали с ожидаемыми. В таблице выделены два случая, когда прототип и очередь выбрали разных операторов.</p>
+<div class="trial"><table id="decisions" aria-label="Результаты восьми сценариев"><thead><tr><th scope="col">Тема в меню</th><th scope="col">Кто свободен</th><th scope="col">По очереди</th><th scope="col">По теме</th></tr></thead><tbody><tr class="switched"><th scope="row">Досрочное снятие</th><td data-label="Кто свободен">Оба. Анна освободилась первой</td><td data-label="По очереди">Анна</td><td data-label="По теме">Игорь</td></tr><tr><th scope="row">Открытие вклада</th><td data-label="Кто свободен">Оба. Анна освободилась первой</td><td data-label="По очереди">Анна</td><td data-label="По теме">Анна</td></tr><tr><th scope="row">Досрочное снятие</th><td data-label="Кто свободен">Только Анна</td><td data-label="По очереди">Анна</td><td data-label="По теме">Анна</td></tr><tr><th scope="row">Открытие вклада</th><td data-label="Кто свободен">Только Игорь</td><td data-label="По очереди">Игорь</td><td data-label="По теме">Игорь</td></tr><tr><th scope="row">Досрочное снятие</th><td data-label="Кто свободен">Оба заняты</td><td data-label="По очереди">Ожидание</td><td data-label="По теме">Ожидание</td></tr><tr><th scope="row">Тема неизвестна</th><td data-label="Кто свободен">Оба. Анна освободилась первой</td><td data-label="По очереди">Анна</td><td data-label="По теме">Анна</td></tr><tr class="switched"><th scope="row">Открытие вклада</th><td data-label="Кто свободен">Оба. Игорь освободился первым</td><td data-label="По очереди">Игорь</td><td data-label="По теме">Анна</td></tr><tr><th scope="row">Досрочное снятие</th><td data-label="Кто свободен">Оба. Игорь освободился первым</td><td data-label="По очереди">Игорь</td><td data-label="По теме">Игорь</td></tr></tbody></table></div>
+</div></details>
+</div>
+<div class="passage" id="benefits">
+<h4>Что это может дать вкладчикам и банку</h4>
+<p>Эти восемь сценариев показывают, когда программа выберет другого оператора. Чтобы оценить пользу для всего контакт-центра, нужно выяснить, как часто такое происходит на звонках банка.</p>
+<p>Рассмотрим <strong>20 новых звонков о досрочном снятии</strong>, которые вместо Анны получил бы Игорь. Десяти вкладчикам нужен расчёт процентов, ещё десяти — помощь с приложением. Для расчёта предположим, что Анна и Игорь сохранят прежние результаты.</p>
+<figure id="impact" aria-labelledby="impact-title">
+<figcaption id="impact-title"><span>Досрочное снятие<em>20 звонков, которые вместо Анны принял бы Игорь</em></span><small>Расчётный пример</small></figcaption>
+<div class="benefits-grid">
+<div class="benefit"><div class="who"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18 3 21v-6a9 9 0 1 1 4 3Z"/><path d="m8.4 11.4 2.4 2.3 4.9-5.2"/></svg>Для вкладчиков</div>
+<div class="delta"><strong>Ещё 5</strong> <span>вкладчиков получили бы ответ за один разговор</span></div>
+<dl><div class="bar-row"><dt>По очереди</dt><dd><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></span><b>12 из 20</b></dd></div><div class="bar-row"><dt>По теме</dt><dd><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></span><b>17 из 20</b></dd></div></dl></div>
+<div class="benefit"><div class="who"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2M6 12H3v4a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2Zm12 0h3v4a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2ZM21 16v1a4 4 0 0 1-4 4h-5"/></svg>Для банка</div>
+<div class="delta"><strong>Ещё 3</strong> <span>звонка прошли бы без перевода коллеге</span></div>
+<dl><div class="bar-row"><dt>По очереди</dt><dd><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></span><b>16 из 20</b></dd></div><div class="bar-row"><dt>По теме</dt><dd><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="empty"></i></span><b>19 из 20</b></dd></div></dl></div></div>
+</figure>
+<p class="metric-note">У Игоря 19 звонков без перевода, а ответов 17. В одном разговоре он пообещал перезвонить, в другом попросил вкладчика позвонить позже.</p>
+</div>
+</div></section>
   </div>
+
+  <section id="brief" aria-labelledby="brief-title">
+    <div class="wrap closing">
+      <div>
+        <h2 id="brief-title">Как проверить пользу для вашего банка</h2>
+        <p class="lead">Сначала сверим выбор в меню с темами разговоров. По данным о занятости операторов определим, как часто прототип мог бы изменить выбор.</p>
+        <a class="btn btn-primary" href="/#contact">Обсудить задачу</a>
+      </div>
+      <div class="paper example-message">
+        <p>В пилоте сравним два правила по трём показателям</p>
+        <ul class="pilot">
+          <li>Доля вопросов, решённых за один разговор</li>
+          <li>Число переводов на 100 звонков</li>
+          <li>Время ожидания</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
     <a href="/" class="logo">
-      <img class="logo-on-light" src="/logos/neurales.svg" width="131" height="22" alt="Neurales">
-      <img class="logo-on-dark" src="/logos/neurales-light.svg" width="131" height="22" alt="Neurales">
+      <img class="logo-on-light" src="../../logos/neurales.svg" width="131" height="22" alt="Neurales">
+      <img class="logo-on-dark" src="../../logos/neurales-light.svg" width="131" height="22" alt="Neurales">
     </a>
-    <nav><a href="/#solutions">Решения</a><a href="/#process">Процесс</a><a href="/#contact">Контакты</a></nav>
+    <nav><a href="/#solutions">Решения</a><a href="/#process">Процесс</a><a href="/#contact">Контакты</a><a href="#top">В начало ↑</a></nav>
     <span class="mono" style="font-size:12px">© 2026 Neurales</span>
   </div>
 </footer>
 
+<dialog id="viewer" aria-labelledby="photoTitle">
+<div class="viewerHead"><span class="viewer-label"><span id="photoTitle"></span><span class="report-meta">53 звонка</span></span><button type="button" id="dismiss" aria-label="Закрыть">Закрыть <span aria-hidden="true">×</span></button></div>
+<div class="canvas" tabindex="0" aria-label="Увеличенное изображение с прокруткой"><div class="enlarged"><img id="original" alt=""><span class="report-focus" aria-hidden="true"><span class="report-volume"></span><span class="report-rate"></span></span></div></div>
+</dialog>
 </body>
 </html>

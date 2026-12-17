@@ -1,0 +1,20 @@
+.case-top {
+  align-items: center;
+}
+
+.case-top .tg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.case-top .tg span {
+  line-height: inherit;
+  background: transparent;
+  font-size: 11px;
+  font-family: "JetBrains Mono",monospace;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--r-sm) * .6);
+  padding: 3px 7px;
+}
