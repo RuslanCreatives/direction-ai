@@ -3,24 +3,35 @@
   const button = form.querySelector('button[type="submit"]');
   const status = document.getElementById('form-status');
   const fields = form.querySelector('.fields');
+  const {name, company, contact, task, consent, website} = form.elements;
   let sending = false;
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (sending || form.classList.contains('done')) return;
-    for (const field of [form.elements.task, form.elements.contact]) {
-      if (!/[\p{L}\p{N}]/u.test(field.value)) {
-        status.textContent = 'Опишите задачу и укажите, как с вами связаться.';
-        field.focus();
-        return;
-      }
-    }
     const data = {
-      task: form.elements.task.value.trim(),
-      contact: form.elements.contact.value.trim(),
-      consent: form.elements.consent.checked,
-      website: form.elements.website.value
+      name: name.value.trim(),
+      company: company.value.trim(),
+      contact: contact.value.trim(),
+      task: task.value.trim(),
+      consent: consent.checked,
+      website: website.value
     };
+    const hasText = /[\p{L}\p{N}]/u;
+    const invalid = [
+      [name, data.name, 'Укажите ваше имя.'],
+      [company, data.company, 'Укажите название компании.'],
+      [contact, hasText.test(data.contact), 'Укажите, как с вами связаться.'],
+      [task, hasText.test(data.task), 'Опишите задачу.'],
+      [consent, data.consent, 'Подтвердите согласие на обработку персональных данных.']
+    ].find(([, valid]) => !valid);
+    if (invalid) {
+      const [field, , message] = invalid;
+      status.textContent = message;
+      field.focus();
+      return;
+    }
+
     sending = true;
     button.disabled = true;
     for (const input of fields.querySelectorAll('textarea,input')) input.disabled = true;
@@ -36,7 +47,7 @@
       if (response.status === 429) {
         status.textContent = 'Слишком много заявок. Попробуйте ещё раз позже.';
       } else if (response.status === 422) {
-        status.textContent = 'Проверьте описание задачи, контакт и согласие на обработку данных.';
+        status.textContent = 'Проверьте данные в форме и согласие на обработку персональных данных.';
       } else if (response.ok && (await response.json()).ok === true) {
         form.reset();
         form.classList.add('done');

@@ -12,10 +12,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./site.css?v=cases-20261216">
+<link rel="stylesheet" href="./site.css?v=reveal-20261217">
 <script src="./site.js?v=solutions-20261213" defer></script>
 <noscript><style>
-  .reveal{opacity:1;transform:none}
   #form .fields,.project-art{display:none}
   .project-intro{display:block}
 </style></noscript>
@@ -399,20 +398,25 @@
     <form id="form" method="post" action="/contact.php" class="reveal d1">
       <noscript>Чтобы отправить заявку, включите JavaScript.</noscript>
       <div class="fields">
-        <label>Задача
-          <textarea name="task" maxlength="2000" placeholder="Например: менеджеры вручную заполняют характеристики 3 000 товаров в месяц" required></textarea>
+        <label>Ваше имя
+          <input name="name" autocomplete="name" maxlength="200" placeholder="Алексей Алексеев" aria-required="true">
+        </label>
+        <label>Название компании
+          <input name="company" autocomplete="organization" maxlength="200" placeholder="Нейралес" aria-required="true">
         </label>
         <label>Как&nbsp;с&nbsp;вами связаться
-          <input name="contact" maxlength="200" placeholder="Telegram, телефон или почта" required>
+          <input name="contact" maxlength="200" placeholder="Telegram, телефон или почта" aria-required="true">
+        </label>
+        <label>Задача
+          <textarea name="task" maxlength="2000" placeholder="Например: менеджеры тратят много времени на поиск ответа в документации" aria-required="true"></textarea>
         </label>
         <div hidden><label>Оставьте поле пустым<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <label style="flex-direction:row;align-items:flex-start;line-height:1.5;letter-spacing:normal">
-          <input type="checkbox" name="consent" required style="width:auto;margin-top:3px;flex:none">
-          <span>Согласен на обработку описания задачи и контактных данных для ответа на заявку. Заявка сохраняется на сервере Neurales и может быть передана команде через Telegram. Не указывайте пароли и конфиденциальные сведения.</span>
+          <input type="checkbox" name="consent" aria-required="true" style="width:auto;margin-top:3px;flex:none">
+          <span>Я даю согласие на обработку моих персональных данных в соответствии с Политикой обработки персональных данных</span>
         </label>
         <p id="form-status" role="status" aria-live="polite"></p>
-        <button class="btn btn-primary" type="submit" disabled>Обсудить задачу
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="btn btn-primary" type="submit" disabled>Отправить</button>
       </div>
       <div class="sent" tabindex="-1" role="status">
         <div class="ok"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 12.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -434,7 +438,7 @@
   </div>
 </footer>
 
-<script src="/home.js?v=cases-20261216"></script>
-<script src="/contact.js?v=20261213"></script>
+<script src="./home.js?v=reveal-20261217"></script>
+<script src="./contact.js?v=20261217"></script>
 </body>
 </html>

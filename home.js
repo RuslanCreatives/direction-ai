@@ -28,8 +28,17 @@ readTheme();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------- reveal ---------- */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+if (!reduce && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    }
+  }, {rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  document.documentElement.classList.add('reveal-ready');
+}
 
 /* ---------- spotlight ---------- */
 document.querySelectorAll('.card.spot, .sol .item').forEach(el => {
