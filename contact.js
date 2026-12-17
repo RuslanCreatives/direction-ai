@@ -32,6 +32,21 @@
       return;
     }
 
+    // The deployed handler accepts only task, contact, consent and website.
+    const taskHeader = `Имя: ${data.name}\nКомпания: ${data.company}\nЗадача: `;
+    const maxTaskLength = task.maxLength - taskHeader.length;
+    if (data.task.length > maxTaskLength) {
+      status.textContent = `Сократите описание задачи до ${maxTaskLength} символов.`;
+      task.focus();
+      return;
+    }
+    const payload = {
+      task: taskHeader + data.task,
+      contact: data.contact,
+      consent: data.consent,
+      website: data.website
+    };
+
     sending = true;
     button.disabled = true;
     for (const input of fields.querySelectorAll('textarea,input')) input.disabled = true;
@@ -41,7 +56,7 @@
     try {
       const response = await fetch('/contact.php', {
         method: 'POST', headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify(data), signal: controller.signal,
+        body: JSON.stringify(payload), signal: controller.signal,
         mode: 'same-origin', credentials: 'omit', redirect: 'error'
       });
       if (response.status === 429) {
