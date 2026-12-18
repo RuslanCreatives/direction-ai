@@ -646,6 +646,7 @@ h2 em{font-style:normal;color:var(--muted)}
 form{display:flex;flex-direction:column;gap:12px;padding:28px;border:1px solid var(--line2);border-radius:var(--r-card);background:var(--panel-bg);box-shadow:var(--card-shadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 [data-theme="dark"] form{border-color:transparent;background:#111}
 form label{font-size:12px;color:var(--muted);letter-spacing:.04em;display:flex;flex-direction:column;gap:8px}
+form label a{text-decoration:underline;text-underline-offset:2px}
 textarea,input{width:100%;background:var(--well);border:1px solid var(--line2);border-radius:var(--r-btn);padding:14px 16px;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s;resize:vertical}
 textarea{min-height:120px}
 textarea:focus,input:focus{border-color:var(--accent2);box-shadow:0 0 0 4px var(--tint2)}
@@ -663,7 +664,7 @@ form.done .fields{display:none}form.done .sent{display:block}
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);padding:40px 0;color:var(--dim);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-footer nav{display:flex;gap:26px}
+footer nav{display:flex;flex-wrap:wrap;gap:10px 26px}
 footer a:hover{color:var(--text)}
 footer .logo{color:var(--text)}
 
